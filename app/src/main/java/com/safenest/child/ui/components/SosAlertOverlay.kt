@@ -50,7 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.safenest.child.data.models.SosEvent
+import com.safenest.child.core.supabase.SosEvent
 import com.safenest.child.ui.theme.AccentBlue
 import com.safenest.child.ui.theme.DangerRed
 import com.safenest.child.ui.theme.SuccessGreen

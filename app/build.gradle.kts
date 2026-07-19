@@ -86,6 +86,8 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.activity.compose)
+    implementation(libs.compose.material.icons)
+    implementation(libs.haze)
     debugImplementation(libs.compose.ui.tooling)
 
     implementation("com.cloudinary:cloudinary-android:2.3.1")

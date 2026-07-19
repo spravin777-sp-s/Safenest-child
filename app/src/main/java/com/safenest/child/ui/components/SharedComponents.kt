@@ -23,7 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.safenest.child.presentation.models.TimelineItem
+
 import com.safenest.child.ui.theme.*
 import java.text.SimpleDateFormat
 import java.util.*
@@ -51,68 +51,7 @@ fun ErrorRetry(message: String, onRetry: () -> Unit) {
   }
 }
 
-@Composable
-fun TimelineItemCard(item: TimelineItem) {
-  val format = remember { SimpleDateFormat("h:mm a", Locale.getDefault()) }
 
-  val icon = when (item.type) {
-    "app" -> "📱"
-    "location" -> "📍"
-    "message" -> "💬"
-    "call" -> "📞"
-    "web" -> "🌐"
-    "alert" -> "🔔"
-    else -> "📋"
-  }
-
-  val color = when (item.type) {
-    "app" -> PurpleAI
-    "location" -> SuccessGreen
-    "message" -> Primary
-    "call" -> AccentBlue
-    "web" -> AccentTeal
-    "alert" -> WarningAmber
-    else -> TextSecondary
-  }
-
-  GlassCard(
-    padding = 14.dp
-  ) {
-    Row(
-      modifier = Modifier.fillMaxWidth(),
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      Box(
-        modifier = Modifier
-          .size(40.dp)
-          .clip(RoundedCornerShape(12.dp))
-          .background(color.copy(alpha = 0.15f)),
-        contentAlignment = Alignment.Center
-      ) {
-        Text(icon, fontSize = 18.sp)
-      }
-      Spacer(modifier = Modifier.width(12.dp))
-      Column(modifier = Modifier.weight(1f)) {
-        Text(
-          item.title,
-          style = MaterialTheme.typography.titleSmall,
-          fontWeight = FontWeight.SemiBold,
-          color = TextPrimary
-        )
-        Text(
-          item.subtitle,
-          style = MaterialTheme.typography.bodySmall,
-          color = TextSecondary
-        )
-      }
-      Text(
-        format.format(Date(item.timestamp)),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.outline
-      )
-    }
-  }
-}
 
 @Composable
 fun ConfirmDialog(

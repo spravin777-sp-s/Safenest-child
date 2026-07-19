@@ -1,0 +1,766 @@
+build	Set up job	﻿2026-07-19T15:22:40.4528166Z Current runner version: '2.335.1'
+build	Set up job	2026-07-19T15:22:40.4553923Z ##[group]Runner Image Provisioner
+build	Set up job	2026-07-19T15:22:40.4554990Z Hosted Compute Agent
+build	Set up job	2026-07-19T15:22:40.4555685Z Version: 20260707.563
+build	Set up job	2026-07-19T15:22:40.4556318Z Commit: 02667638d2b423fbc733a8e32a88b44996a3ba6e
+build	Set up job	2026-07-19T15:22:40.4557080Z Build Date: 2026-07-07T19:33:50Z
+build	Set up job	2026-07-19T15:22:40.4557840Z Worker ID: {b2afd70a-e4c4-4973-a03b-4cc5a4bd76a2}
+build	Set up job	2026-07-19T15:22:40.4558556Z Azure Region: westus2
+build	Set up job	2026-07-19T15:22:40.4559178Z ##[endgroup]
+build	Set up job	2026-07-19T15:22:40.4560610Z ##[group]Operating System
+build	Set up job	2026-07-19T15:22:40.4561256Z Ubuntu
+build	Set up job	2026-07-19T15:22:40.4561914Z 24.04.4
+build	Set up job	2026-07-19T15:22:40.4562639Z LTS
+build	Set up job	2026-07-19T15:22:40.4563210Z ##[endgroup]
+build	Set up job	2026-07-19T15:22:40.4563791Z ##[group]Runner Image
+build	Set up job	2026-07-19T15:22:40.4564410Z Image: ubuntu-24.04
+build	Set up job	2026-07-19T15:22:40.4565068Z Version: 20260714.240.1
+build	Set up job	2026-07-19T15:22:40.4566121Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260714.240/images/ubuntu/Ubuntu2404-Readme.md
+build	Set up job	2026-07-19T15:22:40.4567856Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260714.240
+build	Set up job	2026-07-19T15:22:40.4568819Z ##[endgroup]
+build	Set up job	2026-07-19T15:22:40.4570079Z ##[group]GITHUB_TOKEN Permissions
+build	Set up job	2026-07-19T15:22:40.4572584Z Contents: read
+build	Set up job	2026-07-19T15:22:40.4573493Z Metadata: read
+build	Set up job	2026-07-19T15:22:40.4574073Z Packages: read
+build	Set up job	2026-07-19T15:22:40.4574612Z ##[endgroup]
+build	Set up job	2026-07-19T15:22:40.4576772Z Secret source: Actions
+build	Set up job	2026-07-19T15:22:40.4577968Z Prepare workflow directory
+build	Set up job	2026-07-19T15:22:40.5100307Z Prepare all required actions
+build	Set up job	2026-07-19T15:22:40.5138096Z Getting action download info
+build	Set up job	2026-07-19T15:22:40.8789361Z Download action repository 'actions/checkout@v4' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+build	Set up job	2026-07-19T15:22:41.0160750Z Download action repository 'actions/setup-java@v4' (SHA:c1e323688fd81a25caa38c78aa6df2d33d3e20d9)
+build	Set up job	2026-07-19T15:22:41.3786618Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+build	Set up job	2026-07-19T15:22:41.6095132Z Complete job name: build
+build	Checkout Repository	﻿2026-07-19T15:22:41.6829683Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	Checkout Repository	2026-07-19T15:22:41.6838946Z ##[group]Run actions/checkout@v4
+build	Checkout Repository	2026-07-19T15:22:41.6839812Z with:
+build	Checkout Repository	2026-07-19T15:22:41.6840314Z   repository: spravin777-sp-s/Safenest-child
+build	Checkout Repository	2026-07-19T15:22:41.6844571Z   token: ***
+build	Checkout Repository	2026-07-19T15:22:41.6845013Z   ssh-strict: true
+build	Checkout Repository	2026-07-19T15:22:41.6845442Z   ssh-user: git
+build	Checkout Repository	2026-07-19T15:22:41.6845885Z   persist-credentials: true
+build	Checkout Repository	2026-07-19T15:22:41.6846366Z   clean: true
+build	Checkout Repository	2026-07-19T15:22:41.6846805Z   sparse-checkout-cone-mode: true
+build	Checkout Repository	2026-07-19T15:22:41.6847317Z   fetch-depth: 1
+build	Checkout Repository	2026-07-19T15:22:41.6847747Z   fetch-tags: false
+build	Checkout Repository	2026-07-19T15:22:41.6848188Z   show-progress: true
+build	Checkout Repository	2026-07-19T15:22:41.6848685Z   lfs: false
+build	Checkout Repository	2026-07-19T15:22:41.6849169Z   submodules: false
+build	Checkout Repository	2026-07-19T15:22:41.6849646Z   set-safe-directory: true
+build	Checkout Repository	2026-07-19T15:22:41.6850390Z ##[endgroup]
+build	Checkout Repository	2026-07-19T15:22:41.8047668Z Syncing repository: spravin777-sp-s/Safenest-child
+build	Checkout Repository	2026-07-19T15:22:41.8050413Z ##[group]Getting Git version info
+build	Checkout Repository	2026-07-19T15:22:41.8052005Z Working directory is '/home/runner/work/Safenest-child/Safenest-child'
+build	Checkout Repository	2026-07-19T15:22:41.8054544Z [command]/usr/bin/git version
+build	Checkout Repository	2026-07-19T15:22:41.8131349Z git version 2.54.0
+build	Checkout Repository	2026-07-19T15:22:41.8193701Z ##[endgroup]
+build	Checkout Repository	2026-07-19T15:22:41.8201374Z Temporarily overriding HOME='/home/runner/work/_temp/82b37f34-db24-4cc4-83f9-87223872cfb2' before making global git config changes
+build	Checkout Repository	2026-07-19T15:22:41.8204336Z Adding repository directory to the temporary git global config as a safe directory
+build	Checkout Repository	2026-07-19T15:22:41.8206461Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Safenest-child/Safenest-child
+build	Checkout Repository	2026-07-19T15:22:41.8284824Z Deleting the contents of '/home/runner/work/Safenest-child/Safenest-child'
+build	Checkout Repository	2026-07-19T15:22:41.8287342Z ##[group]Initializing the repository
+build	Checkout Repository	2026-07-19T15:22:41.8288758Z [command]/usr/bin/git init /home/runner/work/Safenest-child/Safenest-child
+build	Checkout Repository	2026-07-19T15:22:41.8430485Z hint: Using 'master' as the name for the initial branch. This default branch name
+build	Checkout Repository	2026-07-19T15:22:41.8460826Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build	Checkout Repository	2026-07-19T15:22:41.8462846Z hint: to use in all of your new repositories, which will suppress this warning,
+build	Checkout Repository	2026-07-19T15:22:41.8464302Z hint: call:
+build	Checkout Repository	2026-07-19T15:22:41.8465089Z hint:
+build	Checkout Repository	2026-07-19T15:22:41.8466059Z hint: 	git config --global init.defaultBranch <name>
+build	Checkout Repository	2026-07-19T15:22:41.8467279Z hint:
+build	Checkout Repository	2026-07-19T15:22:41.8471510Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build	Checkout Repository	2026-07-19T15:22:41.8473606Z hint: 'development'. The just-created branch can be renamed via this command:
+build	Checkout Repository	2026-07-19T15:22:41.8474959Z hint:
+build	Checkout Repository	2026-07-19T15:22:41.8475728Z hint: 	git branch -m <name>
+build	Checkout Repository	2026-07-19T15:22:41.8476691Z hint:
+build	Checkout Repository	2026-07-19T15:22:41.8477839Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build	Checkout Repository	2026-07-19T15:22:41.8479846Z Initialized empty Git repository in /home/runner/work/Safenest-child/Safenest-child/.git/
+build	Checkout Repository	2026-07-19T15:22:41.8483245Z [command]/usr/bin/git remote add origin https://github.com/spravin777-sp-s/Safenest-child
+build	Checkout Repository	2026-07-19T15:22:41.8631991Z ##[endgroup]
+build	Checkout Repository	2026-07-19T15:22:41.8656674Z ##[group]Disabling automatic garbage collection
+build	Checkout Repository	2026-07-19T15:22:41.8696398Z [command]/usr/bin/git config --local gc.auto 0
+build	Checkout Repository	2026-07-19T15:22:41.8700598Z ##[endgroup]
+build	Checkout Repository	2026-07-19T15:22:41.8703102Z ##[group]Setting up auth
+build	Checkout Repository	2026-07-19T15:22:41.8704864Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Checkout Repository	2026-07-19T15:22:41.8710870Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Checkout Repository	2026-07-19T15:22:41.9258783Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Checkout Repository	2026-07-19T15:22:41.9265547Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Checkout Repository	2026-07-19T15:22:41.9564524Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Checkout Repository	2026-07-19T15:22:41.9605067Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Checkout Repository	2026-07-19T15:22:41.9938212Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	Checkout Repository	2026-07-19T15:22:41.9988226Z ##[endgroup]
+build	Checkout Repository	2026-07-19T15:22:41.9990062Z ##[group]Fetching the repository
+build	Checkout Repository	2026-07-19T15:22:41.9993207Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +90bffe926cde86cecc41852e1436f7713ea566d7:refs/remotes/origin/master
+build	Checkout Repository	2026-07-19T15:22:44.5831869Z From https://github.com/spravin777-sp-s/Safenest-child
+build	Checkout Repository	2026-07-19T15:22:44.5834356Z  * [new ref]         90bffe926cde86cecc41852e1436f7713ea566d7 -> origin/master
+build	Checkout Repository	2026-07-19T15:22:44.5873684Z ##[endgroup]
+build	Checkout Repository	2026-07-19T15:22:44.5875043Z ##[group]Determining the checkout info
+build	Checkout Repository	2026-07-19T15:22:44.5876909Z ##[endgroup]
+build	Checkout Repository	2026-07-19T15:22:44.5885121Z [command]/usr/bin/git sparse-checkout disable
+build	Checkout Repository	2026-07-19T15:22:44.5965866Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build	Checkout Repository	2026-07-19T15:22:44.6006056Z ##[group]Checking out the ref
+build	Checkout Repository	2026-07-19T15:22:44.6011246Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+build	Checkout Repository	2026-07-19T15:22:45.4236962Z Reset branch 'master'
+build	Checkout Repository	2026-07-19T15:22:45.4243962Z branch 'master' set up to track 'origin/master'.
+build	Checkout Repository	2026-07-19T15:22:45.4280572Z ##[endgroup]
+build	Checkout Repository	2026-07-19T15:22:45.4345808Z [command]/usr/bin/git log -1 --format=%H
+build	Checkout Repository	2026-07-19T15:22:45.4376114Z 90bffe926cde86cecc41852e1436f7713ea566d7
+build	Set up JDK 17	﻿2026-07-19T15:22:45.4670785Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	Set up JDK 17	2026-07-19T15:22:45.4673169Z ##[group]Run actions/setup-java@v4
+build	Set up JDK 17	2026-07-19T15:22:45.4673502Z with:
+build	Set up JDK 17	2026-07-19T15:22:45.4673743Z   java-version: 17
+build	Set up JDK 17	2026-07-19T15:22:45.4674006Z   distribution: temurin
+build	Set up JDK 17	2026-07-19T15:22:45.4674262Z   cache: gradle
+build	Set up JDK 17	2026-07-19T15:22:45.4674501Z   java-package: jdk
+build	Set up JDK 17	2026-07-19T15:22:45.4674765Z   check-latest: false
+build	Set up JDK 17	2026-07-19T15:22:45.4675023Z   server-id: github
+build	Set up JDK 17	2026-07-19T15:22:45.4675278Z   server-username: GITHUB_ACTOR
+build	Set up JDK 17	2026-07-19T15:22:45.4675577Z   server-password: GITHUB_TOKEN
+build	Set up JDK 17	2026-07-19T15:22:45.4675880Z   overwrite-settings: true
+build	Set up JDK 17	2026-07-19T15:22:45.4676175Z   job-status: success
+build	Set up JDK 17	2026-07-19T15:22:45.4678823Z   token: ***
+build	Set up JDK 17	2026-07-19T15:22:45.4679069Z ##[endgroup]
+build	Set up JDK 17	2026-07-19T15:22:45.6391953Z ##[group]Installed distributions
+build	Set up JDK 17	2026-07-19T15:22:45.6550640Z Resolved Java 17.0.19+10 from tool-cache
+build	Set up JDK 17	2026-07-19T15:22:45.6551760Z Setting Java 17.0.19+10 as the default
+build	Set up JDK 17	2026-07-19T15:22:45.6563731Z (node:2033) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Set up JDK 17	2026-07-19T15:22:45.6565564Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Set up JDK 17	2026-07-19T15:22:45.6567703Z Creating toolchains.xml for JDK version 17 from temurin
+build	Set up JDK 17	2026-07-19T15:22:45.6653471Z Writing to /home/runner/.m2/toolchains.xml
+build	Set up JDK 17	2026-07-19T15:22:45.6654381Z 
+build	Set up JDK 17	2026-07-19T15:22:45.6654994Z Java configuration:
+build	Set up JDK 17	2026-07-19T15:22:45.6655965Z   Distribution: temurin
+build	Set up JDK 17	2026-07-19T15:22:45.6656889Z   Version: 17.0.19+10
+build	Set up JDK 17	2026-07-19T15:22:45.6657948Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Set up JDK 17	2026-07-19T15:22:45.6659115Z 
+build	Set up JDK 17	2026-07-19T15:22:45.6660082Z ##[endgroup]
+build	Set up JDK 17	2026-07-19T15:22:45.6679867Z Creating settings.xml with server-id: github
+build	Set up JDK 17	2026-07-19T15:22:45.6693813Z Writing to /home/runner/.m2/settings.xml
+build	Set up JDK 17	2026-07-19T15:22:46.9189799Z gradle cache is not found
+build	Grant execute permission for gradlew	﻿2026-07-19T15:22:46.9350144Z ##[group]Run chmod +x gradlew
+build	Grant execute permission for gradlew	2026-07-19T15:22:46.9350507Z ^[[36;1mchmod +x gradlew^[[0m
+build	Grant execute permission for gradlew	2026-07-19T15:22:46.9434913Z shell: /usr/bin/bash -e {0}
+build	Grant execute permission for gradlew	2026-07-19T15:22:46.9435221Z env:
+build	Grant execute permission for gradlew	2026-07-19T15:22:46.9435548Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Grant execute permission for gradlew	2026-07-19T15:22:46.9436122Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Grant execute permission for gradlew	2026-07-19T15:22:46.9436539Z ##[endgroup]
+build	Build Debug APK	﻿2026-07-19T15:22:46.9586900Z ##[group]Run ./gradlew assembleDebug --stacktrace
+build	Build Debug APK	2026-07-19T15:22:46.9587348Z ^[[36;1m./gradlew assembleDebug --stacktrace^[[0m
+build	Build Debug APK	2026-07-19T15:22:46.9644698Z shell: /usr/bin/bash -e {0}
+build	Build Debug APK	2026-07-19T15:22:46.9644973Z env:
+build	Build Debug APK	2026-07-19T15:22:46.9645313Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Build Debug APK	2026-07-19T15:22:46.9645901Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Build Debug APK	2026-07-19T15:22:46.9646315Z ##[endgroup]
+build	Build Debug APK	2026-07-19T15:22:48.5841985Z Downloading https://services.gradle.org/distributions/gradle-8.5-bin.zip
+build	Build Debug APK	2026-07-19T15:22:51.7897449Z ............10%.............20%............30%.............40%.............50%............60%.............70%.............80%............90%.............100%
+build	Build Debug APK	2026-07-19T15:22:53.1340232Z 
+build	Build Debug APK	2026-07-19T15:22:53.1373509Z Welcome to Gradle 8.5!
+build	Build Debug APK	2026-07-19T15:22:53.1382861Z 
+build	Build Debug APK	2026-07-19T15:22:53.1400282Z Here are the highlights of this release:
+build	Build Debug APK	2026-07-19T15:22:53.1423302Z  - Support for running on Java 21
+build	Build Debug APK	2026-07-19T15:22:53.1438892Z  - Faster first use with Kotlin DSL
+build	Build Debug APK	2026-07-19T15:22:53.1440013Z  - Improved error and warning messages
+build	Build Debug APK	2026-07-19T15:22:53.1440634Z 
+build	Build Debug APK	2026-07-19T15:22:53.1441287Z For more details see https://docs.gradle.org/8.5/release-notes.html
+build	Build Debug APK	2026-07-19T15:22:53.1442006Z 
+build	Build Debug APK	2026-07-19T15:22:53.3333797Z Starting a Gradle Daemon (subsequent builds will be faster)
+build	Build Debug APK	2026-07-19T15:24:07.1423544Z > Task :app:preBuild UP-TO-DATE
+build	Build Debug APK	2026-07-19T15:24:07.1428299Z > Task :app:preDebugBuild UP-TO-DATE
+build	Build Debug APK	2026-07-19T15:24:07.1428969Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+build	Build Debug APK	2026-07-19T15:24:07.1433191Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+build	Build Debug APK	2026-07-19T15:24:34.6353661Z > Task :app:dataBindingMergeDependencyArtifactsDebug
+build	Build Debug APK	2026-07-19T15:24:34.6363008Z > Task :app:generateDebugResValues
+build	Build Debug APK	2026-07-19T15:24:34.6384900Z > Task :app:generateDebugResources
+build	Build Debug APK	2026-07-19T15:24:34.7351317Z > Task :app:injectCrashlyticsMappingFileIdDebug
+build	Build Debug APK	2026-07-19T15:24:34.7373039Z > Task :app:processDebugGoogleServices
+build	Build Debug APK	2026-07-19T15:24:38.3353630Z > Task :app:packageDebugResources
+build	Build Debug APK	2026-07-19T15:24:40.5340476Z > Task :app:parseDebugLocalResources
+build	Build Debug APK	2026-07-19T15:24:40.5343467Z > Task :app:generateDebugBuildConfig
+build	Build Debug APK	2026-07-19T15:24:40.6326364Z > Task :app:mergeDebugResources
+build	Build Debug APK	2026-07-19T15:24:41.4322017Z > Task :app:checkDebugAarMetadata
+build	Build Debug APK	2026-07-19T15:24:42.0321498Z > Task :app:dataBindingGenBaseClassesDebug
+build	Build Debug APK	2026-07-19T15:24:42.1334283Z > Task :app:mapDebugSourceSetPaths
+build	Build Debug APK	2026-07-19T15:24:42.1350692Z > Task :app:createDebugCompatibleScreenManifests
+build	Build Debug APK	2026-07-19T15:24:42.1366229Z > Task :app:extractDeepLinksDebug
+build	Build Debug APK	2026-07-19T15:24:43.1326652Z > Task :app:processDebugMainManifest
+build	Build Debug APK	2026-07-19T15:24:43.2322013Z > Task :app:processDebugManifest
+build	Build Debug APK	2026-07-19T15:24:45.8336424Z > Task :app:javaPreCompileDebug
+build	Build Debug APK	2026-07-19T15:24:45.8338442Z > Task :app:mergeDebugShaders
+build	Build Debug APK	2026-07-19T15:24:45.8353846Z > Task :app:processDebugManifestForPackage
+build	Build Debug APK	2026-07-19T15:24:47.4343320Z > Task :app:compileDebugShaders NO-SOURCE
+build	Build Debug APK	2026-07-19T15:24:47.4348183Z > Task :app:generateDebugAssets UP-TO-DATE
+build	Build Debug APK	2026-07-19T15:24:48.0333260Z > Task :app:mergeDebugAssets
+build	Build Debug APK	2026-07-19T15:24:48.0335548Z > Task :app:compressDebugAssets
+build	Build Debug APK	2026-07-19T15:24:48.1322059Z > Task :app:desugarDebugFileDependencies
+build	Build Debug APK	2026-07-19T15:24:48.7331332Z > Task :app:processDebugResources
+build	Build Debug APK	2026-07-19T15:24:52.4321534Z > Task :app:checkDebugDuplicateClasses
+build	Build Debug APK	2026-07-19T15:25:22.3325443Z > Task :app:kspDebugKotlin
+build	Build Debug APK	2026-07-19T15:25:37.9340367Z > Task :app:mergeExtDexDebug
+build	Build Debug APK	2026-07-19T15:27:48.9333641Z > Task :app:mergeLibDexDebug
+build	Build Debug APK	2026-07-19T15:27:48.9373434Z > Task :app:mergeDebugJniLibFolders
+build	Build Debug APK	2026-07-19T15:27:50.0322581Z > Task :app:mergeDebugNativeLibs
+build	Build Debug APK	2026-07-19T15:27:50.2332915Z 
+build	Build Debug APK	2026-07-19T15:27:50.2373402Z > Task :app:stripDebugDebugSymbols
+build	Build Debug APK	2026-07-19T15:27:50.2416092Z Unable to strip the following libraries, packaging them as they are: libimage_processing_util_jni.so, libimagepipeline.so, libnative-filters.so, libnative-imagetranscoder.so.
+build	Build Debug APK	2026-07-19T15:27:51.8372923Z 
+build	Build Debug APK	2026-07-19T15:27:51.8392955Z > Task :app:validateSigningDebug
+build	Build Debug APK	2026-07-19T15:27:51.8437517Z > Task :app:writeDebugAppMetadata
+build	Build Debug APK	2026-07-19T15:27:51.8492957Z > Task :app:writeDebugSigningConfigVersions
+build	Build Debug APK	2026-07-19T15:28:02.9339867Z > Task :app:compileDebugKotlin
+build	Build Debug APK	2026-07-19T15:28:08.9364130Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/alerts/CheckInFeature.kt:48:26 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:08.9386259Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/alerts/CheckInFeature.kt:57:30 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9454372Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/alerts/SosFeature.kt:77:30 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9494202Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/CommandExecutor.kt:24:21 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9545288Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/CommandExecutor.kt:32:17 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9564134Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/AmbientRecordCommandHandler.kt:33:17 Argument type mismatch: actual type is 'String', but 'Long' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9603719Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/AmbientRecordCommandHandler.kt:33:21 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:08.9666458Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/AmbientRecordCommandHandler.kt:33:38 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:08.9674401Z 
+build	Build Debug APK	2026-07-19T15:28:08.9693155Z > Task :app:compileDebugKotlin FAILED
+build	Build Debug APK	2026-07-19T15:28:08.9734587Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/AmbientRecordCommandHandler.kt:33:51 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:08.9738173Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/AmbientRecordCommandHandler.kt:37:17 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9784190Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/BlockInternetCommandHandler.kt:26:13 Argument type mismatch: actual type is 'Map<String, Boolean>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9804292Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/CameraSnapshotCommandHandler.kt:24:17 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9831623Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/CameraSnapshotCommandHandler.kt:35:21 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9864316Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/CameraSnapshotCommandHandler.kt:42:17 Argument type mismatch: actual type is 'String', but 'Long' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9924441Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/CameraSnapshotCommandHandler.kt:42:21 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:08.9944570Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/CameraSnapshotCommandHandler.kt:42:38 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:08.9966357Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/CameraSnapshotCommandHandler.kt:42:41 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:08.9969920Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/CameraSnapshotCommandHandler.kt:46:17 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9994158Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ForceSyncCommandHandler.kt:25:13 Argument type mismatch: actual type is 'Map<String, Boolean>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:08.9997566Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:49:17 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0000579Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:59:13 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0003820Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:72:67 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0006994Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:98:21 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0010249Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:132:21 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0035657Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:171:25 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0038946Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:197:17 Argument type mismatch: actual type is 'Map<String, Boolean>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0041924Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:205:75 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0044876Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:209:82 Argument type mismatch: actual type is 'String', but 'Long' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0047645Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:209:86 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0051076Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:209:103 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0074814Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:209:106 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0077651Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:210:69 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0080131Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:214:75 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0082883Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:218:82 Argument type mismatch: actual type is 'String', but 'Long' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0085649Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:218:86 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0088250Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:218:103 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0090839Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:218:106 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0113689Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LiveCommandHandler.kt:219:69 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0116169Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/LockDeviceCommandHandler.kt:22:65 Argument type mismatch: actual type is 'Map<String, Boolean>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0118603Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/PlaySoundCommandHandler.kt:24:13 Argument type mismatch: actual type is 'Map<String, Boolean>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0121093Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/RequestLocationCommandHandler.kt:13:13 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0123773Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduleTaskCommandHandler.kt:28:66 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0126634Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduleTaskCommandHandler.kt:49:82 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0129700Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduleTaskCommandHandler.kt:87:71 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0152186Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledAmbientCommandHandler.kt:39:94 Argument type mismatch: actual type is 'String', but 'Long' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0155761Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledAmbientCommandHandler.kt:39:98 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0159280Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledAmbientCommandHandler.kt:39:115 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0162979Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledAmbientCommandHandler.kt:39:134 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0166415Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledAmbientCommandHandler.kt:43:29 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0170132Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledAmbientCommandHandler.kt:48:29 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0194207Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledAmbientCommandHandler.kt:54:21 Argument type mismatch: actual type is 'Map<String, Int>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0197554Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledCameraCommandHandler.kt:24:17 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0200706Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledCameraCommandHandler.kt:39:89 Argument type mismatch: actual type is 'String', but 'Long' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0204243Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledCameraCommandHandler.kt:39:93 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0207778Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledCameraCommandHandler.kt:39:110 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0211320Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledCameraCommandHandler.kt:39:113 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0235124Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledCameraCommandHandler.kt:42:25 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0238652Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledCameraCommandHandler.kt:47:25 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0242858Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledCameraCommandHandler.kt:53:17 Argument type mismatch: actual type is 'Map<String, Int>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0246043Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:42:17 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0249117Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:61:88 Argument type mismatch: actual type is 'String', but 'Long' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0252217Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:61:92 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0305991Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:61:109 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0309842Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:61:126 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0313320Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:70:87 Argument type mismatch: actual type is 'String', but 'Long' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0316510Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:70:91 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0344034Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:70:108 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0347629Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:70:125 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0350885Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:75:21 Argument type mismatch: actual type is 'Map<String, Any>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0354448Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScheduledVideoCommandHandler.kt:78:21 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0357709Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScreenRecordCommandHandler.kt:13:13 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0360885Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScreenshotCommandHandler.kt:29:17 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0404376Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScreenshotCommandHandler.kt:43:17 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0407741Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScreenshotCommandHandler.kt:51:13 Argument type mismatch: actual type is 'String', but 'Long' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0410822Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScreenshotCommandHandler.kt:51:17 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0414449Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScreenshotCommandHandler.kt:51:34 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0417946Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScreenshotCommandHandler.kt:51:37 Too many arguments for 'suspend fun saveMediaCapture(type: String, storageUrl: String, fileSize: Long): Unit'.
+build	Build Debug APK	2026-07-19T15:28:09.0421380Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/ScreenshotCommandHandler.kt:55:13 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0465280Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/SendAlertCommandHandler.kt:29:13 Argument type mismatch: actual type is 'Map<String, Boolean>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0468578Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/SetAppBlockCommandHandler.kt:20:13 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0472277Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/commands/handlers/UpdateRulesCommandHandler.kt:16:13 Argument type mismatch: actual type is 'Map<String, Boolean>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0475234Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/enforcement/KeywordDetector.kt:52:38 Unresolved reference 'saveKeywordHit'.
+build	Build Debug APK	2026-07-19T15:28:09.0477626Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/enforcement/RulesManager.kt:54:43 Function 'component1()' is ambiguous for this expression: 
+build	Build Debug APK	2026-07-19T15:28:09.0479131Z fun <T> Array<out T>.component1(): T
+build	Build Debug APK	2026-07-19T15:28:09.0479590Z fun ByteArray.component1(): Byte
+build	Build Debug APK	2026-07-19T15:28:09.0480030Z fun ShortArray.component1(): Short
+build	Build Debug APK	2026-07-19T15:28:09.0480480Z fun IntArray.component1(): Int
+build	Build Debug APK	2026-07-19T15:28:09.0480905Z fun LongArray.component1(): Long
+build	Build Debug APK	2026-07-19T15:28:09.0481342Z fun FloatArray.component1(): Float
+build	Build Debug APK	2026-07-19T15:28:09.0481791Z fun DoubleArray.component1(): Double
+build	Build Debug APK	2026-07-19T15:28:09.0512872Z fun BooleanArray.component1(): Boolean
+build	Build Debug APK	2026-07-19T15:28:09.0513498Z fun CharArray.component1(): Char
+build	Build Debug APK	2026-07-19T15:28:09.0513982Z fun <T> List<T>.component1(): T
+build	Build Debug APK	2026-07-19T15:28:09.0514468Z fun <K, V> Map.Entry<K, V>.component1(): K
+build	Build Debug APK	2026-07-19T15:28:09.0514986Z fun UIntArray.component1(): UInt
+build	Build Debug APK	2026-07-19T15:28:09.0515467Z fun ULongArray.component1(): ULong
+build	Build Debug APK	2026-07-19T15:28:09.0515986Z fun UByteArray.component1(): UByte
+build	Build Debug APK	2026-07-19T15:28:09.0516470Z fun UShortArray.component1(): UShort.
+build	Build Debug APK	2026-07-19T15:28:09.0517990Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/enforcement/RulesManager.kt:54:43 Function 'component2()' is ambiguous for this expression: 
+build	Build Debug APK	2026-07-19T15:28:09.0519552Z fun <T> Array<out T>.component2(): T
+build	Build Debug APK	2026-07-19T15:28:09.0520323Z fun ByteArray.component2(): Byte
+build	Build Debug APK	2026-07-19T15:28:09.0520804Z fun ShortArray.component2(): Short
+build	Build Debug APK	2026-07-19T15:28:09.0521277Z fun IntArray.component2(): Int
+build	Build Debug APK	2026-07-19T15:28:09.0521730Z fun LongArray.component2(): Long
+build	Build Debug APK	2026-07-19T15:28:09.0522188Z fun FloatArray.component2(): Float
+build	Build Debug APK	2026-07-19T15:28:09.0522949Z fun DoubleArray.component2(): Double
+build	Build Debug APK	2026-07-19T15:28:09.0523425Z fun BooleanArray.component2(): Boolean
+build	Build Debug APK	2026-07-19T15:28:09.0523902Z fun CharArray.component2(): Char
+build	Build Debug APK	2026-07-19T15:28:09.0524328Z fun <T> List<T>.component2(): T
+build	Build Debug APK	2026-07-19T15:28:09.0524756Z fun <K, V> Map.Entry<K, V>.component2(): V
+build	Build Debug APK	2026-07-19T15:28:09.0525215Z fun UIntArray.component2(): UInt
+build	Build Debug APK	2026-07-19T15:28:09.0525644Z fun ULongArray.component2(): ULong
+build	Build Debug APK	2026-07-19T15:28:09.0526100Z fun UByteArray.component2(): UByte
+build	Build Debug APK	2026-07-19T15:28:09.0526560Z fun UShortArray.component2(): UShort.
+build	Build Debug APK	2026-07-19T15:28:09.0527896Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/enforcement/RulesManager.kt:54:56 Unresolved reference 'getRules'.
+build	Build Debug APK	2026-07-19T15:28:09.0530221Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/enforcement/RulesManager.kt:68:30 Unresolved reference 'listenForRuleChanges'.
+build	Build Debug APK	2026-07-19T15:28:09.0603161Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/enforcement/RulesManager.kt:68:53 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.0605992Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/enforcement/RulesManager.kt:85:30 Unresolved reference 'listenForWebFilterChanges'.
+build	Build Debug APK	2026-07-19T15:28:09.0608229Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/enforcement/RulesManager.kt:85:58 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.0611009Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/enforcement/RulesManager.kt:153:46 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0614391Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/enforcement/RulesManager.kt:186:46 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0617126Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/firebase/DailyReportGenerator.kt:149:26 Unresolved reference 'saveDailyReport'.
+build	Build Debug APK	2026-07-19T15:28:09.0619605Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/MainMonitoringService.kt:140:30 Unresolved reference 'updateChildProfile'.
+build	Build Debug APK	2026-07-19T15:28:09.0662654Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestAccessibilityService.kt:94:38 Argument type mismatch: actual type is 'Map<String, String>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0665664Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestAccessibilityService.kt:218:42 Unresolved reference 'saveSearch'.
+build	Build Debug APK	2026-07-19T15:28:09.0668216Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestAccessibilityService.kt:292:36 Unresolved reference 'isDuplicate'.
+build	Build Debug APK	2026-07-19T15:28:09.0670731Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestAccessibilityService.kt:317:38 Unresolved reference 'saveMessage'.
+build	Build Debug APK	2026-07-19T15:28:09.0673713Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestAccessibilityService.kt:340:42 Argument type mismatch: actual type is 'Map<String, String>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0676867Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestFCMService.kt:33:30 Unresolved reference 'updateChildProfile'.
+build	Build Debug APK	2026-07-19T15:28:09.0679485Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestFCMService.kt:73:21 Argument type mismatch: actual type is 'Map<String, String>', but 'String?' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0682087Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestNotificationListener.kt:65:32 Unresolved reference 'isDuplicate'.
+build	Build Debug APK	2026-07-19T15:28:09.0715140Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestNotificationListener.kt:95:38 Unresolved reference 'saveCall'.
+build	Build Debug APK	2026-07-19T15:28:09.0717573Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestNotificationListener.kt:133:34 Unresolved reference 'saveMessage'.
+build	Build Debug APK	2026-07-19T15:28:09.0720305Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/services/SafeNestNotificationListener.kt:164:38 Argument type mismatch: actual type is 'Map<String, String>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0723361Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/supabase/SupabaseManager.kt:10:31 Unresolved reference 'realtime'.
+build	Build Debug APK	2026-07-19T15:28:09.0725548Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/supabase/SupabaseManager.kt:28:9 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.0727848Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/supabase/SupabaseManager.kt:28:17 Unresolved reference 'Realtime'.
+build	Build Debug APK	2026-07-19T15:28:09.0730261Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/supabase/SupabaseManager.kt:36:9 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.0775716Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/supabase/SupabaseManager.kt:36:17 Unresolved reference 'Realtime'.
+build	Build Debug APK	2026-07-19T15:28:09.0778434Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/supabase/SupabaseRepository.kt:114:28 Argument type mismatch: actual type is 'Double', but 'Float' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0781218Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/supabase/SupabaseRepository.kt:115:25 Argument type mismatch: actual type is 'Double', but 'Float' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0784054Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/DataUploadWorker.kt:50:29 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0786456Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/DataUploadWorker.kt:51:29 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0788695Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/DataUploadWorker.kt:52:30 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0790904Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/DataUploadWorker.kt:53:26 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0823434Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/DataUploadWorker.kt:54:32 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0825730Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/DataUploadWorker.kt:55:28 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0828423Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/DataUploadWorker.kt:56:27 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0830646Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/DataUploadWorker.kt:57:31 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0832984Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/DataUploadWorker.kt:58:38 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0835269Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/LocalDbCleanupWorker.kt:23:29 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0837605Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/LocalDbCleanupWorker.kt:24:26 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0839921Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/LocalDbCleanupWorker.kt:25:29 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0842230Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/LocalDbCleanupWorker.kt:26:30 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0885311Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/LocalDbCleanupWorker.kt:27:32 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0887610Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/LocalDbCleanupWorker.kt:28:28 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0889928Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/LocalDbCleanupWorker.kt:29:27 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0892233Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/LocalDbCleanupWorker.kt:30:31 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0894714Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/core/worker/LocalDbCleanupWorker.kt:31:38 Unresolved reference 'deleteOldUploaded'.
+build	Build Debug APK	2026-07-19T15:28:09.0897007Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/appusage/AppUsageMonitor.kt:107:34 Unresolved reference 'setDailyUsage'.
+build	Build Debug APK	2026-07-19T15:28:09.0899225Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/calls/CallLogMonitor.kt:129:34 Unresolved reference 'saveCall'.
+build	Build Debug APK	2026-07-19T15:28:09.0901841Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/calls/CallLogMonitor.kt:157:46 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0945943Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/calls/CallLogMonitor.kt:170:46 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0948738Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/calls/CallLogMonitor.kt:184:34 Unresolved reference 'upsertContact'.
+build	Build Debug APK	2026-07-19T15:28:09.0951063Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/clipboard/ClipboardMonitor.kt:74:38 Unresolved reference 'saveClipboard'.
+build	Build Debug APK	2026-07-19T15:28:09.0953558Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/contacts/ContactsSync.kt:42:38 Unresolved reference 'upsertContact'.
+build	Build Debug APK	2026-07-19T15:28:09.0956133Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/AppInstallMonitor.kt:76:34 Argument type mismatch: actual type is 'Map<String, String>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.0959077Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/AppInstallMonitor.kt:78:30 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.0961529Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/AppInstallMonitor.kt:91:30 Unresolved reference 'markAppUninstalled'.
+build	Build Debug APK	2026-07-19T15:28:09.1004354Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/AppInstallMonitor.kt:92:30 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1006766Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/AppInstallMonitor.kt:119:26 Unresolved reference 'saveInstalledApp'.
+build	Build Debug APK	2026-07-19T15:28:09.1009127Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/BatteryMonitor.kt:87:34 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1011417Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/BatteryReceiver.kt:38:30 Unresolved reference 'updateStatus'.
+build	Build Debug APK	2026-07-19T15:28:09.1014486Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/BatteryReceiver.kt:52:38 Argument type mismatch: actual type is 'Map<String, Int>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.1017093Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/BatteryReceiver.kt:54:34 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1019477Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:58:42 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1021937Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:64:42 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1074669Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:70:42 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1077228Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:75:46 Unresolved reference 'updateStatus'.
+build	Build Debug APK	2026-07-19T15:28:09.1079569Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:83:42 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1081919Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:90:42 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1084455Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:97:42 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1086908Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:97:73 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1089336Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:118:46 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1092063Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:125:50 Argument type mismatch: actual type is 'Map<String, String>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.1135407Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:146:42 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1138110Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:153:46 Argument type mismatch: actual type is 'Map<String, String>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.1140828Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:165:38 Unresolved reference 'updateStatus'.
+build	Build Debug APK	2026-07-19T15:28:09.1143376Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:191:30 Unresolved reference 'updateStatus'.
+build	Build Debug APK	2026-07-19T15:28:09.1145971Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/DeviceEventMonitor.kt:216:42 Argument type mismatch: actual type is 'Map<String, Int>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.1148485Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/NetworkMonitor.kt:92:30 Unresolved reference 'updateStatus'.
+build	Build Debug APK	2026-07-19T15:28:09.1150938Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/device/NetworkMonitor.kt:118:30 Unresolved reference 'saveDeviceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1193501Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/location/LocationMonitor.kt:195:38 Unresolved reference 'saveGeofenceEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1196407Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/location/LocationMonitor.kt:208:42 Argument type mismatch: actual type is 'Map<String, Comparable<*> & Serializable>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.1199232Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/search/SearchMonitor.kt:63:34 Unresolved reference 'saveSearch'.
+build	Build Debug APK	2026-07-19T15:28:09.1201447Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/sms/SmsMonitor.kt:96:40 Unresolved reference 'isDuplicate'.
+build	Build Debug APK	2026-07-19T15:28:09.1203809Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/sms/SmsMonitor.kt:114:34 Unresolved reference 'saveMessage'.
+build	Build Debug APK	2026-07-19T15:28:09.1206300Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/sms/SmsMonitor.kt:139:42 Argument type mismatch: actual type is 'Map<String, String>', but 'String' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.1208811Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/monitoring/sms/SmsMonitor.kt:152:34 Unresolved reference 'upsertContact'.
+build	Build Debug APK	2026-07-19T15:28:09.1211137Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/presentation/ui/ChildStatusActivity.kt:157:36 Unresolved reference 'saveChatMessage'.
+build	Build Debug APK	2026-07-19T15:28:09.1254114Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/presentation/ui/ChildStatusActivity.kt:158:36 Unresolved reference 'sendChatNotificationToParent'.
+build	Build Debug APK	2026-07-19T15:28:09.1256572Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/CommandStatusBanner.kt:22:47 Unresolved reference 'Error'.
+build	Build Debug APK	2026-07-19T15:28:09.1258880Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/CommandStatusBanner.kt:23:47 Unresolved reference 'HourglassEmpty'.
+build	Build Debug APK	2026-07-19T15:28:09.1261264Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/CommandStatusBanner.kt:92:37 Unresolved reference 'HourglassEmpty'.
+build	Build Debug APK	2026-07-19T15:28:09.1264049Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/CommandStatusBanner.kt:106:37 Unresolved reference 'Error'.
+build	Build Debug APK	2026-07-19T15:28:09.1266282Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:6:47 Unresolved reference 'Dashboard'.
+build	Build Debug APK	2026-07-19T15:28:09.1268524Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:8:47 Unresolved reference 'SettingsRemote'.
+build	Build Debug APK	2026-07-19T15:28:09.1270773Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:9:47 Unresolved reference 'Timeline'.
+build	Build Debug APK	2026-07-19T15:28:09.1313173Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:14:27 Unresolved reference 'navigation'.
+build	Build Debug APK	2026-07-19T15:28:09.1315467Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:38:42 Unresolved reference 'Dashboard'.
+build	Build Debug APK	2026-07-19T15:28:09.1317653Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:40:48 Unresolved reference 'Screen'.
+build	Build Debug APK	2026-07-19T15:28:09.1320217Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:41:44 Unresolved reference 'Screen'.
+build	Build Debug APK	2026-07-19T15:28:09.1322502Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:46:48 Unresolved reference 'Screen'.
+build	Build Debug APK	2026-07-19T15:28:09.1324623Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:47:44 Unresolved reference 'Screen'.
+build	Build Debug APK	2026-07-19T15:28:09.1326819Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:50:42 Unresolved reference 'SettingsRemote'.
+build	Build Debug APK	2026-07-19T15:28:09.1329009Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:52:48 Unresolved reference 'Screen'.
+build	Build Debug APK	2026-07-19T15:28:09.1331137Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:53:44 Unresolved reference 'Screen'.
+build	Build Debug APK	2026-07-19T15:28:09.1385953Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:56:42 Unresolved reference 'Timeline'.
+build	Build Debug APK	2026-07-19T15:28:09.1388097Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:58:48 Unresolved reference 'Screen'.
+build	Build Debug APK	2026-07-19T15:28:09.1390116Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/FloatingNavBar.kt:59:44 Unresolved reference 'Screen'.
+build	Build Debug APK	2026-07-19T15:28:09.1392103Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/GlassComponents.kt:33:8 Unresolved reference 'dev'.
+build	Build Debug APK	2026-07-19T15:28:09.1394297Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/GlassComponents.kt:34:8 Unresolved reference 'dev'.
+build	Build Debug APK	2026-07-19T15:28:09.1396391Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/GlassComponents.kt:35:8 Unresolved reference 'dev'.
+build	Build Debug APK	2026-07-19T15:28:09.1398463Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/GlassComponents.kt:36:8 Unresolved reference 'dev'.
+build	Build Debug APK	2026-07-19T15:28:09.1400573Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/GlassComponents.kt:65:41 Unresolved reference 'HazeState'.
+build	Build Debug APK	2026-07-19T15:28:09.1472644Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/GlassComponents.kt:65:53 Argument type mismatch: actual type is 'Function0<Nothing?>', but 'Function0<T (of fun <T> compositionLocalOf)>' was expected.
+build	Build Debug APK	2026-07-19T15:28:09.1475531Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/GlassComponents.kt:74:21 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1477772Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/GlassComponents.kt:74:32 Unresolved reference 'HazeState'.
+build	Build Debug APK	2026-07-19T15:28:09.1479850Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/GlassComponents.kt:114:51 Unresolved reference 'haze'.
+build	Build Debug APK	2026-07-19T15:28:09.1481976Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/GlassComponents.kt:397:20 Unresolved reference 'hazeChild'.
+build	Build Debug APK	2026-07-19T15:28:09.1484357Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SharedComponents.kt:26:40 Unresolved reference 'models'.
+build	Build Debug APK	2026-07-19T15:28:09.1486533Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SharedComponents.kt:55:28 Unresolved reference 'TimelineItem'.
+build	Build Debug APK	2026-07-19T15:28:09.1488984Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SharedComponents.kt:58:25 Unresolved reference 'type'.
+build	Build Debug APK	2026-07-19T15:28:09.1491090Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SharedComponents.kt:68:26 Unresolved reference 'type'.
+build	Build Debug APK	2026-07-19T15:28:09.1538983Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SharedComponents.kt:97:16 Unresolved reference 'title'.
+build	Build Debug APK	2026-07-19T15:28:09.1541168Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SharedComponents.kt:103:16 Unresolved reference 'subtitle'.
+build	Build Debug APK	2026-07-19T15:28:09.1543618Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SharedComponents.kt:109:33 Unresolved reference 'timestamp'.
+build	Build Debug APK	2026-07-19T15:28:09.1545904Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:29:47 Unresolved reference 'Pause'.
+build	Build Debug APK	2026-07-19T15:28:09.1548100Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:53:32 Unresolved reference 'models'.
+build	Build Debug APK	2026-07-19T15:28:09.1550274Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:67:15 Unresolved reference 'SosEvent'.
+build	Build Debug APK	2026-07-19T15:28:09.1572763Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:86:41 Unresolved reference 'audioUrl'.
+build	Build Debug APK	2026-07-19T15:28:09.1575073Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:87:22 Unresolved reference 'audioUrl'.
+build	Build Debug APK	2026-07-19T15:28:09.1577289Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:90:63 Unresolved reference 'audioUrl'.
+build	Build Debug APK	2026-07-19T15:28:09.1579490Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:107:43 Unresolved reference 'timestamp'.
+build	Build Debug APK	2026-07-19T15:28:09.1581747Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:108:22 Unresolved reference 'timestamp'.
+build	Build Debug APK	2026-07-19T15:28:09.1584139Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:108:69 Unresolved reference 'timestamp'.
+build	Build Debug APK	2026-07-19T15:28:09.1586641Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:171:26 Unresolved reference 'address'.
+build	Build Debug APK	2026-07-19T15:28:09.1588899Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:199:41 Unresolved reference 'address'.
+build	Build Debug APK	2026-07-19T15:28:09.1591032Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:204:34 Unresolved reference 'latitude'.
+build	Build Debug APK	2026-07-19T15:28:09.1633427Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:204:62 Unresolved reference 'longitude'.
+build	Build Debug APK	2026-07-19T15:28:09.1635551Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:207:48 Unresolved reference 'latitude'.
+build	Build Debug APK	2026-07-19T15:28:09.1637613Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:207:70 Unresolved reference 'longitude'.
+build	Build Debug APK	2026-07-19T15:28:09.1639944Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:220:26 Unresolved reference 'audioUrl'.
+build	Build Debug APK	2026-07-19T15:28:09.1641969Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:247:76 Unresolved reference 'Pause'.
+build	Build Debug APK	2026-07-19T15:28:09.1644105Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/components/SosAlertOverlay.kt:324:48 Unresolved reference 'id'.
+build	Build Debug APK	2026-07-19T15:28:09.1646045Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:4:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1648185Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:5:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1650200Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:6:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1692697Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:7:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1694845Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:8:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1696923Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:14:29 Unresolved reference 'ITileSource'.
+build	Build Debug APK	2026-07-19T15:28:09.1699039Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:14:43 Unresolved reference 'TileSourceFactory'.
+build	Build Debug APK	2026-07-19T15:28:09.1701173Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:16:24 Unresolved reference 'ITileSource'.
+build	Build Debug APK	2026-07-19T15:28:09.1703500Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:16:47 Unresolved reference 'OnlineTileSourceBase'.
+build	Build Debug APK	2026-07-19T15:28:09.1705664Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:20:9 'getTileURLString' overrides nothing.
+build	Build Debug APK	2026-07-19T15:28:09.1707767Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:21:24 Unresolved reference 'MapTileIndex'.
+build	Build Debug APK	2026-07-19T15:28:09.1709782Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:22:21 Unresolved reference 'MapTileIndex'.
+build	Build Debug APK	2026-07-19T15:28:09.1712047Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:23:21 Unresolved reference 'MapTileIndex'.
+build	Build Debug APK	2026-07-19T15:28:09.1754716Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:24:23 Unresolved reference 'baseUrl'.
+build	Build Debug APK	2026-07-19T15:28:09.1756659Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:28:39 Unresolved reference 'ITileSource'.
+build	Build Debug APK	2026-07-19T15:28:09.1758569Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:34:9 Unresolved reference 'Configuration'.
+build	Build Debug APK	2026-07-19T15:28:09.1760794Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:34:37 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1763216Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:34:43 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1765321Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:35:13 Unresolved reference 'userAgentValue'.
+build	Build Debug APK	2026-07-19T15:28:09.1767519Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:36:13 Unresolved reference 'osmdroidBasePath'.
+build	Build Debug APK	2026-07-19T15:28:09.1769462Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/MapTileManager.kt:37:13 Unresolved reference 'osmdroidTileCache'.
+build	Build Debug APK	2026-07-19T15:28:09.1771411Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:14:47 Unresolved reference 'MyLocation'.
+build	Build Debug APK	2026-07-19T15:28:09.1800068Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:25:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1802100Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:26:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1804393Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:27:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1806394Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:28:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1808278Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:29:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1810126Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:30:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1811987Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:31:12 Unresolved reference 'osmdroid'.
+build	Build Debug APK	2026-07-19T15:28:09.1814289Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:63:17 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1816463Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:63:17 Not enough information to infer type argument for 'T'.
+build	Build Debug APK	2026-07-19T15:28:09.1818414Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:64:5 Unresolved reference 'MapView'.
+build	Build Debug APK	2026-07-19T15:28:09.1820444Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:64:22 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1903328Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:64:28 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1905652Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:65:7 Unresolved reference 'setTileSource'.
+build	Build Debug APK	2026-07-19T15:28:09.1907744Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:66:7 Unresolved reference 'setMultiTouchControls'.
+build	Build Debug APK	2026-07-19T15:28:09.1909870Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:67:7 Unresolved reference 'isTilesScaledToDpi'.
+build	Build Debug APK	2026-07-19T15:28:09.1911936Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:68:7 Unresolved reference 'minZoomLevel'.
+build	Build Debug APK	2026-07-19T15:28:09.1914338Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:69:7 Unresolved reference 'maxZoomLevel'.
+build	Build Debug APK	2026-07-19T15:28:09.1916822Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:70:7 Unresolved reference 'zoomController'.
+build	Build Debug APK	2026-07-19T15:28:09.1919003Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:70:36 Unresolved reference 'CustomZoomButtonsController'.
+build	Build Debug APK	2026-07-19T15:28:09.1921275Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:79:5 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1960003Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:82:18 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1962156Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:83:13 Unresolved reference 'setTileSource'.
+build	Build Debug APK	2026-07-19T15:28:09.1964479Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:84:13 Unresolved reference 'overlays'.
+build	Build Debug APK	2026-07-19T15:28:09.1966524Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:88:31 Unresolved reference 'Marker'.
+build	Build Debug APK	2026-07-19T15:28:09.1968671Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:88:43 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1971004Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:88:49 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.1993491Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:89:17 Unresolved reference 'position'.
+build	Build Debug APK	2026-07-19T15:28:09.1995708Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:89:28 Unresolved reference 'GeoPoint'.
+build	Build Debug APK	2026-07-19T15:28:09.1997827Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:90:17 Unresolved reference 'setAnchor'.
+build	Build Debug APK	2026-07-19T15:28:09.1999902Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:90:27 Unresolved reference 'Marker'.
+build	Build Debug APK	2026-07-19T15:28:09.2001893Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:90:49 Unresolved reference 'Marker'.
+build	Build Debug APK	2026-07-19T15:28:09.2004391Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:91:17 Unresolved reference 'title'.
+build	Build Debug APK	2026-07-19T15:28:09.2006443Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:93:17 Unresolved reference 'overlays'.
+build	Build Debug APK	2026-07-19T15:28:09.2008542Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:94:17 Unresolved reference 'controller'.
+build	Build Debug APK	2026-07-19T15:28:09.2010820Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:94:28 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.2054222Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:94:28 Suspend function 'suspend fun <T> AnchoredDraggableState<T>.animateTo(targetValue: T, velocity: Float = ...): Unit' can only be called from a coroutine or another suspend function.
+build	Build Debug APK	2026-07-19T15:28:09.2057638Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:94:28 This material API is experimental and is likely to change or to be removed in the future.
+build	Build Debug APK	2026-07-19T15:28:09.2060249Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:94:38 Unresolved reference 'GeoPoint'.
+build	Build Debug APK	2026-07-19T15:28:09.2062266Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:96:13 Unresolved reference 'invalidate'.
+build	Build Debug APK	2026-07-19T15:28:09.2064560Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:138:19 Unresolved reference 'controller'.
+build	Build Debug APK	2026-07-19T15:28:09.2066743Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:138:30 Cannot infer type for this parameter. Specify it explicitly.
+build	Build Debug APK	2026-07-19T15:28:09.2069851Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:138:30 Suspend function 'suspend fun <T> AnchoredDraggableState<T>.animateTo(targetValue: T, velocity: Float = ...): Unit' can only be called from a coroutine or another suspend function.
+build	Build Debug APK	2026-07-19T15:28:09.2113892Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:138:30 This material API is experimental and is likely to change or to be removed in the future.
+build	Build Debug APK	2026-07-19T15:28:09.2116123Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:138:40 Unresolved reference 'GeoPoint'.
+build	Build Debug APK	2026-07-19T15:28:09.2133706Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:145:26 Unresolved reference 'MyLocation'.
+build	Build Debug APK	2026-07-19T15:28:09.2135788Z e: file:///home/runner/work/Safenest-child/Safenest-child/app/src/main/java/com/safenest/child/ui/map/SafeNestMapView.kt:150:25 Unresolved reference 'onDetach'.
+build	Build Debug APK	2026-07-19T15:28:09.2136970Z 
+build	Build Debug APK	2026-07-19T15:28:09.2137151Z FAILURE: Build failed with an exception.
+build	Build Debug APK	2026-07-19T15:28:09.2137492Z 
+build	Build Debug APK	2026-07-19T15:28:09.2137629Z * What went wrong:
+build	Build Debug APK	2026-07-19T15:28:09.2138051Z Execution failed for task ':app:compileDebugKotlin'.
+build	Build Debug APK	2026-07-19T15:28:09.2139306Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+build	Build Debug APK	2026-07-19T15:28:09.2140532Z    > Compilation error. See log for more details
+build	Build Debug APK	2026-07-19T15:28:09.2140884Z 
+build	Build Debug APK	2026-07-19T15:28:09.2140998Z * Try:
+build	Build Debug APK	2026-07-19T15:28:09.2141407Z > Run with --info or --debug option to get more log output.
+build	Build Debug APK	2026-07-19T15:28:09.2141978Z > Run with --scan to get full insights.
+build	Build Debug APK	2026-07-19T15:28:09.2142668Z > Get more help at https://help.gradle.org.
+build	Build Debug APK	2026-07-19T15:28:09.2143387Z 
+build	Build Debug APK	2026-07-19T15:28:09.2143521Z * Exception is:
+build	Build Debug APK	2026-07-19T15:28:09.2144240Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin'.
+build	Build Debug APK	2026-07-19T15:28:09.2145797Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:148)
+build	Build Debug APK	2026-07-19T15:28:09.2147141Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:282)
+build	Build Debug APK	2026-07-19T15:28:09.2148403Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:146)
+build	Build Debug APK	2026-07-19T15:28:09.2150071Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:134)
+build	Build Debug APK	2026-07-19T15:28:09.2151748Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+build	Build Debug APK	2026-07-19T15:28:09.2224021Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+build	Build Debug APK	2026-07-19T15:28:09.2225829Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+build	Build Debug APK	2026-07-19T15:28:09.2227414Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+build	Build Debug APK	2026-07-19T15:28:09.2229209Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+build	Build Debug APK	2026-07-19T15:28:09.2230766Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+build	Build Debug APK	2026-07-19T15:28:09.2232225Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+build	Build Debug APK	2026-07-19T15:28:09.2233855Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-19T15:28:09.2235531Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-19T15:28:09.2237485Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-19T15:28:09.2239212Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-19T15:28:09.2240715Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2242191Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-19T15:28:09.2275494Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2277054Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-19T15:28:09.2278567Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+build	Build Debug APK	2026-07-19T15:28:09.2280080Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-19T15:28:09.2281374Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+build	Build Debug APK	2026-07-19T15:28:09.2283303Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+build	Build Debug APK	2026-07-19T15:28:09.2285160Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+build	Build Debug APK	2026-07-19T15:28:09.2287107Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-19T15:28:09.2288855Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+build	Build Debug APK	2026-07-19T15:28:09.2290630Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-19T15:28:09.2333485Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+build	Build Debug APK	2026-07-19T15:28:09.2335313Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
+build	Build Debug APK	2026-07-19T15:28:09.2336712Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
+build	Build Debug APK	2026-07-19T15:28:09.2338108Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+build	Build Debug APK	2026-07-19T15:28:09.2339492Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+build	Build Debug APK	2026-07-19T15:28:09.2341794Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+build	Build Debug APK	2026-07-19T15:28:09.2344188Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:283)
+build	Build Debug APK	2026-07-19T15:28:09.2345654Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+build	Build Debug APK	2026-07-19T15:28:09.2346693Z 	at org.gradle.internal.Factories$1.create(Factories.java:31)
+build	Build Debug APK	2026-07-19T15:28:09.2347899Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:336)
+build	Build Debug APK	2026-07-19T15:28:09.2349104Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:319)
+build	Build Debug APK	2026-07-19T15:28:09.2350376Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLock(DefaultWorkerLeaseService.java:324)
+build	Build Debug APK	2026-07-19T15:28:09.2351693Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:126)
+build	Build Debug APK	2026-07-19T15:28:09.2393620Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:92)
+build	Build Debug APK	2026-07-19T15:28:09.2395046Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:78)
+build	Build Debug APK	2026-07-19T15:28:09.2396303Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:66)
+build	Build Debug APK	2026-07-19T15:28:09.2397481Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:256)
+build	Build Debug APK	2026-07-19T15:28:09.2398702Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+build	Build Debug APK	2026-07-19T15:28:09.2400088Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+build	Build Debug APK	2026-07-19T15:28:09.2401457Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-19T15:28:09.2403049Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2404614Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-19T15:28:09.2406115Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2407477Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+build	Build Debug APK	2026-07-19T15:28:09.2408844Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.run(DefaultBuildOperationExecutor.java:68)
+build	Build Debug APK	2026-07-19T15:28:09.2410148Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:233)
+build	Build Debug APK	2026-07-19T15:28:09.2411315Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:216)
+build	Build Debug APK	2026-07-19T15:28:09.2443130Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:199)
+build	Build Debug APK	2026-07-19T15:28:09.2444505Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:166)
+build	Build Debug APK	2026-07-19T15:28:09.2446003Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+build	Build Debug APK	2026-07-19T15:28:09.2447118Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+build	Build Debug APK	2026-07-19T15:28:09.2448170Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2449144Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+build	Build Debug APK	2026-07-19T15:28:09.2450489Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-19T15:28:09.2452112Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-19T15:28:09.2454122Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-19T15:28:09.2455697Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2457269Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-19T15:28:09.2458848Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2460386Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-19T15:28:09.2462253Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+build	Build Debug APK	2026-07-19T15:28:09.2483679Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+build	Build Debug APK	2026-07-19T15:28:09.2484550Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+build	Build Debug APK	2026-07-19T15:28:09.2485561Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:67)
+build	Build Debug APK	2026-07-19T15:28:09.2486752Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:37)
+build	Build Debug APK	2026-07-19T15:28:09.2487896Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:41)
+build	Build Debug APK	2026-07-19T15:28:09.2488922Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:74)
+build	Build Debug APK	2026-07-19T15:28:09.2489842Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+build	Build Debug APK	2026-07-19T15:28:09.2490743Z 	at org.gradle.internal.execution.steps.CreateOutputsStep.execute(CreateOutputsStep.java:50)
+build	Build Debug APK	2026-07-19T15:28:09.2491704Z 	at org.gradle.internal.execution.steps.CreateOutputsStep.execute(CreateOutputsStep.java:28)
+build	Build Debug APK	2026-07-19T15:28:09.2493534Z 	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.executeDelegateBroadcastingChanges(CaptureStateAfterExecutionStep.java:100)
+build	Build Debug APK	2026-07-19T15:28:09.2495651Z 	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.execute(CaptureStateAfterExecutionStep.java:72)
+build	Build Debug APK	2026-07-19T15:28:09.2497450Z 	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.execute(CaptureStateAfterExecutionStep.java:50)
+build	Build Debug APK	2026-07-19T15:28:09.2499172Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:40)
+build	Build Debug APK	2026-07-19T15:28:09.2500752Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
+build	Build Debug APK	2026-07-19T15:28:09.2513595Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:179)
+build	Build Debug APK	2026-07-19T15:28:09.2514779Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:70)
+build	Build Debug APK	2026-07-19T15:28:09.2515590Z 	at org.gradle.internal.Either$Right.fold(Either.java:175)
+build	Build Debug APK	2026-07-19T15:28:09.2516283Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2517153Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:68)
+build	Build Debug APK	2026-07-19T15:28:09.2518040Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:46)
+build	Build Debug APK	2026-07-19T15:28:09.2519316Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:36)
+build	Build Debug APK	2026-07-19T15:28:09.2520464Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:25)
+build	Build Debug APK	2026-07-19T15:28:09.2521545Z 	at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:36)
+build	Build Debug APK	2026-07-19T15:28:09.2522743Z 	at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:22)
+build	Build Debug APK	2026-07-19T15:28:09.2523762Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:91)
+build	Build Debug APK	2026-07-19T15:28:09.2524834Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:55)
+build	Build Debug APK	2026-07-19T15:28:09.2525834Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:55)
+build	Build Debug APK	2026-07-19T15:28:09.2526782Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:37)
+build	Build Debug APK	2026-07-19T15:28:09.2527766Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
+build	Build Debug APK	2026-07-19T15:28:09.2530854Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
+build	Build Debug APK	2026-07-19T15:28:09.2532873Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+build	Build Debug APK	2026-07-19T15:28:09.2535340Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+build	Build Debug APK	2026-07-19T15:28:09.2537212Z 	at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:76)
+build	Build Debug APK	2026-07-19T15:28:09.2538789Z 	at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:37)
+build	Build Debug APK	2026-07-19T15:28:09.2540179Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:108)
+build	Build Debug APK	2026-07-19T15:28:09.2541375Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:55)
+build	Build Debug APK	2026-07-19T15:28:09.2543107Z 	at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:71)
+build	Build Debug APK	2026-07-19T15:28:09.2544755Z 	at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:45)
+build	Build Debug APK	2026-07-19T15:28:09.2546388Z 	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.executeWithNonEmptySources(SkipEmptyWorkStep.java:177)
+build	Build Debug APK	2026-07-19T15:28:09.2547791Z 	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:86)
+build	Build Debug APK	2026-07-19T15:28:09.2549052Z 	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:53)
+build	Build Debug APK	2026-07-19T15:28:09.2550645Z 	at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:32)
+build	Build Debug APK	2026-07-19T15:28:09.2553041Z 	at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:21)
+build	Build Debug APK	2026-07-19T15:28:09.2555035Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+build	Build Debug APK	2026-07-19T15:28:09.2556925Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+build	Build Debug APK	2026-07-19T15:28:09.2558668Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+build	Build Debug APK	2026-07-19T15:28:09.2560306Z 	at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:75)
+build	Build Debug APK	2026-07-19T15:28:09.2561776Z 	at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:41)
+build	Build Debug APK	2026-07-19T15:28:09.2563791Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:66)
+build	Build Debug APK	2026-07-19T15:28:09.2565789Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:66)
+build	Build Debug APK	2026-07-19T15:28:09.2568044Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:38)
+build	Build Debug APK	2026-07-19T15:28:09.2569847Z 	at org.gradle.internal.execution.steps.AssignWorkspaceStep.lambda$execute$0(AssignWorkspaceStep.java:32)
+build	Build Debug APK	2026-07-19T15:28:09.2571274Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:293)
+build	Build Debug APK	2026-07-19T15:28:09.2593019Z 	at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:30)
+build	Build Debug APK	2026-07-19T15:28:09.2594428Z 	at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:21)
+build	Build Debug APK	2026-07-19T15:28:09.2595688Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:37)
+build	Build Debug APK	2026-07-19T15:28:09.2596884Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:27)
+build	Build Debug APK	2026-07-19T15:28:09.2598056Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:47)
+build	Build Debug APK	2026-07-19T15:28:09.2599161Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:34)
+build	Build Debug APK	2026-07-19T15:28:09.2600381Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
+build	Build Debug APK	2026-07-19T15:28:09.2601872Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:145)
+build	Build Debug APK	2026-07-19T15:28:09.2604098Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:134)
+build	Build Debug APK	2026-07-19T15:28:09.2605929Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+build	Build Debug APK	2026-07-19T15:28:09.2607849Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+build	Build Debug APK	2026-07-19T15:28:09.2609662Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+build	Build Debug APK	2026-07-19T15:28:09.2611358Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+build	Build Debug APK	2026-07-19T15:28:09.2633419Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+build	Build Debug APK	2026-07-19T15:28:09.2635072Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+build	Build Debug APK	2026-07-19T15:28:09.2636529Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+build	Build Debug APK	2026-07-19T15:28:09.2637976Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-19T15:28:09.2639462Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-19T15:28:09.2641098Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-19T15:28:09.2642865Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-19T15:28:09.2644500Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2646159Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-19T15:28:09.2647793Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2649399Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-19T15:28:09.2651011Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+build	Build Debug APK	2026-07-19T15:28:09.2672873Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-19T15:28:09.2674263Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+build	Build Debug APK	2026-07-19T15:28:09.2675481Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+build	Build Debug APK	2026-07-19T15:28:09.2721688Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+build	Build Debug APK	2026-07-19T15:28:09.2723681Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-19T15:28:09.2725362Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+build	Build Debug APK	2026-07-19T15:28:09.2727176Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-19T15:28:09.2729312Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+build	Build Debug APK	2026-07-19T15:28:09.2731123Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
+build	Build Debug APK	2026-07-19T15:28:09.2753056Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
+build	Build Debug APK	2026-07-19T15:28:09.2754583Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+build	Build Debug APK	2026-07-19T15:28:09.2756317Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+build	Build Debug APK	2026-07-19T15:28:09.2757866Z Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+build	Build Debug APK	2026-07-19T15:28:09.2759388Z 	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+build	Build Debug APK	2026-07-19T15:28:09.2760803Z 	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:119)
+build	Build Debug APK	2026-07-19T15:28:09.2762782Z 	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
+build	Build Debug APK	2026-07-19T15:28:09.2764355Z 	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
+build	Build Debug APK	2026-07-19T15:28:09.2765596Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
+build	Build Debug APK	2026-07-19T15:28:09.2766983Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
+build	Build Debug APK	2026-07-19T15:28:09.2768250Z 	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
+build	Build Debug APK	2026-07-19T15:28:09.2769586Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
+build	Build Debug APK	2026-07-19T15:28:09.2770791Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+build	Build Debug APK	2026-07-19T15:28:09.2771715Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+build	Build Debug APK	2026-07-19T15:28:09.2793652Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-19T15:28:09.2795668Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-19T15:28:09.2797434Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-19T15:28:09.2798905Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2800548Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-19T15:28:09.2802021Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2804021Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-19T15:28:09.2805611Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+build	Build Debug APK	2026-07-19T15:28:09.2807349Z 	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+build	Build Debug APK	2026-07-19T15:28:09.2808752Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
+build	Build Debug APK	2026-07-19T15:28:09.2810127Z 	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:170)
+build	Build Debug APK	2026-07-19T15:28:09.2811752Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:187)
+build	Build Debug APK	2026-07-19T15:28:09.2838769Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:120)
+build	Build Debug APK	2026-07-19T15:28:09.2840652Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:162)
+build	Build Debug APK	2026-07-19T15:28:09.2841973Z 	at org.gradle.internal.Factories$1.create(Factories.java:31)
+build	Build Debug APK	2026-07-19T15:28:09.2843329Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
+build	Build Debug APK	2026-07-19T15:28:09.2844868Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+build	Build Debug APK	2026-07-19T15:28:09.2846805Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:133)
+build	Build Debug APK	2026-07-19T15:28:09.2848538Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:157)
+build	Build Debug APK	2026-07-19T15:28:09.2850328Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:126)
+build	Build Debug APK	2026-07-19T15:28:09.2851421Z 	... 2 more
+build	Build Debug APK	2026-07-19T15:28:09.2851599Z 
+build	Build Debug APK	2026-07-19T15:28:09.2851607Z 
+build	Build Debug APK	2026-07-19T15:28:09.2851758Z BUILD FAILED in 5m 20s
+build	Build Debug APK	2026-07-19T15:28:09.2852156Z 33 actionable tasks: 33 executed
+build	Build Debug APK	2026-07-19T15:28:09.8021954Z ##[error]Process completed with exit code 1.
+build	Post Set up JDK 17	﻿2026-07-19T15:28:09.8165625Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	Post Set up JDK 17	2026-07-19T15:28:09.8166916Z Post job cleanup.
+build	Post Set up JDK 17	2026-07-19T15:28:09.9528200Z (node:2332) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Post Set up JDK 17	2026-07-19T15:28:09.9529865Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Post Checkout Repository	﻿2026-07-19T15:28:09.9829473Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	Post Checkout Repository	2026-07-19T15:28:09.9831664Z Post job cleanup.
+build	Post Checkout Repository	2026-07-19T15:28:10.1226653Z [command]/usr/bin/git version
+build	Post Checkout Repository	2026-07-19T15:28:10.1297110Z git version 2.54.0
+build	Post Checkout Repository	2026-07-19T15:28:10.1377795Z Temporarily overriding HOME='/home/runner/work/_temp/2b5c93b4-be29-438e-b711-cf456b67e0c9' before making global git config changes
+build	Post Checkout Repository	2026-07-19T15:28:10.1379427Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Checkout Repository	2026-07-19T15:28:10.1380743Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Safenest-child/Safenest-child
+build	Post Checkout Repository	2026-07-19T15:28:10.1452087Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Checkout Repository	2026-07-19T15:28:10.1543868Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Checkout Repository	2026-07-19T15:28:10.1935974Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Checkout Repository	2026-07-19T15:28:10.2002883Z http.https://github.com/.extraheader
+build	Post Checkout Repository	2026-07-19T15:28:10.2026741Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build	Post Checkout Repository	2026-07-19T15:28:10.2104068Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Checkout Repository	2026-07-19T15:28:10.2424112Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Checkout Repository	2026-07-19T15:28:10.2483590Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Complete job	﻿2026-07-19T15:28:10.3137620Z Cleaning up orphan processes
+build	Complete job	2026-07-19T15:28:10.3629919Z Terminate orphan process: pid (2091) (java)
+build	Complete job	2026-07-19T15:28:10.3859593Z Terminate orphan process: pid (2230) (java)
+build	Complete job	2026-07-19T15:28:10.3875055Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
