@@ -17,7 +17,7 @@ import javax.inject.Singleton
 
 @Singleton
 class DailyReportGenerator @Inject constructor(
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val db: SafeNestDatabase,
     private val dataStore: DataStoreManager
 ) {
@@ -145,7 +145,7 @@ class DailyReportGenerator @Inject constructor(
                 ))
             }
 
-            firebaseRepo.saveDailyReport(
+            supabaseRepo.saveDailyReport(
                 date = reportDate,
                 wellnessScore = wellnessScore,
                 totalScreenSeconds = totalScreenSeconds,

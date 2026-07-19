@@ -9,7 +9,7 @@ import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.MessageEntity
 import com.safenest.child.core.enforcement.KeywordDetector
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -20,7 +20,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class SafeNestNotificationListener : NotificationListenerService() {
 
-    @Inject lateinit var firebaseRepo: FirebaseRepository
+    @Inject lateinit var supabaseRepo: SupabaseRepository
     @Inject lateinit var db: SafeNestDatabase
     @Inject lateinit var dataStore: DataStoreManager
     @Inject lateinit var keywordDetector: KeywordDetector
@@ -62,7 +62,7 @@ class SafeNestNotificationListener : NotificationListenerService() {
                                  title.contains("video call", ignoreCase = true)
 
         val platform = packageToPlatform(pkg)
-        if (FirebaseRepository.isDuplicate(platform, title, content, "received")) return
+        if (SupabaseRepository.isDuplicate(platform, title, content, "received")) return
 
         serviceScope.launch {
             try {
@@ -92,7 +92,7 @@ class SafeNestNotificationListener : NotificationListenerService() {
                         )
                     )
                     try {
-                        firebaseRepo.saveCall(
+                        supabaseRepo.saveCall(
                             mapOf(
                                 "contactName" to title,
                                 "contactNumber" to title,
@@ -130,7 +130,7 @@ class SafeNestNotificationListener : NotificationListenerService() {
                 )
 
                 try {
-                    firebaseRepo.saveMessage(
+                    supabaseRepo.saveMessage(
                         mapOf(
                             "platform" to platform,
                             "direction" to "received",
@@ -155,7 +155,7 @@ class SafeNestNotificationListener : NotificationListenerService() {
                     } catch (e: Exception) {
                         platform
                     }
-                    firebaseRepo.createAlert(
+                    supabaseRepo.createAlert(
                         type = "keyword_detected",
                         severity = "critical",
                         title = "Keyword detected in $appLabel",

@@ -16,7 +16,7 @@ import com.safenest.child.core.data.local.entity.SearchEntity
 import com.safenest.child.core.data.local.entity.WebHistoryEntity
 import com.safenest.child.core.enforcement.KeywordDetector
 import com.safenest.child.core.enforcement.RulesManager
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.monitoring.search.SearchMonitor
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -29,7 +29,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class SafeNestAccessibilityService : AccessibilityService() {
 
-    @Inject lateinit var firebaseRepo: FirebaseRepository
+    @Inject lateinit var supabaseRepo: SupabaseRepository
     @Inject lateinit var db: SafeNestDatabase
     @Inject lateinit var dataStore: DataStoreManager
     @Inject lateinit var keywordDetector: KeywordDetector
@@ -85,7 +85,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
             serviceScope.launch {
                 try {
                     val childId = dataStore.getChildIdSync() ?: return@launch
-                    firebaseRepo.createAlert(
+                    supabaseRepo.createAlert(
                         type = "agent_tampered",
                         severity = "critical",
                         title = "Tamper Attempt Detected",
@@ -215,7 +215,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                             )
                         )
                         try {
-                            firebaseRepo.saveSearch(
+                            supabaseRepo.saveSearch(
                                 mapOf(
                                     "query" to url,
                                     "platform" to "browser_search",
@@ -227,7 +227,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                         } catch (e: Exception) {}
                         
                         if (isFlagged) {
-                            firebaseRepo.createAlert(
+                            supabaseRepo.createAlert(
                                 type = "unsafe_search", severity = "warning",
                                 title = "Unsafe Search Detected", description = "Search query flagged: \"$url\"", sourceApp = browserPkg
                             )
@@ -289,7 +289,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
         try {
             if (text.isBlank() || text.length < 2) return
 
-            if (FirebaseRepository.isDuplicate(platform, contactName, text, direction)) return
+            if (SupabaseRepository.isDuplicate(platform, contactName, text, direction)) return
 
             serviceScope.launch {
                 try {
@@ -314,7 +314,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                     )
 
                     try {
-                        firebaseRepo.saveMessage(
+                        supabaseRepo.saveMessage(
                             mapOf(
                                 "platform" to platform,
                                 "direction" to direction,
@@ -331,7 +331,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                     }
 
                     if (flags.any { it.severity == "critical" || it.severity == "high" }) {
-                        firebaseRepo.createAlert(
+                        supabaseRepo.createAlert(
                             type = "keyword_detected",
                             severity = "critical",
                             title = "Keyword detected in $platform",

@@ -3,7 +3,7 @@ package com.safenest.child.core.enforcement
 import android.util.Log
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -15,7 +15,7 @@ data class KeywordFlag(
 
 @Singleton
 class KeywordDetector @Inject constructor(
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val dataStore: DataStoreManager
 ) {
     private val defaultKeywords = mapOf(
@@ -49,7 +49,7 @@ class KeywordDetector @Inject constructor(
                     if (lowerText.contains(keyword)) {
                         val severity = getSeverity(category)
 
-                        firebaseRepo.saveKeywordHit(
+                        supabaseRepo.saveKeywordHit(
                             keyword = keyword,
                             category = category,
                             context = text.take(200),
@@ -59,7 +59,7 @@ class KeywordDetector @Inject constructor(
                         )
 
                         if (severity == "high" || severity == "critical") {
-                            firebaseRepo.createAlert(
+                            supabaseRepo.createAlert(
                                 "keyword_$category",
                                 severity,
                                 "Keyword Alert: $category",

@@ -6,7 +6,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.CachedRules
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +21,7 @@ import javax.inject.Singleton
 @Singleton
 class RulesManager @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val dataStore: DataStoreManager,
     private val appBlockerOverlay: AppBlockerOverlay,
     private val db: SafeNestDatabase
@@ -51,7 +51,7 @@ class RulesManager @Inject constructor(
 
     suspend fun refreshFromFirebase() {
         try {
-            val (screenTime, webFilter) = firebaseRepo.getRules()
+            val (screenTime, webFilter) = supabaseRepo.getRules()
             screenTimeRules = screenTime
             webFilterRules = webFilter
             dataStore.saveRules(screenTime, webFilter)
@@ -65,7 +65,7 @@ class RulesManager @Inject constructor(
     fun listenForChanges(scope: CoroutineScope) {
         scope.launch {
             try {
-                firebaseRepo.listenForRuleChanges { newRules ->
+                supabaseRepo.listenForRuleChanges { newRules ->
                     screenTimeRules = newRules
                     scope.launch {
                         try {
@@ -82,7 +82,7 @@ class RulesManager @Inject constructor(
         }
         scope.launch {
             try {
-                firebaseRepo.listenForWebFilterChanges { newRules ->
+                supabaseRepo.listenForWebFilterChanges { newRules ->
                     webFilterRules = newRules
                     scope.launch {
                         try {
@@ -144,7 +144,7 @@ class RulesManager @Inject constructor(
                     CoroutineScope(Dispatchers.IO).launch {
                         try {
                             val appLabel = getAppName(packageName)
-                            firebaseRepo.createAlert(
+                            supabaseRepo.createAlert(
                                 type = "screen_time_limit",
                                 severity = "warning",
                                 title = "App Limit Reached",
@@ -177,7 +177,7 @@ class RulesManager @Inject constructor(
                     limitAlertedPackages.add(dailyKey)
                     CoroutineScope(Dispatchers.IO).launch {
                         try {
-                            firebaseRepo.createAlert(
+                            supabaseRepo.createAlert(
                                 type = "screen_time_limit",
                                 severity = "warning",
                                 title = "Daily Limit Reached",

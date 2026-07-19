@@ -12,7 +12,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.DeviceEventEntity
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,7 +23,7 @@ import javax.inject.Singleton
 @Singleton
 class NetworkMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val db: SafeNestDatabase,
     private val dataStore: DataStoreManager
 ) {
@@ -89,7 +89,7 @@ class NetworkMonitor @Inject constructor(
     private fun updateNetworkStatus(type: String, wifiName: String) {
         scope?.launch(Dispatchers.IO) {
             try {
-                firebaseRepo.updateStatus(
+                supabaseRepo.updateStatus(
                     mapOf(
                         "networkType" to type,
                         "wifiName" to wifiName
@@ -115,8 +115,8 @@ class NetworkMonitor @Inject constructor(
                     )
                 )
 
-                firebaseRepo.saveDeviceEvent("vpn_detected", mapOf("active" to true))
-                firebaseRepo.createAlert(
+                supabaseRepo.saveDeviceEvent("vpn_detected", mapOf("active" to true))
+                supabaseRepo.createAlert(
                     type = "vpn_detected",
                     severity = "warning",
                     title = "VPN Detected",

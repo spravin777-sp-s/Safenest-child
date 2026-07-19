@@ -10,7 +10,7 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.data.remote.CloudinaryManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -25,7 +25,7 @@ import javax.inject.Singleton
 class SosFeature @Inject constructor(
     @ApplicationContext private val context: Context,
     private val locationMonitor: com.safenest.child.monitoring.location.LocationMonitor,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val cloudinaryManager: CloudinaryManager,
     private val dataStore: DataStoreManager
 ) {
@@ -61,14 +61,14 @@ class SosFeature @Inject constructor(
                 }
             }
 
-            val sosId = firebaseRepo.saveSosEvent(
+            val sosId = supabaseRepo.saveSosEvent(
                 lat,
                 lng,
                 address,
                 audioUrl
             )
 
-            firebaseRepo.createAlert(
+            supabaseRepo.createAlert(
                 type = "sos_activated",
                 severity = "critical",
                 title = "Emergency SOS",

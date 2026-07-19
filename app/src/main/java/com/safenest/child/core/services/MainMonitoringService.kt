@@ -28,7 +28,7 @@ import com.safenest.child.core.commands.CommandExecutor
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.enforcement.RulesManager
 import com.safenest.child.core.firebase.FirebaseManager
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.core.worker.DataUploadWorker
 import com.safenest.child.core.worker.DailyReportWorker
 import com.safenest.child.core.worker.LocalDbCleanupWorker
@@ -60,7 +60,7 @@ import androidx.core.content.ContextCompat
 class MainMonitoringService : LifecycleService() {
 
     @Inject lateinit var firebase: FirebaseManager
-    @Inject lateinit var firebaseRepo: FirebaseRepository
+    @Inject lateinit var supabaseRepo: SupabaseRepository
     @Inject lateinit var dataStore: DataStoreManager
     @Inject lateinit var locationMonitor: LocationMonitor
     @Inject lateinit var appUsageMonitor: AppUsageMonitor
@@ -134,11 +134,11 @@ class MainMonitoringService : LifecycleService() {
             try {
                 val childId = dataStore.getChildIdSync() ?: return@launch
 
-                firebaseRepo.setOnline(true)
+                supabaseRepo.setOnline(true)
 
                 val token = FirebaseMessaging.getInstance().token.await()
                 dataStore.saveFcmToken(token)
-                firebaseRepo.updateChildProfile(mapOf("fcmToken" to token))
+                supabaseRepo.updateChildProfile(mapOf("fcmToken" to token))
 
                 setupCommandListener(childId)
                 startMonitors()
@@ -171,7 +171,7 @@ class MainMonitoringService : LifecycleService() {
                         @Suppress("UNCHECKED_CAST")
                         val params = change.document.get("params") as? Map<String, Any> ?: emptyMap()
                         lifecycleScope.launch {
-                            firebaseRepo.updateCommandStatus(commandId, "received")
+                            supabaseRepo.updateCommandStatus(commandId, "received")
                             commandExecutor.execute(commandId, type, params)
                         }
                     }
@@ -279,7 +279,7 @@ class MainMonitoringService : LifecycleService() {
             cm.unregisterNetworkCallback(it)
         }
         lifecycleScope.launch {
-            firebaseRepo.setOnline(false)
+            supabaseRepo.setOnline(false)
         }
     }
 

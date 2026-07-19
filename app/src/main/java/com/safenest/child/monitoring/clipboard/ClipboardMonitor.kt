@@ -8,7 +8,7 @@ import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.ClipboardEntity
 import com.safenest.child.core.enforcement.KeywordDetector
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +21,7 @@ import javax.inject.Singleton
 @Singleton
 class ClipboardMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val db: SafeNestDatabase,
     private val dataStore: DataStoreManager,
     private val keywordDetector: KeywordDetector
@@ -71,14 +71,14 @@ class ClipboardMonitor @Inject constructor(
                     )
 
                     try {
-                        firebaseRepo.saveClipboard(text, "clipboard", isFlagged)
+                        supabaseRepo.saveClipboard(text, "clipboard", isFlagged)
                     } catch (e: Exception) {
                         Log.w(TAG, "Firebase write failed, buffered in Room", e)
                     }
 
                     if (isFlagged) {
                         try {
-                            firebaseRepo.createAlert(
+                            supabaseRepo.createAlert(
                                 type = "sensitive_clipboard",
                                 severity = "warning",
                                 title = "Sensitive Clipboard Content",

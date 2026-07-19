@@ -1,0 +1,1095 @@
+build	Set up job	﻿2026-07-19T14:40:07.9644402Z Current runner version: '2.335.1'
+build	Set up job	2026-07-19T14:40:07.9723889Z ##[group]Runner Image Provisioner
+build	Set up job	2026-07-19T14:40:07.9725328Z Hosted Compute Agent
+build	Set up job	2026-07-19T14:40:07.9726305Z Version: 20260707.563
+build	Set up job	2026-07-19T14:40:07.9727472Z Commit: 02667638d2b423fbc733a8e32a88b44996a3ba6e
+build	Set up job	2026-07-19T14:40:07.9728696Z Build Date: 2026-07-07T19:33:50Z
+build	Set up job	2026-07-19T14:40:07.9729819Z Worker ID: {3e096fec-f008-438b-92be-942d2c5ea073}
+build	Set up job	2026-07-19T14:40:07.9731134Z Azure Region: eastus
+build	Set up job	2026-07-19T14:40:07.9732060Z ##[endgroup]
+build	Set up job	2026-07-19T14:40:07.9755144Z ##[group]Operating System
+build	Set up job	2026-07-19T14:40:07.9756259Z Ubuntu
+build	Set up job	2026-07-19T14:40:07.9757193Z 24.04.4
+build	Set up job	2026-07-19T14:40:07.9758215Z LTS
+build	Set up job	2026-07-19T14:40:07.9759111Z ##[endgroup]
+build	Set up job	2026-07-19T14:40:07.9760171Z ##[group]Runner Image
+build	Set up job	2026-07-19T14:40:07.9761410Z Image: ubuntu-24.04
+build	Set up job	2026-07-19T14:40:07.9762415Z Version: 20260714.240.1
+build	Set up job	2026-07-19T14:40:07.9764811Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260714.240/images/ubuntu/Ubuntu2404-Readme.md
+build	Set up job	2026-07-19T14:40:07.9767866Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260714.240
+build	Set up job	2026-07-19T14:40:07.9769641Z ##[endgroup]
+build	Set up job	2026-07-19T14:40:07.9771753Z ##[group]GITHUB_TOKEN Permissions
+build	Set up job	2026-07-19T14:40:07.9795365Z Contents: read
+build	Set up job	2026-07-19T14:40:07.9796418Z Metadata: read
+build	Set up job	2026-07-19T14:40:07.9797689Z Packages: read
+build	Set up job	2026-07-19T14:40:07.9799450Z ##[endgroup]
+build	Set up job	2026-07-19T14:40:07.9803171Z Secret source: Actions
+build	Set up job	2026-07-19T14:40:07.9815479Z Prepare workflow directory
+build	Set up job	2026-07-19T14:40:08.0959778Z Prepare all required actions
+build	Set up job	2026-07-19T14:40:08.1057974Z Getting action download info
+build	Set up job	2026-07-19T14:40:08.3268332Z Download action repository 'actions/checkout@v4' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+build	Set up job	2026-07-19T14:40:08.4828700Z Download action repository 'actions/setup-java@v4' (SHA:c1e323688fd81a25caa38c78aa6df2d33d3e20d9)
+build	Set up job	2026-07-19T14:40:08.7141247Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+build	Set up job	2026-07-19T14:40:09.0156946Z Complete job name: build
+build	Checkout Repository	﻿2026-07-19T14:40:09.0958706Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	Checkout Repository	2026-07-19T14:40:09.0968236Z ##[group]Run actions/checkout@v4
+build	Checkout Repository	2026-07-19T14:40:09.0969072Z with:
+build	Checkout Repository	2026-07-19T14:40:09.0969607Z   repository: spravin777-sp-s/Safenest-child
+build	Checkout Repository	2026-07-19T14:40:09.0974109Z   token: ***
+build	Checkout Repository	2026-07-19T14:40:09.0974694Z   ssh-strict: true
+build	Checkout Repository	2026-07-19T14:40:09.0975177Z   ssh-user: git
+build	Checkout Repository	2026-07-19T14:40:09.0975666Z   persist-credentials: true
+build	Checkout Repository	2026-07-19T14:40:09.0976203Z   clean: true
+build	Checkout Repository	2026-07-19T14:40:09.0976703Z   sparse-checkout-cone-mode: true
+build	Checkout Repository	2026-07-19T14:40:09.0977264Z   fetch-depth: 1
+build	Checkout Repository	2026-07-19T14:40:09.0977738Z   fetch-tags: false
+build	Checkout Repository	2026-07-19T14:40:09.0978222Z   show-progress: true
+build	Checkout Repository	2026-07-19T14:40:09.0978709Z   lfs: false
+build	Checkout Repository	2026-07-19T14:40:09.0979228Z   submodules: false
+build	Checkout Repository	2026-07-19T14:40:09.0979769Z   set-safe-directory: true
+build	Checkout Repository	2026-07-19T14:40:09.0980656Z ##[endgroup]
+build	Checkout Repository	2026-07-19T14:40:09.2134443Z Syncing repository: spravin777-sp-s/Safenest-child
+build	Checkout Repository	2026-07-19T14:40:09.2137955Z ##[group]Getting Git version info
+build	Checkout Repository	2026-07-19T14:40:09.2139812Z Working directory is '/home/runner/work/Safenest-child/Safenest-child'
+build	Checkout Repository	2026-07-19T14:40:09.2187598Z [command]/usr/bin/git version
+build	Checkout Repository	2026-07-19T14:40:09.2335262Z git version 2.54.0
+build	Checkout Repository	2026-07-19T14:40:09.2379567Z ##[endgroup]
+build	Checkout Repository	2026-07-19T14:40:09.2396541Z Temporarily overriding HOME='/home/runner/work/_temp/f86eee4c-230e-4c4f-ad50-1114a3141d7c' before making global git config changes
+build	Checkout Repository	2026-07-19T14:40:09.2400641Z Adding repository directory to the temporary git global config as a safe directory
+build	Checkout Repository	2026-07-19T14:40:09.2405543Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Safenest-child/Safenest-child
+build	Checkout Repository	2026-07-19T14:40:09.2528357Z Deleting the contents of '/home/runner/work/Safenest-child/Safenest-child'
+build	Checkout Repository	2026-07-19T14:40:09.2531247Z ##[group]Initializing the repository
+build	Checkout Repository	2026-07-19T14:40:09.2533026Z [command]/usr/bin/git init /home/runner/work/Safenest-child/Safenest-child
+build	Checkout Repository	2026-07-19T14:40:09.2668039Z hint: Using 'master' as the name for the initial branch. This default branch name
+build	Checkout Repository	2026-07-19T14:40:09.2675320Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build	Checkout Repository	2026-07-19T14:40:09.2677358Z hint: to use in all of your new repositories, which will suppress this warning,
+build	Checkout Repository	2026-07-19T14:40:09.2678829Z hint: call:
+build	Checkout Repository	2026-07-19T14:40:09.2679977Z hint:
+build	Checkout Repository	2026-07-19T14:40:09.2681167Z hint: 	git config --global init.defaultBranch <name>
+build	Checkout Repository	2026-07-19T14:40:09.2682548Z hint:
+build	Checkout Repository	2026-07-19T14:40:09.2684020Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build	Checkout Repository	2026-07-19T14:40:09.2685968Z hint: 'development'. The just-created branch can be renamed via this command:
+build	Checkout Repository	2026-07-19T14:40:09.2687576Z hint:
+build	Checkout Repository	2026-07-19T14:40:09.2688449Z hint: 	git branch -m <name>
+build	Checkout Repository	2026-07-19T14:40:09.2689487Z hint:
+build	Checkout Repository	2026-07-19T14:40:09.2690738Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build	Checkout Repository	2026-07-19T14:40:09.2736760Z Initialized empty Git repository in /home/runner/work/Safenest-child/Safenest-child/.git/
+build	Checkout Repository	2026-07-19T14:40:09.2765102Z [command]/usr/bin/git remote add origin https://github.com/spravin777-sp-s/Safenest-child
+build	Checkout Repository	2026-07-19T14:40:09.2829622Z ##[endgroup]
+build	Checkout Repository	2026-07-19T14:40:09.2831315Z ##[group]Disabling automatic garbage collection
+build	Checkout Repository	2026-07-19T14:40:09.2832809Z [command]/usr/bin/git config --local gc.auto 0
+build	Checkout Repository	2026-07-19T14:40:09.2870640Z ##[endgroup]
+build	Checkout Repository	2026-07-19T14:40:09.2872500Z ##[group]Setting up auth
+build	Checkout Repository	2026-07-19T14:40:09.2885484Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Checkout Repository	2026-07-19T14:40:09.2937237Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Checkout Repository	2026-07-19T14:40:09.3432389Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Checkout Repository	2026-07-19T14:40:09.3494739Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Checkout Repository	2026-07-19T14:40:09.3783739Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Checkout Repository	2026-07-19T14:40:09.3826746Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Checkout Repository	2026-07-19T14:40:09.4073659Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	Checkout Repository	2026-07-19T14:40:09.4117779Z ##[endgroup]
+build	Checkout Repository	2026-07-19T14:40:09.4120264Z ##[group]Fetching the repository
+build	Checkout Repository	2026-07-19T14:40:09.4130353Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +81e9d9e0065875d756a63e31557a7b6d11a81917:refs/remotes/origin/master
+build	Checkout Repository	2026-07-19T14:40:11.9921742Z From https://github.com/spravin777-sp-s/Safenest-child
+build	Checkout Repository	2026-07-19T14:40:11.9941997Z  * [new ref]         81e9d9e0065875d756a63e31557a7b6d11a81917 -> origin/master
+build	Checkout Repository	2026-07-19T14:40:11.9976451Z ##[endgroup]
+build	Checkout Repository	2026-07-19T14:40:11.9977731Z ##[group]Determining the checkout info
+build	Checkout Repository	2026-07-19T14:40:11.9979234Z ##[endgroup]
+build	Checkout Repository	2026-07-19T14:40:11.9990470Z [command]/usr/bin/git sparse-checkout disable
+build	Checkout Repository	2026-07-19T14:40:12.0069904Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build	Checkout Repository	2026-07-19T14:40:12.0142455Z ##[group]Checking out the ref
+build	Checkout Repository	2026-07-19T14:40:12.0144021Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+build	Checkout Repository	2026-07-19T14:40:12.8299722Z Reset branch 'master'
+build	Checkout Repository	2026-07-19T14:40:12.8302661Z branch 'master' set up to track 'origin/master'.
+build	Checkout Repository	2026-07-19T14:40:12.8346544Z ##[endgroup]
+build	Checkout Repository	2026-07-19T14:40:12.8419279Z [command]/usr/bin/git log -1 --format=%H
+build	Checkout Repository	2026-07-19T14:40:12.8464082Z 81e9d9e0065875d756a63e31557a7b6d11a81917
+build	Set up JDK 17	﻿2026-07-19T14:40:12.8775860Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	Set up JDK 17	2026-07-19T14:40:12.8778162Z ##[group]Run actions/setup-java@v4
+build	Set up JDK 17	2026-07-19T14:40:12.8778460Z with:
+build	Set up JDK 17	2026-07-19T14:40:12.8778672Z   java-version: 17
+build	Set up JDK 17	2026-07-19T14:40:12.8778910Z   distribution: temurin
+build	Set up JDK 17	2026-07-19T14:40:12.8779153Z   cache: gradle
+build	Set up JDK 17	2026-07-19T14:40:12.8779381Z   java-package: jdk
+build	Set up JDK 17	2026-07-19T14:40:12.8779624Z   check-latest: false
+build	Set up JDK 17	2026-07-19T14:40:12.8779860Z   server-id: github
+build	Set up JDK 17	2026-07-19T14:40:12.8780117Z   server-username: GITHUB_ACTOR
+build	Set up JDK 17	2026-07-19T14:40:12.8780414Z   server-password: GITHUB_TOKEN
+build	Set up JDK 17	2026-07-19T14:40:12.8780700Z   overwrite-settings: true
+build	Set up JDK 17	2026-07-19T14:40:12.8780961Z   job-status: success
+build	Set up JDK 17	2026-07-19T14:40:12.8784168Z   token: ***
+build	Set up JDK 17	2026-07-19T14:40:12.8784416Z ##[endgroup]
+build	Set up JDK 17	2026-07-19T14:40:13.0605035Z ##[group]Installed distributions
+build	Set up JDK 17	2026-07-19T14:40:13.0821367Z (node:2016) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Set up JDK 17	2026-07-19T14:40:13.0822170Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Set up JDK 17	2026-07-19T14:40:13.0874491Z Resolved Java 17.0.19+10 from tool-cache
+build	Set up JDK 17	2026-07-19T14:40:13.0880085Z Setting Java 17.0.19+10 as the default
+build	Set up JDK 17	2026-07-19T14:40:13.0903722Z Creating toolchains.xml for JDK version 17 from temurin
+build	Set up JDK 17	2026-07-19T14:40:13.1031714Z Writing to /home/runner/.m2/toolchains.xml
+build	Set up JDK 17	2026-07-19T14:40:13.1054138Z 
+build	Set up JDK 17	2026-07-19T14:40:13.1093949Z Java configuration:
+build	Set up JDK 17	2026-07-19T14:40:13.1111564Z   Distribution: temurin
+build	Set up JDK 17	2026-07-19T14:40:13.1156948Z   Version: 17.0.19+10
+build	Set up JDK 17	2026-07-19T14:40:13.1174117Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Set up JDK 17	2026-07-19T14:40:13.1199168Z 
+build	Set up JDK 17	2026-07-19T14:40:13.1225848Z ##[endgroup]
+build	Set up JDK 17	2026-07-19T14:40:13.1294127Z Creating settings.xml with server-id: github
+build	Set up JDK 17	2026-07-19T14:40:13.1314318Z Writing to /home/runner/.m2/settings.xml
+build	Set up JDK 17	2026-07-19T14:40:14.1442146Z gradle cache is not found
+build	Grant execute permission for gradlew	﻿2026-07-19T14:40:14.1608456Z ##[group]Run chmod +x gradlew
+build	Grant execute permission for gradlew	2026-07-19T14:40:14.1608856Z ^[[36;1mchmod +x gradlew^[[0m
+build	Grant execute permission for gradlew	2026-07-19T14:40:14.1695200Z shell: /usr/bin/bash -e {0}
+build	Grant execute permission for gradlew	2026-07-19T14:40:14.1695513Z env:
+build	Grant execute permission for gradlew	2026-07-19T14:40:14.1695886Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Grant execute permission for gradlew	2026-07-19T14:40:14.1696501Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Grant execute permission for gradlew	2026-07-19T14:40:14.1696972Z ##[endgroup]
+build	Build Debug APK	﻿2026-07-19T14:40:14.1849485Z ##[group]Run ./gradlew assembleDebug --stacktrace
+build	Build Debug APK	2026-07-19T14:40:14.1849953Z ^[[36;1m./gradlew assembleDebug --stacktrace^[[0m
+build	Build Debug APK	2026-07-19T14:40:14.1910001Z shell: /usr/bin/bash -e {0}
+build	Build Debug APK	2026-07-19T14:40:14.1910313Z env:
+build	Build Debug APK	2026-07-19T14:40:14.1910700Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Build Debug APK	2026-07-19T14:40:14.1911379Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Build Debug APK	2026-07-19T14:40:14.1911885Z ##[endgroup]
+build	Build Debug APK	2026-07-19T14:40:15.9818147Z Downloading https://services.gradle.org/distributions/gradle-8.5-bin.zip
+build	Build Debug APK	2026-07-19T14:40:19.2029330Z ............10%.............20%............30%.............40%.............50%............60%.............70%.............80%............90%.............100%
+build	Build Debug APK	2026-07-19T14:40:20.6073998Z 
+build	Build Debug APK	2026-07-19T14:40:20.6082975Z Welcome to Gradle 8.5!
+build	Build Debug APK	2026-07-19T14:40:20.6103698Z 
+build	Build Debug APK	2026-07-19T14:40:20.6144138Z Here are the highlights of this release:
+build	Build Debug APK	2026-07-19T14:40:20.6144756Z  - Support for running on Java 21
+build	Build Debug APK	2026-07-19T14:40:20.6145480Z  - Faster first use with Kotlin DSL
+build	Build Debug APK	2026-07-19T14:40:20.6163802Z  - Improved error and warning messages
+build	Build Debug APK	2026-07-19T14:40:20.6195759Z 
+build	Build Debug APK	2026-07-19T14:40:20.6202648Z For more details see https://docs.gradle.org/8.5/release-notes.html
+build	Build Debug APK	2026-07-19T14:40:20.6203684Z 
+build	Build Debug APK	2026-07-19T14:40:20.9034730Z Starting a Gradle Daemon (subsequent builds will be faster)
+build	Build Debug APK	2026-07-19T14:41:36.7064591Z > Task :app:preBuild UP-TO-DATE
+build	Build Debug APK	2026-07-19T14:41:36.8050573Z > Task :app:preDebugBuild UP-TO-DATE
+build	Build Debug APK	2026-07-19T14:41:36.8061853Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+build	Build Debug APK	2026-07-19T14:41:36.8094165Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+build	Build Debug APK	2026-07-19T14:42:06.8061976Z > Task :app:dataBindingMergeDependencyArtifactsDebug
+build	Build Debug APK	2026-07-19T14:42:08.7026116Z > Task :app:generateDebugResValues
+build	Build Debug APK	2026-07-19T14:42:08.7083989Z > Task :app:generateDebugResources
+build	Build Debug APK	2026-07-19T14:42:08.9048397Z > Task :app:injectCrashlyticsMappingFileIdDebug
+build	Build Debug APK	2026-07-19T14:42:08.9084375Z > Task :app:processDebugGoogleServices
+build	Build Debug APK	2026-07-19T14:42:12.4206139Z > Task :app:packageDebugResources
+build	Build Debug APK	2026-07-19T14:42:14.5167677Z > Task :app:parseDebugLocalResources
+build	Build Debug APK	2026-07-19T14:42:14.5180333Z > Task :app:generateDebugBuildConfig
+build	Build Debug APK	2026-07-19T14:42:14.6029298Z > Task :app:mergeDebugResources
+build	Build Debug APK	2026-07-19T14:42:15.0280725Z > Task :app:checkDebugAarMetadata
+build	Build Debug APK	2026-07-19T14:42:16.1044349Z > Task :app:dataBindingGenBaseClassesDebug
+build	Build Debug APK	2026-07-19T14:42:16.2031026Z > Task :app:mapDebugSourceSetPaths
+build	Build Debug APK	2026-07-19T14:42:16.2035871Z > Task :app:createDebugCompatibleScreenManifests
+build	Build Debug APK	2026-07-19T14:42:16.2044541Z > Task :app:extractDeepLinksDebug
+build	Build Debug APK	2026-07-19T14:42:17.2054628Z > Task :app:processDebugMainManifest
+build	Build Debug APK	2026-07-19T14:42:17.4026946Z > Task :app:processDebugManifest
+build	Build Debug APK	2026-07-19T14:42:20.1026207Z > Task :app:javaPreCompileDebug
+build	Build Debug APK	2026-07-19T14:42:20.1027257Z > Task :app:processDebugManifestForPackage
+build	Build Debug APK	2026-07-19T14:42:21.9033468Z > Task :app:mergeDebugShaders
+build	Build Debug APK	2026-07-19T14:42:21.9064244Z > Task :app:compileDebugShaders NO-SOURCE
+build	Build Debug APK	2026-07-19T14:42:21.9071028Z > Task :app:generateDebugAssets UP-TO-DATE
+build	Build Debug APK	2026-07-19T14:42:22.6044326Z > Task :app:mergeDebugAssets
+build	Build Debug APK	2026-07-19T14:42:22.7044495Z > Task :app:compressDebugAssets
+build	Build Debug APK	2026-07-19T14:42:22.7053867Z > Task :app:desugarDebugFileDependencies
+build	Build Debug APK	2026-07-19T14:42:26.9064422Z > Task :app:processDebugResources
+build	Build Debug APK	2026-07-19T14:42:27.0034251Z > Task :app:checkDebugDuplicateClasses
+build	Build Debug APK	2026-07-19T14:42:56.9044435Z > Task :app:kspDebugKotlin
+build	Build Debug APK	2026-07-19T14:43:12.9032593Z > Task :app:mergeExtDexDebug
+build	Build Debug APK	2026-07-19T14:43:26.9066272Z e: [ksp] InjectProcessingStep was unable to process 'CheckInFeature(android.content.Context,com.safenest.child.monitoring.location.LocationMonitor,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:26.9069088Z 
+build	Build Debug APK	2026-07-19T14:43:26.9126640Z 
+build	Build Debug APK	2026-07-19T14:43:26.9126995Z > Task :app:kspDebugKotlin
+build	Build Debug APK	2026-07-19T14:43:26.9144169Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:26.9183938Z     => element (CLASS): com.safenest.child.alerts.CheckInFeature
+build	Build Debug APK	2026-07-19T14:43:26.9204958Z     => element (CONSTRUCTOR): CheckInFeature(android.content.Context,com.safenest.child.monitoring.location.LocationMonitor,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:26.9208577Z     => type (EXECUTABLE constructor): (android.content.Context,com.safenest.child.monitoring.location.LocationMonitor,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:26.9233923Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:26.9243616Z 
+build	Build Debug APK	2026-07-19T14:43:26.9255056Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:26.9276009Z e: [ksp] InjectProcessingStep was unable to process 'SosFeature(android.content.Context,com.safenest.child.monitoring.location.LocationMonitor,error.NonExistentClass,com.safenest.child.data.remote.CloudinaryManager,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:26.9292936Z 
+build	Build Debug APK	2026-07-19T14:43:26.9313782Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:26.9323894Z     => element (CLASS): com.safenest.child.alerts.SosFeature
+build	Build Debug APK	2026-07-19T14:43:26.9335818Z     => element (CONSTRUCTOR): SosFeature(android.content.Context,com.safenest.child.monitoring.location.LocationMonitor,error.NonExistentClass,com.safenest.child.data.remote.CloudinaryManager,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:26.9355522Z     => type (EXECUTABLE constructor): (android.content.Context,com.safenest.child.monitoring.location.LocationMonitor,error.NonExistentClass,com.safenest.child.data.remote.CloudinaryManager,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:26.9373843Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:26.9393606Z 
+build	Build Debug APK	2026-07-19T14:43:26.9402149Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:26.9434932Z e: [ksp] InjectProcessingStep was unable to process 'CommandExecutor(error.NonExistentClass,java.util.Map<java.lang.String,com.safenest.child.core.commands.CommandHandler>)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:26.9436735Z 
+build	Build Debug APK	2026-07-19T14:43:26.9453781Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:26.9469787Z     => element (CLASS): com.safenest.child.core.commands.CommandExecutor
+build	Build Debug APK	2026-07-19T14:43:26.9474285Z     => element (CONSTRUCTOR): CommandExecutor(error.NonExistentClass,java.util.Map<java.lang.String,com.safenest.child.core.commands.CommandHandler>)
+build	Build Debug APK	2026-07-19T14:43:26.9479074Z     => type (EXECUTABLE constructor): (error.NonExistentClass,java.util.Map<java.lang.String,com.safenest.child.core.commands.CommandHandler>)void
+build	Build Debug APK	2026-07-19T14:43:26.9483140Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:26.9484794Z 
+build	Build Debug APK	2026-07-19T14:43:26.9486367Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:26.9490372Z e: [ksp] InjectProcessingStep was unable to process 'AmbientRecordCommandHandler(android.content.Context,com.safenest.child.core.capture.AudioRecordManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:26.9493142Z 
+build	Build Debug APK	2026-07-19T14:43:26.9493789Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:26.9494668Z     => element (CLASS): com.safenest.child.core.commands.handlers.AmbientRecordCommandHandler
+build	Build Debug APK	2026-07-19T14:43:26.9502944Z     => element (CONSTRUCTOR): AmbientRecordCommandHandler(android.content.Context,com.safenest.child.core.capture.AudioRecordManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:26.9507478Z     => type (EXECUTABLE constructor): (android.content.Context,com.safenest.child.core.capture.AudioRecordManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:26.9509791Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:26.9510571Z 
+build	Build Debug APK	2026-07-19T14:43:26.9512132Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:26.9516046Z e: [ksp] InjectProcessingStep was unable to process 'BlockInternetCommandHandler(android.content.Context,com.safenest.child.core.data.DataStoreManager,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:26.9518850Z 
+build	Build Debug APK	2026-07-19T14:43:26.9520167Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:26.9521098Z     => element (CLASS): com.safenest.child.core.commands.handlers.BlockInternetCommandHandler
+build	Build Debug APK	2026-07-19T14:43:26.9564611Z     => element (CONSTRUCTOR): BlockInternetCommandHandler(android.content.Context,com.safenest.child.core.data.DataStoreManager,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:26.9566743Z     => type (EXECUTABLE constructor): (android.content.Context,com.safenest.child.core.data.DataStoreManager,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:26.9613917Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:26.9653571Z 
+build	Build Debug APK	2026-07-19T14:43:26.9685074Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:26.9705970Z e: [ksp] InjectProcessingStep was unable to process 'CameraSnapshotCommandHandler(android.content.Context,com.safenest.child.core.capture.CameraCaptureManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:26.9723662Z 
+build	Build Debug APK	2026-07-19T14:43:26.9773843Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:26.9814081Z     => element (CLASS): com.safenest.child.core.commands.handlers.CameraSnapshotCommandHandler
+build	Build Debug APK	2026-07-19T14:43:26.9855457Z     => element (CONSTRUCTOR): CameraSnapshotCommandHandler(android.content.Context,com.safenest.child.core.capture.CameraCaptureManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:26.9865260Z     => type (EXECUTABLE constructor): (android.content.Context,com.safenest.child.core.capture.CameraCaptureManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:26.9903992Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:26.9925815Z 
+build	Build Debug APK	2026-07-19T14:43:26.9954933Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:26.9993564Z e: [ksp] InjectProcessingStep was unable to process 'ForceSyncCommandHandler(android.content.Context,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.0033736Z 
+build	Build Debug APK	2026-07-19T14:43:27.0034211Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.0074321Z     => element (CLASS): com.safenest.child.core.commands.handlers.ForceSyncCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.0123874Z     => element (CONSTRUCTOR): ForceSyncCommandHandler(android.content.Context,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.0154103Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.0213896Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.0243553Z 
+build	Build Debug APK	2026-07-19T14:43:27.0294947Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.0332826Z e: [ksp] InjectProcessingStep was unable to process 'LiveCommandHandler(android.content.Context,com.safenest.child.core.capture.CameraCaptureManager,com.safenest.child.core.capture.ScreenCaptureManager,com.safenest.child.core.capture.AudioRecordManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.0363763Z 
+build	Build Debug APK	2026-07-19T14:43:27.0393793Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.0424148Z     => element (CLASS): com.safenest.child.core.commands.handlers.LiveCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.0456354Z     => element (CONSTRUCTOR): LiveCommandHandler(android.content.Context,com.safenest.child.core.capture.CameraCaptureManager,com.safenest.child.core.capture.ScreenCaptureManager,com.safenest.child.core.capture.AudioRecordManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.0486189Z     => type (EXECUTABLE constructor): (android.content.Context,com.safenest.child.core.capture.CameraCaptureManager,com.safenest.child.core.capture.ScreenCaptureManager,com.safenest.child.core.capture.AudioRecordManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.0513947Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.0543581Z 
+build	Build Debug APK	2026-07-19T14:43:27.0564742Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.0596216Z e: [ksp] InjectProcessingStep was unable to process 'LockDeviceCommandHandler(android.content.Context,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.0623734Z 
+build	Build Debug APK	2026-07-19T14:43:27.0654034Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.0689400Z     => element (CLASS): com.safenest.child.core.commands.handlers.LockDeviceCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.0733751Z     => element (CONSTRUCTOR): LockDeviceCommandHandler(android.content.Context,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.0774043Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.0798653Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.0853572Z 
+build	Build Debug APK	2026-07-19T14:43:27.0874876Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.0924925Z e: [ksp] InjectProcessingStep was unable to process 'PlaySoundCommandHandler(android.content.Context,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.0973511Z 
+build	Build Debug APK	2026-07-19T14:43:27.0993859Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.1024116Z     => element (CLASS): com.safenest.child.core.commands.handlers.PlaySoundCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.1064201Z     => element (CONSTRUCTOR): PlaySoundCommandHandler(android.content.Context,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.1084068Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.1114764Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.1143838Z 
+build	Build Debug APK	2026-07-19T14:43:27.1164891Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.1224546Z e: [ksp] InjectProcessingStep was unable to process 'RequestLocationCommandHandler(error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.1243589Z 
+build	Build Debug APK	2026-07-19T14:43:27.1275115Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.1314230Z     => element (CLASS): com.safenest.child.core.commands.handlers.RequestLocationCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.1343935Z     => element (CONSTRUCTOR): RequestLocationCommandHandler(error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.1363918Z     => type (EXECUTABLE constructor): (error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.1403894Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.1423500Z 
+build	Build Debug APK	2026-07-19T14:43:27.1464834Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.1485190Z e: [ksp] InjectProcessingStep was unable to process 'ScheduleTaskCommandHandler(android.content.Context,error.NonExistentClass,javax.inject.Provider<com.safenest.child.core.commands.CommandExecutor>)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.1523636Z 
+build	Build Debug APK	2026-07-19T14:43:27.1563842Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.1564724Z     => element (CLASS): com.safenest.child.core.commands.handlers.ScheduleTaskCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.1604889Z     => element (CONSTRUCTOR): ScheduleTaskCommandHandler(android.content.Context,error.NonExistentClass,javax.inject.Provider<com.safenest.child.core.commands.CommandExecutor>)
+build	Build Debug APK	2026-07-19T14:43:27.1624626Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,javax.inject.Provider<com.safenest.child.core.commands.CommandExecutor>)void
+build	Build Debug APK	2026-07-19T14:43:27.1684107Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.1684730Z 
+build	Build Debug APK	2026-07-19T14:43:27.1725067Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.1745652Z e: [ksp] InjectProcessingStep was unable to process 'ScheduledAmbientCommandHandler(android.content.Context,com.safenest.child.core.capture.AudioRecordManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.1747909Z 
+build	Build Debug APK	2026-07-19T14:43:27.1748066Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.1748792Z     => element (CLASS): com.safenest.child.core.commands.handlers.ScheduledAmbientCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.1750939Z     => element (CONSTRUCTOR): ScheduledAmbientCommandHandler(android.content.Context,com.safenest.child.core.capture.AudioRecordManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.1754222Z     => type (EXECUTABLE constructor): (android.content.Context,com.safenest.child.core.capture.AudioRecordManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.1776174Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.1776618Z 
+build	Build Debug APK	2026-07-19T14:43:27.1778245Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.1781829Z e: [ksp] InjectProcessingStep was unable to process 'ScheduledCameraCommandHandler(android.content.Context,com.safenest.child.core.capture.CameraCaptureManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.1804599Z 
+build	Build Debug APK	2026-07-19T14:43:27.1804764Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.1805528Z     => element (CLASS): com.safenest.child.core.commands.handlers.ScheduledCameraCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.1807820Z     => element (CONSTRUCTOR): ScheduledCameraCommandHandler(android.content.Context,com.safenest.child.core.capture.CameraCaptureManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.1811002Z     => type (EXECUTABLE constructor): (android.content.Context,com.safenest.child.core.capture.CameraCaptureManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.1813691Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.1814108Z 
+build	Build Debug APK	2026-07-19T14:43:27.1815390Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.1818409Z e: [ksp] InjectProcessingStep was unable to process 'ScheduledVideoCommandHandler(android.content.Context,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.1820147Z 
+build	Build Debug APK	2026-07-19T14:43:27.1820301Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.1821052Z     => element (CLASS): com.safenest.child.core.commands.handlers.ScheduledVideoCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.1822804Z     => element (CONSTRUCTOR): ScheduledVideoCommandHandler(android.content.Context,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.1857762Z     => type (EXECUTABLE constructor): (android.content.Context,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.1859140Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.1859985Z 
+build	Build Debug APK	2026-07-19T14:43:27.1861298Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.1863930Z e: [ksp] InjectProcessingStep was unable to process 'ScreenRecordCommandHandler(error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.1865053Z 
+build	Build Debug APK	2026-07-19T14:43:27.1865205Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.1865896Z     => element (CLASS): com.safenest.child.core.commands.handlers.ScreenRecordCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.1866939Z     => element (CONSTRUCTOR): ScreenRecordCommandHandler(error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.1867789Z     => type (EXECUTABLE constructor): (error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.1868448Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.1868831Z 
+build	Build Debug APK	2026-07-19T14:43:27.1870051Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.1923780Z e: [ksp] InjectProcessingStep was unable to process 'ScreenshotCommandHandler(android.content.Context,com.safenest.child.core.capture.ScreenCaptureManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.1926171Z 
+build	Build Debug APK	2026-07-19T14:43:27.1926336Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.1927060Z     => element (CLASS): com.safenest.child.core.commands.handlers.ScreenshotCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.1929401Z     => element (CONSTRUCTOR): ScreenshotCommandHandler(android.content.Context,com.safenest.child.core.capture.ScreenCaptureManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.1932517Z     => type (EXECUTABLE constructor): (android.content.Context,com.safenest.child.core.capture.ScreenCaptureManager,com.safenest.child.data.remote.CloudinaryManager,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.1934655Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.1935083Z 
+build	Build Debug APK	2026-07-19T14:43:27.1936372Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.1938924Z e: [ksp] InjectProcessingStep was unable to process 'SendAlertCommandHandler(android.content.Context,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.1940665Z 
+build	Build Debug APK	2026-07-19T14:43:27.1940819Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.1941511Z     => element (CLASS): com.safenest.child.core.commands.handlers.SendAlertCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.1942750Z     => element (CONSTRUCTOR): SendAlertCommandHandler(android.content.Context,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.1984465Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.1985529Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.1985950Z 
+build	Build Debug APK	2026-07-19T14:43:27.1987175Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.1989848Z e: [ksp] InjectProcessingStep was unable to process 'SetAppBlockCommandHandler(com.safenest.child.core.data.DataStoreManager,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.1991278Z 
+build	Build Debug APK	2026-07-19T14:43:27.1991432Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.1992120Z     => element (CLASS): com.safenest.child.core.commands.handlers.SetAppBlockCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.1993744Z     => element (CONSTRUCTOR): SetAppBlockCommandHandler(com.safenest.child.core.data.DataStoreManager,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.1995713Z     => type (EXECUTABLE constructor): (com.safenest.child.core.data.DataStoreManager,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.1996740Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.1997134Z 
+build	Build Debug APK	2026-07-19T14:43:27.1998337Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2000994Z e: [ksp] InjectProcessingStep was unable to process 'UpdateRulesCommandHandler(com.safenest.child.core.enforcement.RulesManager,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2002486Z 
+build	Build Debug APK	2026-07-19T14:43:27.2002631Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2043608Z     => element (CLASS): com.safenest.child.core.commands.handlers.UpdateRulesCommandHandler
+build	Build Debug APK	2026-07-19T14:43:27.2045204Z     => element (CONSTRUCTOR): UpdateRulesCommandHandler(com.safenest.child.core.enforcement.RulesManager,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.2046852Z     => type (EXECUTABLE constructor): (com.safenest.child.core.enforcement.RulesManager,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.2048006Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2048445Z 
+build	Build Debug APK	2026-07-19T14:43:27.2049698Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2052329Z e: [ksp] InjectProcessingStep was unable to process 'KeywordDetector(error.NonExistentClass,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2053926Z 
+build	Build Debug APK	2026-07-19T14:43:27.2054086Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2054685Z     => element (CLASS): com.safenest.child.core.enforcement.KeywordDetector
+build	Build Debug APK	2026-07-19T14:43:27.2055888Z     => element (CONSTRUCTOR): KeywordDetector(error.NonExistentClass,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:27.2073837Z     => type (EXECUTABLE constructor): (error.NonExistentClass,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:27.2074988Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2075400Z 
+build	Build Debug APK	2026-07-19T14:43:27.2076635Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2080947Z e: [ksp] InjectProcessingStep was unable to process 'RulesManager(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.AppBlockerOverlay,com.safenest.child.core.data.local.SafeNestDatabase)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2083889Z 
+build	Build Debug APK	2026-07-19T14:43:27.2084044Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2084592Z     => element (CLASS): com.safenest.child.core.enforcement.RulesManager
+build	Build Debug APK	2026-07-19T14:43:27.2087090Z     => element (CONSTRUCTOR): RulesManager(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.AppBlockerOverlay,com.safenest.child.core.data.local.SafeNestDatabase)
+build	Build Debug APK	2026-07-19T14:43:27.2091276Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.AppBlockerOverlay,com.safenest.child.core.data.local.SafeNestDatabase)void
+build	Build Debug APK	2026-07-19T14:43:27.2134370Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2134827Z 
+build	Build Debug APK	2026-07-19T14:43:27.2136088Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2139783Z e: [ksp] InjectProcessingStep was unable to process 'DailyReportGenerator(error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2141666Z 
+build	Build Debug APK	2026-07-19T14:43:27.2141813Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2142385Z     => element (CLASS): com.safenest.child.core.firebase.DailyReportGenerator
+build	Build Debug APK	2026-07-19T14:43:27.2144376Z     => element (CONSTRUCTOR): DailyReportGenerator(error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:27.2146859Z     => type (EXECUTABLE constructor): (error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:27.2148427Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2148878Z 
+build	Build Debug APK	2026-07-19T14:43:27.2150010Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2152011Z e: [ksp] InjectProcessingStep was unable to process 'firebase' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2152806Z 
+build	Build Debug APK	2026-07-19T14:43:27.2152956Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2194056Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2194854Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2195341Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2195708Z 
+build	Build Debug APK	2026-07-19T14:43:27.2196929Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2198930Z e: [ksp] InjectProcessingStep was unable to process 'firebaseRepo' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2199740Z 
+build	Build Debug APK	2026-07-19T14:43:27.2199881Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2200447Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2201141Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2201594Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2201958Z 
+build	Build Debug APK	2026-07-19T14:43:27.2203391Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2205960Z e: [ksp] InjectProcessingStep was unable to process 'dataStore' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2206789Z 
+build	Build Debug APK	2026-07-19T14:43:27.2206945Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2207501Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2208224Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2208737Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2209132Z 
+build	Build Debug APK	2026-07-19T14:43:27.2210403Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2212541Z e: [ksp] InjectProcessingStep was unable to process 'locationMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2254010Z 
+build	Build Debug APK	2026-07-19T14:43:27.2254201Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2254816Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2255532Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2256027Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2256811Z 
+build	Build Debug APK	2026-07-19T14:43:27.2258079Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2260791Z e: [ksp] InjectProcessingStep was unable to process 'appUsageMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2261683Z 
+build	Build Debug APK	2026-07-19T14:43:27.2261837Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2262422Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2263399Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2263944Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2264349Z 
+build	Build Debug APK	2026-07-19T14:43:27.2265568Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2267713Z e: [ksp] InjectProcessingStep was unable to process 'smsMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2268551Z 
+build	Build Debug APK	2026-07-19T14:43:27.2268693Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2269290Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2269993Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2270472Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2270872Z 
+build	Build Debug APK	2026-07-19T14:43:27.2272130Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2314798Z e: [ksp] InjectProcessingStep was unable to process 'callLogMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2315731Z 
+build	Build Debug APK	2026-07-19T14:43:27.2315891Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2316529Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2317245Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2317741Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2318087Z 
+build	Build Debug APK	2026-07-19T14:43:27.2319107Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2321009Z e: [ksp] InjectProcessingStep was unable to process 'deviceEventMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2322259Z 
+build	Build Debug APK	2026-07-19T14:43:27.2322418Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2322982Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2360855Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2361395Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2361806Z 
+build	Build Debug APK	2026-07-19T14:43:27.2363038Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2365356Z e: [ksp] InjectProcessingStep was unable to process 'clipboardMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2366213Z 
+build	Build Debug APK	2026-07-19T14:43:27.2366358Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2366950Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2367662Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2368189Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2368581Z 
+build	Build Debug APK	2026-07-19T14:43:27.2369809Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2372272Z e: [ksp] InjectProcessingStep was unable to process 'searchMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2373114Z 
+build	Build Debug APK	2026-07-19T14:43:27.2413677Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2414392Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2415100Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2415603Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2415994Z 
+build	Build Debug APK	2026-07-19T14:43:27.2417269Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2419376Z e: [ksp] InjectProcessingStep was unable to process 'rulesManager' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2420250Z 
+build	Build Debug APK	2026-07-19T14:43:27.2420394Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2420999Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2421706Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2422189Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2422586Z 
+build	Build Debug APK	2026-07-19T14:43:27.2424004Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2425976Z e: [ksp] InjectProcessingStep was unable to process 'commandExecutor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2426781Z 
+build	Build Debug APK	2026-07-19T14:43:27.2426907Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2427451Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2428165Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2428613Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2428978Z 
+build	Build Debug APK	2026-07-19T14:43:27.2430111Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2431983Z e: [ksp] InjectProcessingStep was unable to process 'contactsSync' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2432732Z 
+build	Build Debug APK	2026-07-19T14:43:27.2432863Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2474013Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2474907Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2475379Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2476246Z 
+build	Build Debug APK	2026-07-19T14:43:27.2477438Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2479446Z e: [ksp] InjectProcessingStep was unable to process 'batteryMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2480297Z 
+build	Build Debug APK	2026-07-19T14:43:27.2480432Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2715996Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2716749Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2717199Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2717556Z 
+build	Build Debug APK	2026-07-19T14:43:27.2718643Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2720588Z e: [ksp] InjectProcessingStep was unable to process 'appInstallMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2721468Z 
+build	Build Debug APK	2026-07-19T14:43:27.2721614Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2722795Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2724203Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2724736Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2725139Z 
+build	Build Debug APK	2026-07-19T14:43:27.2726373Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2728527Z e: [ksp] InjectProcessingStep was unable to process 'browserHistoryMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2729406Z 
+build	Build Debug APK	2026-07-19T14:43:27.2729538Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2730103Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2730792Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2731257Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2731639Z 
+build	Build Debug APK	2026-07-19T14:43:27.2732854Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2765436Z e: [ksp] InjectProcessingStep was unable to process 'networkMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2766327Z 
+build	Build Debug APK	2026-07-19T14:43:27.2766478Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2767051Z     => element (CLASS): com.safenest.child.core.services.MainMonitoringService
+build	Build Debug APK	2026-07-19T14:43:27.2767743Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.2768230Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2768620Z 
+build	Build Debug APK	2026-07-19T14:43:27.2769827Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2771823Z e: [ksp] InjectProcessingStep was unable to process 'firebaseRepo' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2772708Z 
+build	Build Debug APK	2026-07-19T14:43:27.2772858Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2773657Z     => element (CLASS): com.safenest.child.core.services.SafeNestAccessibilityService
+build	Build Debug APK	2026-07-19T14:43:27.2774420Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.2774983Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2775401Z 
+build	Build Debug APK	2026-07-19T14:43:27.2776681Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2779083Z e: [ksp] InjectProcessingStep was unable to process 'db' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2779833Z 
+build	Build Debug APK	2026-07-19T14:43:27.2779976Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2780612Z     => element (CLASS): com.safenest.child.core.services.SafeNestAccessibilityService
+build	Build Debug APK	2026-07-19T14:43:27.2781428Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.2781954Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2782347Z 
+build	Build Debug APK	2026-07-19T14:43:27.2834005Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2836038Z e: [ksp] InjectProcessingStep was unable to process 'dataStore' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2836809Z 
+build	Build Debug APK	2026-07-19T14:43:27.2836975Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2837569Z     => element (CLASS): com.safenest.child.core.services.SafeNestAccessibilityService
+build	Build Debug APK	2026-07-19T14:43:27.2838285Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.2838773Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2839122Z 
+build	Build Debug APK	2026-07-19T14:43:27.2840695Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2842668Z e: [ksp] InjectProcessingStep was unable to process 'keywordDetector' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2843667Z 
+build	Build Debug APK	2026-07-19T14:43:27.2843812Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2844401Z     => element (CLASS): com.safenest.child.core.services.SafeNestAccessibilityService
+build	Build Debug APK	2026-07-19T14:43:27.2845107Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.2845593Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2845958Z 
+build	Build Debug APK	2026-07-19T14:43:27.2847091Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2849110Z e: [ksp] InjectProcessingStep was unable to process 'rulesManager' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2849974Z 
+build	Build Debug APK	2026-07-19T14:43:27.2850112Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2850710Z     => element (CLASS): com.safenest.child.core.services.SafeNestAccessibilityService
+build	Build Debug APK	2026-07-19T14:43:27.2851429Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.2851906Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2852256Z 
+build	Build Debug APK	2026-07-19T14:43:27.2893754Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2895968Z e: [ksp] InjectProcessingStep was unable to process 'searchMonitor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2896833Z 
+build	Build Debug APK	2026-07-19T14:43:27.2896994Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2897655Z     => element (CLASS): com.safenest.child.core.services.SafeNestAccessibilityService
+build	Build Debug APK	2026-07-19T14:43:27.2898456Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.2898998Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2899378Z 
+build	Build Debug APK	2026-07-19T14:43:27.2900619Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2902675Z e: [ksp] InjectProcessingStep was unable to process 'commandExecutor' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2904272Z 
+build	Build Debug APK	2026-07-19T14:43:27.2904427Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2905001Z     => element (CLASS): com.safenest.child.core.services.SafeNestFCMService
+build	Build Debug APK	2026-07-19T14:43:27.2905681Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.2906203Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2906586Z 
+build	Build Debug APK	2026-07-19T14:43:27.2907806Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2909841Z e: [ksp] InjectProcessingStep was unable to process 'firebaseRepo' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2910704Z 
+build	Build Debug APK	2026-07-19T14:43:27.2910850Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2911431Z     => element (CLASS): com.safenest.child.core.services.SafeNestFCMService
+build	Build Debug APK	2026-07-19T14:43:27.2912134Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.2912673Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2913098Z 
+build	Build Debug APK	2026-07-19T14:43:27.2954770Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2957383Z e: [ksp] InjectProcessingStep was unable to process 'dataStore' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2958210Z 
+build	Build Debug APK	2026-07-19T14:43:27.2958369Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2958942Z     => element (CLASS): com.safenest.child.core.services.SafeNestFCMService
+build	Build Debug APK	2026-07-19T14:43:27.2959646Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.2960171Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2960558Z 
+build	Build Debug APK	2026-07-19T14:43:27.2961823Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2964111Z e: [ksp] InjectProcessingStep was unable to process 'firebaseRepo' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2964969Z 
+build	Build Debug APK	2026-07-19T14:43:27.2965605Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2966287Z     => element (CLASS): com.safenest.child.core.services.SafeNestNotificationListener
+build	Build Debug APK	2026-07-19T14:43:27.2967074Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.2967609Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.2967987Z 
+build	Build Debug APK	2026-07-19T14:43:27.2969257Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.2971188Z e: [ksp] InjectProcessingStep was unable to process 'db' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.2971953Z 
+build	Build Debug APK	2026-07-19T14:43:27.2972106Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.2972748Z     => element (CLASS): com.safenest.child.core.services.SafeNestNotificationListener
+build	Build Debug APK	2026-07-19T14:43:27.3014208Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.3014811Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3015203Z 
+build	Build Debug APK	2026-07-19T14:43:27.3016465Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3018348Z e: [ksp] InjectProcessingStep was unable to process 'dataStore' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3018981Z 
+build	Build Debug APK	2026-07-19T14:43:27.3019103Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3019689Z     => element (CLASS): com.safenest.child.core.services.SafeNestNotificationListener
+build	Build Debug APK	2026-07-19T14:43:27.3020365Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.3020821Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3021905Z 
+build	Build Debug APK	2026-07-19T14:43:27.3023091Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3025342Z e: [ksp] InjectProcessingStep was unable to process 'keywordDetector' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3026176Z 
+build	Build Debug APK	2026-07-19T14:43:27.3026315Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3026927Z     => element (CLASS): com.safenest.child.core.services.SafeNestNotificationListener
+build	Build Debug APK	2026-07-19T14:43:27.3027677Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.3028232Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3028613Z 
+build	Build Debug APK	2026-07-19T14:43:27.3029801Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3032988Z e: [ksp] InjectProcessingStep was unable to process 'AppUsageMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3068785Z 
+build	Build Debug APK	2026-07-19T14:43:27.3068963Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3069569Z     => element (CLASS): com.safenest.child.monitoring.appusage.AppUsageMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3071513Z     => element (CONSTRUCTOR): AppUsageMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:27.3074641Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:27.3076380Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3076812Z 
+build	Build Debug APK	2026-07-19T14:43:27.3078049Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3081338Z e: [ksp] InjectProcessingStep was unable to process 'CallLogMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3113722Z 
+build	Build Debug APK	2026-07-19T14:43:27.3113899Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3114498Z     => element (CLASS): com.safenest.child.monitoring.calls.CallLogMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3116390Z     => element (CONSTRUCTOR): CallLogMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:27.3119312Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:27.3121072Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3121481Z 
+build	Build Debug APK	2026-07-19T14:43:27.3122706Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3126925Z e: [ksp] InjectProcessingStep was unable to process 'ClipboardMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.KeywordDetector)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3129723Z 
+build	Build Debug APK	2026-07-19T14:43:27.3129863Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3130838Z     => element (CLASS): com.safenest.child.monitoring.clipboard.ClipboardMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3167562Z     => element (CONSTRUCTOR): ClipboardMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.KeywordDetector)
+build	Build Debug APK	2026-07-19T14:43:27.3171959Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.KeywordDetector)void
+build	Build Debug APK	2026-07-19T14:43:27.3174712Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3175161Z 
+build	Build Debug APK	2026-07-19T14:43:27.3176460Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3178857Z e: [ksp] InjectProcessingStep was unable to process 'ContactsSync(android.content.Context,error.NonExistentClass)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3179925Z 
+build	Build Debug APK	2026-07-19T14:43:27.3180052Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3180570Z     => element (CLASS): com.safenest.child.monitoring.contacts.ContactsSync
+build	Build Debug APK	2026-07-19T14:43:27.3181827Z     => element (CONSTRUCTOR): ContactsSync(android.content.Context,error.NonExistentClass)
+build	Build Debug APK	2026-07-19T14:43:27.3182893Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass)void
+build	Build Debug APK	2026-07-19T14:43:27.3234208Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3234663Z 
+build	Build Debug APK	2026-07-19T14:43:27.3235859Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3238833Z e: [ksp] InjectProcessingStep was unable to process 'AppInstallMonitor(android.content.Context,error.NonExistentClass,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3240687Z 
+build	Build Debug APK	2026-07-19T14:43:27.3240824Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3241409Z     => element (CLASS): com.safenest.child.monitoring.device.AppInstallMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3243027Z     => element (CONSTRUCTOR): AppInstallMonitor(android.content.Context,error.NonExistentClass,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:27.3245586Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:27.3247097Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3247500Z 
+build	Build Debug APK	2026-07-19T14:43:27.3248729Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3252044Z e: [ksp] InjectProcessingStep was unable to process 'BatteryMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3304474Z 
+build	Build Debug APK	2026-07-19T14:43:27.3304651Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3305199Z     => element (CLASS): com.safenest.child.monitoring.device.BatteryMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3306945Z     => element (CONSTRUCTOR): BatteryMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:27.3309686Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:27.3312041Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3312451Z 
+build	Build Debug APK	2026-07-19T14:43:27.3313887Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3315928Z e: [ksp] InjectProcessingStep was unable to process 'firebaseRepo' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3316756Z 
+build	Build Debug APK	2026-07-19T14:43:27.3316899Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3317464Z     => element (CLASS): com.safenest.child.monitoring.device.BatteryReceiver
+build	Build Debug APK	2026-07-19T14:43:27.3318156Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.3318667Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3319030Z 
+build	Build Debug APK	2026-07-19T14:43:27.3320227Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3343833Z e: [ksp] InjectProcessingStep was unable to process 'BrowserHistoryMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3346254Z 
+build	Build Debug APK	2026-07-19T14:43:27.3346409Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3347015Z     => element (CLASS): com.safenest.child.monitoring.device.BrowserHistoryMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3348948Z     => element (CONSTRUCTOR): BrowserHistoryMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:27.3351800Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:27.3353685Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3354086Z 
+build	Build Debug APK	2026-07-19T14:43:27.3355269Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3358459Z e: [ksp] InjectProcessingStep was unable to process 'DeviceEventMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3360575Z 
+build	Build Debug APK	2026-07-19T14:43:27.3360723Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3361292Z     => element (CLASS): com.safenest.child.monitoring.device.DeviceEventMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3403512Z     => element (CONSTRUCTOR): DeviceEventMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:27.3406444Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:27.3408220Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3408639Z 
+build	Build Debug APK	2026-07-19T14:43:27.3409793Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3412858Z e: [ksp] InjectProcessingStep was unable to process 'NetworkMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3415293Z 
+build	Build Debug APK	2026-07-19T14:43:27.3415423Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3415958Z     => element (CLASS): com.safenest.child.monitoring.device.NetworkMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3417933Z     => element (CONSTRUCTOR): NetworkMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:27.3420917Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:27.3422701Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3423103Z 
+build	Build Debug APK	2026-07-19T14:43:27.3464740Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3468224Z e: [ksp] InjectProcessingStep was unable to process 'LocationMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3470437Z 
+build	Build Debug APK	2026-07-19T14:43:27.3470587Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3471585Z     => element (CLASS): com.safenest.child.monitoring.location.LocationMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3473745Z     => element (CONSTRUCTOR): LocationMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)
+build	Build Debug APK	2026-07-19T14:43:27.3476702Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager)void
+build	Build Debug APK	2026-07-19T14:43:27.3478615Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3479042Z 
+build	Build Debug APK	2026-07-19T14:43:27.3480283Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3524478Z e: [ksp] InjectProcessingStep was unable to process 'SearchMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.KeywordDetector)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3527120Z 
+build	Build Debug APK	2026-07-19T14:43:27.3527291Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3527853Z     => element (CLASS): com.safenest.child.monitoring.search.SearchMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3530330Z     => element (CONSTRUCTOR): SearchMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.KeywordDetector)
+build	Build Debug APK	2026-07-19T14:43:27.3534546Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.KeywordDetector)void
+build	Build Debug APK	2026-07-19T14:43:27.3536880Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3537278Z 
+build	Build Debug APK	2026-07-19T14:43:27.3538462Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3542436Z e: [ksp] InjectProcessingStep was unable to process 'SmsMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.KeywordDetector)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3585304Z 
+build	Build Debug APK	2026-07-19T14:43:27.3586027Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3586590Z     => element (CLASS): com.safenest.child.monitoring.sms.SmsMonitor
+build	Build Debug APK	2026-07-19T14:43:27.3589057Z     => element (CONSTRUCTOR): SmsMonitor(android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.KeywordDetector)
+build	Build Debug APK	2026-07-19T14:43:27.3593418Z     => type (EXECUTABLE constructor): (android.content.Context,error.NonExistentClass,com.safenest.child.core.data.local.SafeNestDatabase,com.safenest.child.core.data.DataStoreManager,com.safenest.child.core.enforcement.KeywordDetector)void
+build	Build Debug APK	2026-07-19T14:43:27.3595750Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3596166Z 
+build	Build Debug APK	2026-07-19T14:43:27.3597399Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3599440Z e: [ksp] InjectProcessingStep was unable to process 'firebase' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3600272Z 
+build	Build Debug APK	2026-07-19T14:43:27.3600422Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3600995Z     => element (CLASS): com.safenest.child.presentation.ui.ChildChatActivity
+build	Build Debug APK	2026-07-19T14:43:27.3601977Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.3602470Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3602870Z 
+build	Build Debug APK	2026-07-19T14:43:27.3644394Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3646442Z e: [ksp] InjectProcessingStep was unable to process 'dataStore' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3647221Z 
+build	Build Debug APK	2026-07-19T14:43:27.3647360Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3647918Z     => element (CLASS): com.safenest.child.presentation.ui.ChildChatActivity
+build	Build Debug APK	2026-07-19T14:43:27.3648601Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.3649053Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3649401Z 
+build	Build Debug APK	2026-07-19T14:43:27.3650598Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3652493Z e: [ksp] InjectProcessingStep was unable to process 'dataStore' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3653425Z 
+build	Build Debug APK	2026-07-19T14:43:27.3653564Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3654103Z     => element (CLASS): com.safenest.child.presentation.ui.ChildStatusActivity
+build	Build Debug APK	2026-07-19T14:43:27.3674061Z     => element (FIELD): firebaseRepository
+build	Build Debug APK	2026-07-19T14:43:27.3674674Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3675055Z 
+build	Build Debug APK	2026-07-19T14:43:27.3676238Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3678254Z e: [ksp] InjectProcessingStep was unable to process 'sosManager' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3679103Z 
+build	Build Debug APK	2026-07-19T14:43:27.3679261Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3679868Z     => element (CLASS): com.safenest.child.presentation.ui.ChildStatusActivity
+build	Build Debug APK	2026-07-19T14:43:27.3680604Z     => element (FIELD): firebaseRepository
+build	Build Debug APK	2026-07-19T14:43:27.3681160Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3681536Z 
+build	Build Debug APK	2026-07-19T14:43:27.3682741Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3726191Z e: [ksp] InjectProcessingStep was unable to process 'firebaseRepository' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3727154Z 
+build	Build Debug APK	2026-07-19T14:43:27.3727308Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3727914Z     => element (CLASS): com.safenest.child.presentation.ui.ChildStatusActivity
+build	Build Debug APK	2026-07-19T14:43:27.3728721Z     => element (FIELD): firebaseRepository
+build	Build Debug APK	2026-07-19T14:43:27.3729250Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3729625Z 
+build	Build Debug APK	2026-07-19T14:43:27.3730885Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3732927Z e: [ksp] InjectProcessingStep was unable to process 'firebase' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3733908Z 
+build	Build Debug APK	2026-07-19T14:43:27.3734060Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3734626Z     => element (CLASS): com.safenest.child.presentation.ui.ConsentActivity
+build	Build Debug APK	2026-07-19T14:43:27.3735304Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.3735795Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3736177Z 
+build	Build Debug APK	2026-07-19T14:43:27.3737420Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3739854Z e: [ksp] InjectProcessingStep was unable to process 'dataStore' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3740643Z 
+build	Build Debug APK	2026-07-19T14:43:27.3740778Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3741345Z     => element (CLASS): com.safenest.child.presentation.ui.ConsentActivity
+build	Build Debug APK	2026-07-19T14:43:27.3742045Z     => element (FIELD): firebase
+build	Build Debug APK	2026-07-19T14:43:27.3742564Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3742959Z 
+build	Build Debug APK	2026-07-19T14:43:27.3784623Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3788853Z e: [ksp] InjectProcessingStep was unable to process 'DataUploadWorker(android.content.Context,androidx.work.WorkerParameters,com.safenest.child.core.data.local.SafeNestDatabase,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager,com.safenest.child.data.remote.CloudinaryManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3791851Z 
+build	Build Debug APK	2026-07-19T14:43:27.3792004Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3792555Z     => element (CLASS): com.safenest.child.core.worker.DataUploadWorker
+build	Build Debug APK	2026-07-19T14:43:27.3796133Z     => element (CONSTRUCTOR): DataUploadWorker(android.content.Context,androidx.work.WorkerParameters,com.safenest.child.core.data.local.SafeNestDatabase,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager,com.safenest.child.data.remote.CloudinaryManager)
+build	Build Debug APK	2026-07-19T14:43:27.3801008Z     => type (EXECUTABLE constructor): (android.content.Context,androidx.work.WorkerParameters,com.safenest.child.core.data.local.SafeNestDatabase,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager,com.safenest.child.data.remote.CloudinaryManager)void
+build	Build Debug APK	2026-07-19T14:43:27.3845440Z     => type (ERROR parameter type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3845898Z 
+build	Build Debug APK	2026-07-19T14:43:27.3847130Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3851401Z e: [ksp] AssistedInjectProcessingStep was unable to process 'DataUploadWorker(android.content.Context,androidx.work.WorkerParameters,com.safenest.child.core.data.local.SafeNestDatabase,error.NonExistentClass,com.safenest.child.core.data.DataStoreManager,com.safenest.child.data.remote.CloudinaryManager)' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3875447Z 
+build	Build Debug APK	2026-07-19T14:43:27.3875626Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3876193Z     => element (CLASS): com.safenest.child.core.worker.DataUploadWorker
+build	Build Debug APK	2026-07-19T14:43:27.3876843Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.3877368Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3877766Z 
+build	Build Debug APK	2026-07-19T14:43:27.3879035Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3881500Z e: [ksp] AssistedFactoryProcessingStep was unable to process 'com.safenest.child.core.worker.DataUploadWorker_AssistedFactory' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3882813Z 
+build	Build Debug APK	2026-07-19T14:43:27.3882954Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3923837Z     => element (CLASS): com.safenest.child.core.worker.DataUploadWorker
+build	Build Debug APK	2026-07-19T14:43:27.3924528Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.3925009Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3925369Z 
+build	Build Debug APK	2026-07-19T14:43:27.3926576Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3929135Z e: [ksp] AssistedProcessingStep was unable to process 'context' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3929977Z 
+build	Build Debug APK	2026-07-19T14:43:27.3930133Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3930676Z     => element (CLASS): com.safenest.child.core.worker.DataUploadWorker
+build	Build Debug APK	2026-07-19T14:43:27.3931348Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.3931872Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3932256Z 
+build	Build Debug APK	2026-07-19T14:43:27.3933731Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3935803Z e: [ksp] AssistedProcessingStep was unable to process 'params' because 'error.NonExistentClass' could not be resolved.
+build	Build Debug APK	2026-07-19T14:43:27.3936638Z 
+build	Build Debug APK	2026-07-19T14:43:27.3936801Z Dependency trace:
+build	Build Debug APK	2026-07-19T14:43:27.3937394Z     => element (CLASS): com.safenest.child.core.worker.DataUploadWorker
+build	Build Debug APK	2026-07-19T14:43:27.3938043Z     => element (FIELD): firebaseRepo
+build	Build Debug APK	2026-07-19T14:43:27.3938550Z     => type (ERROR field type): error.NonExistentClass
+build	Build Debug APK	2026-07-19T14:43:27.3938934Z 
+build	Build Debug APK	2026-07-19T14:43:27.3940162Z If type 'error.NonExistentClass' is a generated type, check above for compilation errors that may have prevented the type from being generated. Otherwise, ensure that type 'error.NonExistentClass' is on your classpath.
+build	Build Debug APK	2026-07-19T14:43:27.3941761Z e: Error occurred in KSP, check log for detail
+build	Build Debug APK	2026-07-19T14:45:22.2027895Z 
+build	Build Debug APK	2026-07-19T14:45:22.2063954Z > Task :app:kspDebugKotlin FAILED
+build	Build Debug APK	2026-07-19T14:45:36.8051975Z 
+build	Build Debug APK	2026-07-19T14:45:36.8084200Z FAILURE: Build failed with an exception.
+build	Build Debug APK	2026-07-19T14:45:36.8113618Z 
+build	Build Debug APK	2026-07-19T14:45:36.8113985Z * What went wrong:
+build	Build Debug APK	2026-07-19T14:45:36.8114508Z Execution failed for task ':app:kspDebugKotlin'.
+build	Build Debug APK	2026-07-19T14:45:36.8115826Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+build	Build Debug APK	2026-07-19T14:45:36.8116991Z    > Compilation error. See log for more details
+build	Build Debug APK	2026-07-19T14:45:36.8117294Z 
+build	Build Debug APK	2026-07-19T14:45:36.8117404Z * Try:
+build	Build Debug APK	2026-07-19T14:45:36.8117820Z > Run with --info or --debug option to get more log output.
+build	Build Debug APK	2026-07-19T14:45:36.8118407Z > Run with --scan to get full insights.
+build	Build Debug APK	2026-07-19T14:45:36.8118932Z > Get more help at https://help.gradle.org.
+build	Build Debug APK	2026-07-19T14:45:36.8119279Z 
+build	Build Debug APK	2026-07-19T14:45:36.8119423Z * Exception is:
+build	Build Debug APK	2026-07-19T14:45:36.8120152Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:kspDebugKotlin'.
+build	Build Debug APK	2026-07-19T14:45:36.8122308Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:148)
+build	Build Debug APK	2026-07-19T14:45:36.8123918Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:282)
+build	Build Debug APK	2026-07-19T14:45:36.8125201Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:146)
+build	Build Debug APK	2026-07-19T14:45:36.8126916Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:134)
+build	Build Debug APK	2026-07-19T14:45:36.8128610Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+build	Build Debug APK	2026-07-19T14:45:36.8130352Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+build	Build Debug APK	2026-07-19T14:45:36.8132122Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+build	Build Debug APK	2026-07-19T14:45:36.8174081Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+build	Build Debug APK	2026-07-19T14:45:36.8175727Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+build	Build Debug APK	2026-07-19T14:45:36.8177769Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+build	Build Debug APK	2026-07-19T14:45:36.8179312Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+build	Build Debug APK	2026-07-19T14:45:36.8180773Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-19T14:45:36.8182479Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-19T14:45:36.8205148Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-19T14:45:36.8206852Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-19T14:45:36.8208287Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.8209554Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-19T14:45:36.8210404Z 25 actionable tasks: 25 executed
+build	Build Debug APK	2026-07-19T14:45:36.8211271Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.8235200Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-19T14:45:36.8244988Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+build	Build Debug APK	2026-07-19T14:45:36.8274291Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-19T14:45:36.8334429Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+build	Build Debug APK	2026-07-19T14:45:36.8354534Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+build	Build Debug APK	2026-07-19T14:45:36.8374565Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+build	Build Debug APK	2026-07-19T14:45:36.8420586Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-19T14:45:36.8424315Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+build	Build Debug APK	2026-07-19T14:45:36.8464718Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-19T14:45:36.8467074Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+build	Build Debug APK	2026-07-19T14:45:36.8468762Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
+build	Build Debug APK	2026-07-19T14:45:36.8470100Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
+build	Build Debug APK	2026-07-19T14:45:36.8471568Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+build	Build Debug APK	2026-07-19T14:45:36.8515532Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+build	Build Debug APK	2026-07-19T14:45:36.8544860Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+build	Build Debug APK	2026-07-19T14:45:36.8584209Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:283)
+build	Build Debug APK	2026-07-19T14:45:36.8603629Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+build	Build Debug APK	2026-07-19T14:45:36.8643956Z 	at org.gradle.internal.Factories$1.create(Factories.java:31)
+build	Build Debug APK	2026-07-19T14:45:36.8645064Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:336)
+build	Build Debug APK	2026-07-19T14:45:36.8704212Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:319)
+build	Build Debug APK	2026-07-19T14:45:36.8724176Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLock(DefaultWorkerLeaseService.java:324)
+build	Build Debug APK	2026-07-19T14:45:36.8764338Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:126)
+build	Build Debug APK	2026-07-19T14:45:36.8784319Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:92)
+build	Build Debug APK	2026-07-19T14:45:36.8824108Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:78)
+build	Build Debug APK	2026-07-19T14:45:36.8834251Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:66)
+build	Build Debug APK	2026-07-19T14:45:36.8863935Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:256)
+build	Build Debug APK	2026-07-19T14:45:36.8865287Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+build	Build Debug APK	2026-07-19T14:45:36.8866799Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+build	Build Debug APK	2026-07-19T14:45:36.8868282Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-19T14:45:36.8869746Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.8871253Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-19T14:45:36.8872762Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.8874409Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+build	Build Debug APK	2026-07-19T14:45:36.8875837Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.run(DefaultBuildOperationExecutor.java:68)
+build	Build Debug APK	2026-07-19T14:45:36.8877240Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:233)
+build	Build Debug APK	2026-07-19T14:45:36.8878498Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:216)
+build	Build Debug APK	2026-07-19T14:45:36.8879908Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:199)
+build	Build Debug APK	2026-07-19T14:45:36.8881313Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:166)
+build	Build Debug APK	2026-07-19T14:45:36.8882495Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+build	Build Debug APK	2026-07-19T14:45:36.8924470Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+build	Build Debug APK	2026-07-19T14:45:36.8925463Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.8926424Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+build	Build Debug APK	2026-07-19T14:45:36.8927881Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-19T14:45:36.8929844Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-19T14:45:36.8931596Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-19T14:45:36.8932996Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.8934690Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-19T14:45:36.8936161Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.8937664Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-19T14:45:36.8939620Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+build	Build Debug APK	2026-07-19T14:45:36.8940923Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+build	Build Debug APK	2026-07-19T14:45:36.8942021Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+build	Build Debug APK	2026-07-19T14:45:36.8983667Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:67)
+build	Build Debug APK	2026-07-19T14:45:36.8985159Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:37)
+build	Build Debug APK	2026-07-19T14:45:36.8986508Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:41)
+build	Build Debug APK	2026-07-19T14:45:36.8987816Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:74)
+build	Build Debug APK	2026-07-19T14:45:36.8989028Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+build	Build Debug APK	2026-07-19T14:45:36.8990213Z 	at org.gradle.internal.execution.steps.CreateOutputsStep.execute(CreateOutputsStep.java:50)
+build	Build Debug APK	2026-07-19T14:45:36.8991455Z 	at org.gradle.internal.execution.steps.CreateOutputsStep.execute(CreateOutputsStep.java:28)
+build	Build Debug APK	2026-07-19T14:45:36.8993414Z 	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.executeDelegateBroadcastingChanges(CaptureStateAfterExecutionStep.java:100)
+build	Build Debug APK	2026-07-19T14:45:36.8995397Z 	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.execute(CaptureStateAfterExecutionStep.java:72)
+build	Build Debug APK	2026-07-19T14:45:36.9015188Z 	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.execute(CaptureStateAfterExecutionStep.java:50)
+build	Build Debug APK	2026-07-19T14:45:36.9016780Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:40)
+build	Build Debug APK	2026-07-19T14:45:36.9018261Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
+build	Build Debug APK	2026-07-19T14:45:36.9019723Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:179)
+build	Build Debug APK	2026-07-19T14:45:36.9021089Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:70)
+build	Build Debug APK	2026-07-19T14:45:36.9064210Z 	at org.gradle.internal.Either$Right.fold(Either.java:175)
+build	Build Debug APK	2026-07-19T14:45:36.9065130Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.9066218Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:68)
+build	Build Debug APK	2026-07-19T14:45:36.9067404Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:46)
+build	Build Debug APK	2026-07-19T14:45:36.9068730Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:36)
+build	Build Debug APK	2026-07-19T14:45:36.9070738Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:25)
+build	Build Debug APK	2026-07-19T14:45:36.9072132Z 	at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:36)
+build	Build Debug APK	2026-07-19T14:45:36.9073637Z 	at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:22)
+build	Build Debug APK	2026-07-19T14:45:36.9074876Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:91)
+build	Build Debug APK	2026-07-19T14:45:36.9076179Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:55)
+build	Build Debug APK	2026-07-19T14:45:36.9077338Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:55)
+build	Build Debug APK	2026-07-19T14:45:36.9078565Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:37)
+build	Build Debug APK	2026-07-19T14:45:36.9079706Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
+build	Build Debug APK	2026-07-19T14:45:36.9081027Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
+build	Build Debug APK	2026-07-19T14:45:36.9082596Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+build	Build Debug APK	2026-07-19T14:45:36.9127530Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+build	Build Debug APK	2026-07-19T14:45:36.9129267Z 	at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:76)
+build	Build Debug APK	2026-07-19T14:45:36.9130689Z 	at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:37)
+build	Build Debug APK	2026-07-19T14:45:36.9131928Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:108)
+build	Build Debug APK	2026-07-19T14:45:36.9133000Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:55)
+build	Build Debug APK	2026-07-19T14:45:36.9134588Z 	at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:71)
+build	Build Debug APK	2026-07-19T14:45:36.9136286Z 	at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:45)
+build	Build Debug APK	2026-07-19T14:45:36.9137917Z 	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.executeWithNonEmptySources(SkipEmptyWorkStep.java:177)
+build	Build Debug APK	2026-07-19T14:45:36.9139330Z 	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:86)
+build	Build Debug APK	2026-07-19T14:45:36.9140555Z 	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:53)
+build	Build Debug APK	2026-07-19T14:45:36.9142081Z 	at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:32)
+build	Build Debug APK	2026-07-19T14:45:36.9169620Z 	at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:21)
+build	Build Debug APK	2026-07-19T14:45:36.9171500Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+build	Build Debug APK	2026-07-19T14:45:36.9173533Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+build	Build Debug APK	2026-07-19T14:45:36.9175526Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+build	Build Debug APK	2026-07-19T14:45:36.9177104Z 	at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:75)
+build	Build Debug APK	2026-07-19T14:45:36.9178533Z 	at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:41)
+build	Build Debug APK	2026-07-19T14:45:36.9180221Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:66)
+build	Build Debug APK	2026-07-19T14:45:36.9182127Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:66)
+build	Build Debug APK	2026-07-19T14:45:36.9206212Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:38)
+build	Build Debug APK	2026-07-19T14:45:36.9208363Z 	at org.gradle.internal.execution.steps.AssignWorkspaceStep.lambda$execute$0(AssignWorkspaceStep.java:32)
+build	Build Debug APK	2026-07-19T14:45:36.9209655Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:293)
+build	Build Debug APK	2026-07-19T14:45:36.9210881Z 	at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:30)
+build	Build Debug APK	2026-07-19T14:45:36.9212153Z 	at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:21)
+build	Build Debug APK	2026-07-19T14:45:36.9213615Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:37)
+build	Build Debug APK	2026-07-19T14:45:36.9214831Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:27)
+build	Build Debug APK	2026-07-19T14:45:36.9215944Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:47)
+build	Build Debug APK	2026-07-19T14:45:36.9216989Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:34)
+build	Build Debug APK	2026-07-19T14:45:36.9218190Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
+build	Build Debug APK	2026-07-19T14:45:36.9219707Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:145)
+build	Build Debug APK	2026-07-19T14:45:36.9221574Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:134)
+build	Build Debug APK	2026-07-19T14:45:36.9249316Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+build	Build Debug APK	2026-07-19T14:45:36.9251183Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+build	Build Debug APK	2026-07-19T14:45:36.9252905Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+build	Build Debug APK	2026-07-19T14:45:36.9254810Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+build	Build Debug APK	2026-07-19T14:45:36.9256324Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+build	Build Debug APK	2026-07-19T14:45:36.9257826Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+build	Build Debug APK	2026-07-19T14:45:36.9259268Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+build	Build Debug APK	2026-07-19T14:45:36.9260639Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-19T14:45:36.9262254Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-19T14:45:36.9285305Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-19T14:45:36.9287063Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-19T14:45:36.9288567Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.9290042Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-19T14:45:36.9291508Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.9292936Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-19T14:45:36.9294744Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+build	Build Debug APK	2026-07-19T14:45:36.9296495Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-19T14:45:36.9297801Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+build	Build Debug APK	2026-07-19T14:45:36.9299548Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+build	Build Debug APK	2026-07-19T14:45:36.9301298Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+build	Build Debug APK	2026-07-19T14:45:36.9323683Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-19T14:45:36.9325554Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+build	Build Debug APK	2026-07-19T14:45:36.9327212Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-19T14:45:36.9329571Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+build	Build Debug APK	2026-07-19T14:45:36.9331232Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
+build	Build Debug APK	2026-07-19T14:45:36.9332545Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
+build	Build Debug APK	2026-07-19T14:45:36.9334105Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+build	Build Debug APK	2026-07-19T14:45:36.9335712Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+build	Build Debug APK	2026-07-19T14:45:36.9337091Z Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+build	Build Debug APK	2026-07-19T14:45:36.9338565Z 	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+build	Build Debug APK	2026-07-19T14:45:36.9339958Z 	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:119)
+build	Build Debug APK	2026-07-19T14:45:36.9341636Z 	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
+build	Build Debug APK	2026-07-19T14:45:36.9383693Z 	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
+build	Build Debug APK	2026-07-19T14:45:36.9385058Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
+build	Build Debug APK	2026-07-19T14:45:36.9386434Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
+build	Build Debug APK	2026-07-19T14:45:36.9387816Z 	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
+build	Build Debug APK	2026-07-19T14:45:36.9389237Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
+build	Build Debug APK	2026-07-19T14:45:36.9390438Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+build	Build Debug APK	2026-07-19T14:45:36.9391390Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+build	Build Debug APK	2026-07-19T14:45:36.9392849Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-19T14:45:36.9424686Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-19T14:45:36.9426491Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-19T14:45:36.9428078Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.9451917Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-19T14:45:36.9453906Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.9455383Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-19T14:45:36.9456848Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+build	Build Debug APK	2026-07-19T14:45:36.9458664Z 	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+build	Build Debug APK	2026-07-19T14:45:36.9459985Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
+build	Build Debug APK	2026-07-19T14:45:36.9461296Z 	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:170)
+build	Build Debug APK	2026-07-19T14:45:36.9462852Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:187)
+build	Build Debug APK	2026-07-19T14:45:36.9475155Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:120)
+build	Build Debug APK	2026-07-19T14:45:36.9476971Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:162)
+build	Build Debug APK	2026-07-19T14:45:36.9478224Z 	at org.gradle.internal.Factories$1.create(Factories.java:31)
+build	Build Debug APK	2026-07-19T14:45:36.9479271Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
+build	Build Debug APK	2026-07-19T14:45:36.9480732Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+build	Build Debug APK	2026-07-19T14:45:36.9482256Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:133)
+build	Build Debug APK	2026-07-19T14:45:36.9501096Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:157)
+build	Build Debug APK	2026-07-19T14:45:36.9502825Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:126)
+build	Build Debug APK	2026-07-19T14:45:36.9504280Z 	... 2 more
+build	Build Debug APK	2026-07-19T14:45:36.9504476Z 
+build	Build Debug APK	2026-07-19T14:45:36.9504484Z 
+build	Build Debug APK	2026-07-19T14:45:36.9504623Z BUILD FAILED in 5m 21s
+build	Build Debug APK	2026-07-19T14:45:37.4500683Z ##[error]Process completed with exit code 1.
+build	Post Set up JDK 17	﻿2026-07-19T14:45:37.4933099Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	Post Set up JDK 17	2026-07-19T14:45:37.4935632Z Post job cleanup.
+build	Post Set up JDK 17	2026-07-19T14:45:37.7490536Z (node:2301) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Post Set up JDK 17	2026-07-19T14:45:37.7491780Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Post Checkout Repository	﻿2026-07-19T14:45:37.7874452Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	Post Checkout Repository	2026-07-19T14:45:37.7876676Z Post job cleanup.
+build	Post Checkout Repository	2026-07-19T14:45:37.8901058Z [command]/usr/bin/git version
+build	Post Checkout Repository	2026-07-19T14:45:37.8968920Z git version 2.54.0
+build	Post Checkout Repository	2026-07-19T14:45:37.9038939Z Temporarily overriding HOME='/home/runner/work/_temp/357c4f94-2247-42a3-b47e-dbe1f8ca8ae8' before making global git config changes
+build	Post Checkout Repository	2026-07-19T14:45:37.9057088Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Checkout Repository	2026-07-19T14:45:37.9058464Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Safenest-child/Safenest-child
+build	Post Checkout Repository	2026-07-19T14:45:37.9120737Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Checkout Repository	2026-07-19T14:45:37.9158368Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Checkout Repository	2026-07-19T14:45:37.9526930Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Checkout Repository	2026-07-19T14:45:37.9560760Z http.https://github.com/.extraheader
+build	Post Checkout Repository	2026-07-19T14:45:37.9584353Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build	Post Checkout Repository	2026-07-19T14:45:37.9626460Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Checkout Repository	2026-07-19T14:45:38.0046986Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Checkout Repository	2026-07-19T14:45:38.0154777Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Complete job	﻿2026-07-19T14:45:38.0986380Z Cleaning up orphan processes
+build	Complete job	2026-07-19T14:45:38.1289754Z Terminate orphan process: pid (2076) (java)
+build	Complete job	2026-07-19T14:45:38.1325988Z Terminate orphan process: pid (2184) (java)
+build	Complete job	2026-07-19T14:45:38.1339142Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

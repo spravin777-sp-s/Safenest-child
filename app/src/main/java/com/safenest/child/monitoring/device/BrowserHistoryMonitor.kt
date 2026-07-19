@@ -8,7 +8,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.WebHistoryEntity
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +19,7 @@ import javax.inject.Singleton
 @Singleton
 class BrowserHistoryMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val db: SafeNestDatabase,
     private val dataStore: DataStoreManager
 ) {

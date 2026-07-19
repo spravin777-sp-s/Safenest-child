@@ -12,7 +12,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.CallEntity
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,7 +25,7 @@ import javax.inject.Singleton
 @Singleton
 class CallLogMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val db: SafeNestDatabase,
     private val dataStore: DataStoreManager
 ) {
@@ -126,7 +126,7 @@ class CallLogMonitor @Inject constructor(
                 )
 
                 try {
-                    firebaseRepo.saveCall(
+                    supabaseRepo.saveCall(
                         mapOf(
                             "contactName" to name,
                             "contactNumber" to number,
@@ -148,7 +148,7 @@ class CallLogMonitor @Inject constructor(
                         val callCount = previousCalls.size + 1
                         val totalDuration = previousCalls.sumOf { it.durationSeconds } + duration
                         if (callCount >= 3) {
-                            firebaseRepo.createAlert(
+                            supabaseRepo.createAlert(
                                 type = "unknown_caller",
                                 severity = "warning",
                                 title = "Repeated Unknown Caller",
@@ -161,7 +161,7 @@ class CallLogMonitor @Inject constructor(
                                 )
                             )
                         } else {
-                            firebaseRepo.createAlert(
+                            supabaseRepo.createAlert(
                                 type = "unknown_caller",
                                 severity = "info",
                                 title = "Unknown Caller",
@@ -181,7 +181,7 @@ class CallLogMonitor @Inject constructor(
 
                 // Upsert caller to Firebase contacts list
                 try {
-                    firebaseRepo.upsertContact(name, number, isKnownContact, "phone")
+                    supabaseRepo.upsertContact(name, number, isKnownContact, "phone")
                 } catch (e: Exception) {
                     Log.w(TAG, "Failed to upsert caller contact", e)
                 }

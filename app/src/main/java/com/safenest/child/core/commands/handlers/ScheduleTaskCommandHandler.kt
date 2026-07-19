@@ -4,7 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.safenest.child.core.commands.CommandHandler
 import com.safenest.child.core.commands.CommandExecutor
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
@@ -14,7 +14,7 @@ import javax.inject.Provider
 
 class ScheduleTaskCommandHandler @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val commandExecutorProvider: Provider<CommandExecutor>
 ) : CommandHandler {
 
@@ -25,7 +25,7 @@ class ScheduleTaskCommandHandler @Inject constructor(
         val intervalSeconds = (params["intervalSeconds"] as? Number)?.toInt() ?: 300
         val durationSeconds = (params["durationSeconds"] as? Number)?.toInt() ?: 30
 
-        firebaseRepo.updateCommandStatus(commandId, "executing", mapOf("status" to "waiting for start time"))
+        supabaseRepo.updateCommandStatus(commandId, "executing", mapOf("status" to "waiting for start time"))
 
         com.safenest.child.core.commands.GlobalCommandScope.launchCommand {
             try {
@@ -46,7 +46,7 @@ class ScheduleTaskCommandHandler @Inject constructor(
                     }
 
                     if (isWithinWindow) {
-                        firebaseRepo.updateCommandStatus(commandId, "executing", mapOf("status" to "running task"))
+                        supabaseRepo.updateCommandStatus(commandId, "executing", mapOf("status" to "running task"))
                         
                         // Execute the corresponding sub-command
                         when (scheduleType) {
@@ -84,7 +84,7 @@ class ScheduleTaskCommandHandler @Inject constructor(
                     delay(intervalSeconds * 1000L)
                 }
             } catch (e: Exception) {
-                firebaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to (e.message ?: "Unknown error")))
+                supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to (e.message ?: "Unknown error")))
             }
         }
     }

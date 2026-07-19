@@ -239,6 +239,18 @@ class SupabaseRepository @Inject constructor(
         return "sos_event_id"
     }
 
+    suspend fun saveMediaCapture(
+        type: String, storageUrl: String, fileSize: Long
+    ) {
+        val capture = MediaCapture(
+            type = type,
+            storageUrl = storageUrl,
+            fileSize = fileSize,
+            timestamp = System.currentTimeMillis()
+        )
+        supabaseManager.primaryClient.postgrest["media_captures"].insert(capture)
+    }
+
     // ═══ COMMANDS ═══
 
     suspend fun updateCommandStatus(

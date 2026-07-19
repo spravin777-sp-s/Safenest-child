@@ -16,7 +16,7 @@ import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.MessageEntity
 import com.safenest.child.core.enforcement.KeywordDetector
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,7 +29,7 @@ import javax.inject.Singleton
 @Singleton
 class SmsMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val db: SafeNestDatabase,
     private val dataStore: DataStoreManager,
     private val keywordDetector: KeywordDetector
@@ -93,7 +93,7 @@ class SmsMonitor @Inject constructor(
                 val isKnown = contactName != address
                 val flags = keywordDetector.analyzeTextReturnFlags(body)
                 val flagsJson = Gson().toJson(flags)
-                if (FirebaseRepository.isDuplicate("sms", address, body, direction)) return@launch
+                if (SupabaseRepository.isDuplicate("sms", address, body, direction)) return@launch
 
                 db.messageDao().insert(
                     MessageEntity(
@@ -111,7 +111,7 @@ class SmsMonitor @Inject constructor(
                 )
 
                 try {
-                    firebaseRepo.saveMessage(
+                    supabaseRepo.saveMessage(
                         mapOf(
                             "platform" to "sms",
                             "direction" to direction,
@@ -130,7 +130,7 @@ class SmsMonitor @Inject constructor(
                 // Raise parent alert if critical keyword found
                 if (flags.any { it.severity == "critical" }) {
                     try {
-                        firebaseRepo.createAlert(
+                        supabaseRepo.createAlert(
                             type = "keyword_detected",
                             severity = "critical",
                             title = "Critical keyword in SMS",
@@ -149,7 +149,7 @@ class SmsMonitor @Inject constructor(
 
                 // Sync contact info to Firestore contacts list
                 try {
-                    firebaseRepo.upsertContact(contactName, address, isKnown, "sms")
+                    supabaseRepo.upsertContact(contactName, address, isKnown, "sms")
                 } catch (e: Exception) {
                     Log.w(TAG, "Failed to upsert contact in Firebase", e)
                 }

@@ -13,7 +13,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.DeviceEventEntity
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,7 +25,7 @@ import javax.inject.Singleton
 @Singleton
 class DeviceEventMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val db: SafeNestDatabase,
     private val dataStore: DataStoreManager
 ) {
@@ -54,25 +54,25 @@ class DeviceEventMonitor @Inject constructor(
                 when (intent.action) {
                     Intent.ACTION_SCREEN_ON -> {
                         scope.launch {
-                            firebaseRepo.updateScreenOn(true)
-                            firebaseRepo.saveDeviceEvent("screen_on", mapOf("event" to "User turned screen on"))
+                            supabaseRepo.updateScreenOn(true)
+                            supabaseRepo.saveDeviceEvent("screen_on", mapOf("event" to "User turned screen on"))
                         }
                     }
                     Intent.ACTION_SCREEN_OFF -> {
                         scope.launch {
-                            firebaseRepo.updateScreenOn(false)
-                            firebaseRepo.saveDeviceEvent("screen_off", mapOf("event" to "User turned screen off"))
+                            supabaseRepo.updateScreenOn(false)
+                            supabaseRepo.saveDeviceEvent("screen_off", mapOf("event" to "User turned screen off"))
                         }
                     }
                     Intent.ACTION_AIRPLANE_MODE_CHANGED -> {
                         val enabled = intent.getBooleanExtra("state", false)
                         scope.launch {
-                            firebaseRepo.saveDeviceEvent(
+                            supabaseRepo.saveDeviceEvent(
                                 "airplane_mode",
                                 mapOf("enabled" to enabled)
                             )
                             if (enabled) {
-                                firebaseRepo.updateStatus(
+                                supabaseRepo.updateStatus(
                                     mapOf("online" to false, "networkType" to "airplane_mode")
                                 )
                             }
@@ -80,22 +80,22 @@ class DeviceEventMonitor @Inject constructor(
                     }
                     "android.intent.action.ACTION_POWER_CONNECTED" -> {
                         scope.launch {
-                            firebaseRepo.saveDeviceEvent(
+                            supabaseRepo.saveDeviceEvent(
                                 "charging_started", mapOf("charging" to true)
                             )
                         }
                     }
                     "android.intent.action.ACTION_POWER_DISCONNECTED" -> {
                         scope.launch {
-                            firebaseRepo.saveDeviceEvent(
+                            supabaseRepo.saveDeviceEvent(
                                 "charging_stopped", mapOf("charging" to false)
                             )
                         }
                     }
                     "android.intent.action.BATTERY_LOW" -> {
                         scope.launch {
-                            firebaseRepo.saveDeviceEvent("low_battery", mapOf())
-                            firebaseRepo.createAlert(
+                            supabaseRepo.saveDeviceEvent("low_battery", mapOf())
+                            supabaseRepo.createAlert(
                                 type = "low_battery",
                                 severity = "warning",
                                 title = "Battery Low",
@@ -115,8 +115,8 @@ class DeviceEventMonitor @Inject constructor(
                                 } catch (e: SecurityException) {
                                     "Permission Denied"
                                 }
-                                firebaseRepo.saveDeviceEvent("sim_changed", mapOf("newNumber" to newNumber))
-                                firebaseRepo.createAlert(
+                                supabaseRepo.saveDeviceEvent("sim_changed", mapOf("newNumber" to newNumber))
+                                supabaseRepo.createAlert(
                                     type = "sim_changed",
                                     severity = "critical",
                                     title = "SIM Card Changed",
@@ -143,8 +143,8 @@ class DeviceEventMonitor @Inject constructor(
                     val isVpn = caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
                     if (isVpn) {
                         scope.launch {
-                            firebaseRepo.saveDeviceEvent("vpn_detected", mapOf("active" to true))
-                            firebaseRepo.createAlert(
+                            supabaseRepo.saveDeviceEvent("vpn_detected", mapOf("active" to true))
+                            supabaseRepo.createAlert(
                                 type = "vpn_detected",
                                 severity = "warning",
                                 title = "VPN Detected",
@@ -162,7 +162,7 @@ class DeviceEventMonitor @Inject constructor(
                         else -> "none"
                     }
                     scope.launch {
-                        firebaseRepo.updateStatus(mapOf("networkType" to networkType))
+                        supabaseRepo.updateStatus(mapOf("networkType" to networkType))
                     }
                 }
             })
@@ -188,7 +188,7 @@ class DeviceEventMonitor @Inject constructor(
                 val isCharging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
                     status == BatteryManager.BATTERY_STATUS_FULL
 
-                firebaseRepo.updateStatus(
+                supabaseRepo.updateStatus(
                     mapOf(
                         "batteryLevel" to batteryPct,
                         "batteryCharging" to isCharging
@@ -207,7 +207,7 @@ class DeviceEventMonitor @Inject constructor(
                         )
                     )
                     try {
-                        firebaseRepo.createAlert(
+                        supabaseRepo.createAlert(
                             type = "low_battery",
                             severity = "warning",
                             title = "Battery Low",

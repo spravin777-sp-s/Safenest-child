@@ -4,7 +4,7 @@ import android.content.Context
 import android.provider.ContactsContract
 import android.util.Log
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -16,7 +16,7 @@ import javax.inject.Singleton
 @Singleton
 class ContactsSync @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository
+    private val supabaseRepo: SupabaseRepository
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -39,7 +39,7 @@ class ContactsSync @Inject constructor(
                         val number = c.getString(1) ?: continue
                         val normalized = normalizePhoneNumber(number)
 
-                        firebaseRepo.upsertContact(
+                        supabaseRepo.upsertContact(
                             name = name,
                             phone = normalized,
                             isInPhoneBook = true,

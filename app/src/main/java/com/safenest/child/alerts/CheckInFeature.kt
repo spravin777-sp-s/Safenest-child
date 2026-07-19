@@ -5,7 +5,7 @@ import android.location.Geocoder
 import android.util.Log
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.monitoring.location.LocationMonitor
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -18,7 +18,7 @@ import javax.inject.Singleton
 class CheckInFeature @Inject constructor(
     @ApplicationContext private val context: Context,
     private val locationMonitor: LocationMonitor,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val dataStore: DataStoreManager
 ) {
     suspend fun sendCheckIn(message: String): Result<Unit> = withContext(Dispatchers.IO) {
@@ -45,10 +45,10 @@ class CheckInFeature @Inject constructor(
             )
 
             // 4. Record device event
-            firebaseRepo.saveDeviceEvent("check_in", detail)
+            supabaseRepo.saveDeviceEvent("check_in", detail)
 
             // 5. Create parents alert notification
-            firebaseRepo.createAlert(
+            supabaseRepo.createAlert(
                 type = "check_in",
                 severity = "info",
                 title = "Safe Check-In",

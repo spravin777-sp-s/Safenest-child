@@ -6,7 +6,7 @@ import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
 import com.safenest.child.core.capture.CameraCaptureManager
 import com.safenest.child.core.commands.CommandHandler
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.data.remote.CloudinaryManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.delay
@@ -16,11 +16,11 @@ class ScheduledCameraCommandHandler @Inject constructor(
     @ApplicationContext private val context: Context,
     private val cameraCaptureManager: CameraCaptureManager,
     private val cloudinaryManager: CloudinaryManager,
-    private val firebaseRepo: FirebaseRepository
+    private val supabaseRepo: SupabaseRepository
 ) : CommandHandler {
     override suspend fun execute(commandId: String, params: Map<String, Any>) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            firebaseRepo.updateCommandStatus(commandId, "failed",
+            supabaseRepo.updateCommandStatus(commandId, "failed",
                 mapOf("error" to "Camera permission not granted."))
             return
         }
@@ -29,27 +29,27 @@ class ScheduledCameraCommandHandler @Inject constructor(
         val totalCaptures = (params["totalCaptures"] as? Number)?.toInt() ?: 10
         val useFront = params["camera"] as? String == "front"
 
-        firebaseRepo.updateCommandStatus(commandId, "executing")
+        supabaseRepo.updateCommandStatus(commandId, "executing")
 
         com.safenest.child.core.commands.GlobalCommandScope.launchCommand {
             for (i in 1..totalCaptures) {
                 try {
                     val bitmap = cameraCaptureManager.capturePhoto(useFront) ?: continue
                     val result = cloudinaryManager.uploadCameraPhoto(bitmap)
-                    firebaseRepo.saveMediaCapture("scheduled_camera", result.secureUrl, "", result.fileSize, 0, "scheduled")
+                    supabaseRepo.saveMediaCapture("scheduled_camera", result.secureUrl, "", result.fileSize, 0, "scheduled")
 
-                    firebaseRepo.updateCommandStatus(commandId, "executing",
+                    supabaseRepo.updateCommandStatus(commandId, "executing",
                         mapOf("progress" to "$i/$totalCaptures", "currentCapture" to i))
 
                     if (i < totalCaptures) delay(intervalSeconds * 1000L)
                 } catch (e: Exception) {
-                    firebaseRepo.updateCommandStatus(commandId, "failed",
+                    supabaseRepo.updateCommandStatus(commandId, "failed",
                         mapOf("error" to "Capture $i failed: ${e.message}", "completedCaptures" to (i - 1)))
                     return@launchCommand
                 }
             }
 
-            firebaseRepo.updateCommandStatus(commandId, "done",
+            supabaseRepo.updateCommandStatus(commandId, "done",
                 mapOf("totalCaptures" to totalCaptures, "intervalSeconds" to intervalSeconds))
         }
     }

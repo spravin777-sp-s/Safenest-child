@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable
 import android.util.Log
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.core.storage.FirebaseStorageManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -21,7 +21,7 @@ import javax.inject.Singleton
 @Singleton
 class AppInstallMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val storageManager: FirebaseStorageManager,
     private val dataStore: DataStoreManager
 ) {
@@ -67,7 +67,7 @@ class AppInstallMonitor @Inject constructor(
 
                 syncAppInfo(packageName, appName, version, permissions)
 
-                firebaseRepo.createAlert(
+                supabaseRepo.createAlert(
                     type = "app_installed",
                     severity = "warning",
                     title = "New App Installed",
@@ -75,7 +75,7 @@ class AppInstallMonitor @Inject constructor(
                     sourceApp = "system",
                     sourceData = mapOf("packageName" to packageName, "appName" to appName)
                 )
-                firebaseRepo.saveDeviceEvent(
+                supabaseRepo.saveDeviceEvent(
                     "app_installed",
                     mapOf("packageName" to packageName, "appName" to appName)
                 )
@@ -88,8 +88,8 @@ class AppInstallMonitor @Inject constructor(
     fun handlePackageRemoved(packageName: String, scope: CoroutineScope) {
         scope.launch(Dispatchers.IO) {
             try {
-                firebaseRepo.markAppUninstalled(packageName)
-                firebaseRepo.saveDeviceEvent(
+                supabaseRepo.markAppUninstalled(packageName)
+                supabaseRepo.saveDeviceEvent(
                     "app_uninstalled",
                     mapOf("packageName" to packageName)
                 )
@@ -116,7 +116,7 @@ class AppInstallMonitor @Inject constructor(
                 }
             }
 
-            firebaseRepo.saveInstalledApp(
+            supabaseRepo.saveInstalledApp(
                 packageName = packageName,
                 appName = appName,
                 iconUrl = iconUrl,

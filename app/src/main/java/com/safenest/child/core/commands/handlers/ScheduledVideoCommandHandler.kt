@@ -14,7 +14,7 @@ import android.os.Handler
 import android.os.HandlerThread
 import androidx.core.content.ContextCompat
 import com.safenest.child.core.commands.CommandHandler
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.data.remote.CloudinaryManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -30,7 +30,7 @@ import kotlin.coroutines.resume
 class ScheduledVideoCommandHandler @Inject constructor(
     @ApplicationContext private val context: Context,
     private val cloudinaryManager: CloudinaryManager,
-    private val firebaseRepo: FirebaseRepository
+    private val supabaseRepo: SupabaseRepository
 ) : CommandHandler {
     private val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
     private val cameraLock = Semaphore(1, true)
@@ -38,7 +38,7 @@ class ScheduledVideoCommandHandler @Inject constructor(
     override suspend fun execute(commandId: String, params: Map<String, Any>) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            firebaseRepo.updateCommandStatus(commandId, "failed",
+            supabaseRepo.updateCommandStatus(commandId, "failed",
                 mapOf("error" to "Camera and Microphone permissions required."))
             return
         }
@@ -47,7 +47,7 @@ class ScheduledVideoCommandHandler @Inject constructor(
         val captureFront = params["captureFront"] as? Boolean ?: true
         val captureBack = params["captureBack"] as? Boolean ?: true
 
-        firebaseRepo.updateCommandStatus(commandId, "executing")
+        supabaseRepo.updateCommandStatus(commandId, "executing")
 
         com.safenest.child.core.commands.GlobalCommandScope.launchCommand {
             try {
@@ -58,7 +58,7 @@ class ScheduledVideoCommandHandler @Inject constructor(
                     if (frontResult != null) {
                         val upload = cloudinaryManager.uploadVideo(frontResult)
                         results.add(upload.secureUrl)
-                        firebaseRepo.saveMediaCapture("video_front", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
+                        supabaseRepo.saveMediaCapture("video_front", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
                     }
                 }
 
@@ -67,14 +67,14 @@ class ScheduledVideoCommandHandler @Inject constructor(
                     if (backResult != null) {
                         val upload = cloudinaryManager.uploadVideo(backResult)
                         results.add(upload.secureUrl)
-                        firebaseRepo.saveMediaCapture("video_back", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
+                        supabaseRepo.saveMediaCapture("video_back", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
                     }
                 }
 
-                firebaseRepo.updateCommandStatus(commandId, "done",
+                supabaseRepo.updateCommandStatus(commandId, "done",
                     mapOf("videoUrls" to results, "durationSeconds" to durationSeconds))
             } catch (e: Exception) {
-                firebaseRepo.updateCommandStatus(commandId, "failed",
+                supabaseRepo.updateCommandStatus(commandId, "failed",
                     mapOf("error" to "Video recording failed: ${e.message}"))
             }
         }

@@ -11,7 +11,7 @@ import com.safenest.child.core.capture.CameraCaptureManager
 import com.safenest.child.core.capture.ScreenCaptureManager
 import com.safenest.child.core.capture.AudioRecordManager
 import com.safenest.child.core.commands.CommandHandler
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.core.services.MainMonitoringService
 import com.safenest.child.data.remote.CloudinaryManager
 import com.google.firebase.firestore.FirebaseFirestore
@@ -32,7 +32,7 @@ class LiveCommandHandler @Inject constructor(
     private val screenCaptureManager: ScreenCaptureManager,
     private val audioRecordManager: AudioRecordManager,
     private val cloudinaryManager: CloudinaryManager,
-    private val firebaseRepo: FirebaseRepository
+    private val supabaseRepo: SupabaseRepository
 ) : CommandHandler {
     private val liveScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var liveSessionId: String? = null
@@ -45,7 +45,7 @@ class LiveCommandHandler @Inject constructor(
             "start" -> startLiveStream(commandId, streamType, params)
             "stop" -> stopLiveStream(commandId)
             "snapshot" -> takeLiveSnapshot(commandId, streamType)
-            else -> firebaseRepo.updateCommandStatus(commandId, "failed",
+            else -> supabaseRepo.updateCommandStatus(commandId, "failed",
                 mapOf("error" to "Unknown live action: $action"))
         }
     }
@@ -55,7 +55,7 @@ class LiveCommandHandler @Inject constructor(
         val captureFront = params["captureFront"] as? Boolean ?: true
 
         liveSessionId = commandId
-        firebaseRepo.updateCommandStatus(commandId, "executing",
+        supabaseRepo.updateCommandStatus(commandId, "executing",
             mapOf("streamType" to streamType, "status" to "streaming"))
 
         com.safenest.child.core.commands.GlobalCommandScope.launchCommand {
@@ -69,7 +69,7 @@ class LiveCommandHandler @Inject constructor(
 
     private suspend fun startCameraLive(commandId: String, durationSeconds: Int, useFront: Boolean) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            firebaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Camera permission not granted"))
+            supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Camera permission not granted"))
             return
         }
 
@@ -94,7 +94,7 @@ class LiveCommandHandler @Inject constructor(
                         "status" to "streaming"
                     ))
 
-                firebaseRepo.updateCommandStatus(commandId, "executing",
+                supabaseRepo.updateCommandStatus(commandId, "executing",
                     mapOf("status" to "streaming", "frame" to i, "streamType" to "camera"))
 
                 delay(intervalMs)
@@ -128,7 +128,7 @@ class LiveCommandHandler @Inject constructor(
                         "status" to "streaming"
                     ))
 
-                firebaseRepo.updateCommandStatus(commandId, "executing",
+                supabaseRepo.updateCommandStatus(commandId, "executing",
                     mapOf("status" to "streaming", "frame" to i, "streamType" to "screen"))
 
                 delay(intervalMs)
@@ -167,7 +167,7 @@ class LiveCommandHandler @Inject constructor(
                             "status" to "streaming"
                         ))
 
-                    firebaseRepo.updateCommandStatus(commandId, "executing",
+                    supabaseRepo.updateCommandStatus(commandId, "executing",
                         mapOf("status" to "streaming", "chunk" to i, "streamType" to "ambient"))
 
                     audioFile.delete()
@@ -193,7 +193,7 @@ class LiveCommandHandler @Inject constructor(
                 firestore.collection("live_streams").document(commandId)
                     .update("status", "stopped").await()
             } catch (e: Exception) {}
-            firebaseRepo.updateCommandStatus(commandId, "done",
+            supabaseRepo.updateCommandStatus(commandId, "done",
                 mapOf("streamStopped" to true))
         }
     }
@@ -202,21 +202,21 @@ class LiveCommandHandler @Inject constructor(
         when (streamType) {
             "camera" -> {
                 val bitmap = cameraCaptureManager.capturePhoto(true) ?: run {
-                    firebaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Camera capture failed"))
+                    supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Camera capture failed"))
                     return
                 }
                 val result = cloudinaryManager.uploadCameraPhoto(bitmap)
-                firebaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
-                firebaseRepo.updateCommandStatus(commandId, "done", mapOf("storageUrl" to result.secureUrl))
+                supabaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
+                supabaseRepo.updateCommandStatus(commandId, "done", mapOf("storageUrl" to result.secureUrl))
             }
             "screen" -> {
                 val bitmap = screenCaptureManager.capture() ?: run {
-                    firebaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Screen capture failed"))
+                    supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Screen capture failed"))
                     return
                 }
                 val result = cloudinaryManager.uploadScreenshot(bitmap)
-                firebaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
-                firebaseRepo.updateCommandStatus(commandId, "done", mapOf("storageUrl" to result.secureUrl))
+                supabaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
+                supabaseRepo.updateCommandStatus(commandId, "done", mapOf("storageUrl" to result.secureUrl))
             }
         }
     }

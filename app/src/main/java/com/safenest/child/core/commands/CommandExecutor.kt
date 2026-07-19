@@ -2,24 +2,24 @@ package com.safenest.child.core.commands
 
 import android.util.Log
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class CommandExecutor @Inject constructor(
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val commandHandlers: Map<String, @JvmSuppressWildcards CommandHandler>
 ) {
     suspend fun execute(commandId: String, type: String, params: Map<String, Any>) {
         try {
-            firebaseRepo.updateCommandStatus(commandId, "executing")
+            supabaseRepo.updateCommandStatus(commandId, "executing")
 
             val handler = commandHandlers[type]
             if (handler != null) {
                 handler.execute(commandId, params)
             } else {
-                firebaseRepo.updateCommandStatus(
+                supabaseRepo.updateCommandStatus(
                     commandId, "failed",
                     mapOf("error" to "Unknown command: $type")
                 )
@@ -27,7 +27,7 @@ class CommandExecutor @Inject constructor(
         } catch (e: Exception) {
             Log.e(TAG, "Command execution failed for type: $type", e)
             FirebaseCrashlytics.getInstance().recordException(e)
-            firebaseRepo.updateCommandStatus(
+            supabaseRepo.updateCommandStatus(
                 commandId, "failed",
                 mapOf("error" to (e.message ?: "Execution failed"))
             )

@@ -18,7 +18,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.LocationEntity
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -34,7 +34,7 @@ import javax.inject.Singleton
 @Singleton
 class LocationMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val db: SafeNestDatabase,
     private val dataStore: DataStoreManager
 ) {
@@ -134,7 +134,7 @@ class LocationMonitor @Inject constructor(
             )
 
             try {
-                firebaseRepo.updateLiveLocation(
+                supabaseRepo.updateLiveLocation(
                     location.latitude, location.longitude,
                     location.accuracy, location.speed,
                     networkType, wifiName
@@ -192,14 +192,14 @@ class LocationMonitor @Inject constructor(
                         val severity = if (eventType == "enter" && zone["type"] == "danger") "critical" else "info"
                         val zoneType = (zone["type"] as? String) ?: "custom"
 
-                        firebaseRepo.saveGeofenceEvent(
+                        supabaseRepo.saveGeofenceEvent(
                             zoneId = zoneId,
                             zoneName = zoneName,
                             type = eventType,
                             lat = location.latitude,
                             lng = location.longitude
                         )
-                        firebaseRepo.createAlert(
+                        supabaseRepo.createAlert(
                             type = alertType,
                             severity = severity,
                             title = "Geofence Alert",

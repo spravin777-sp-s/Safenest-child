@@ -43,7 +43,7 @@ class ChildStatusActivity : ComponentActivity() {
     lateinit var sosManager: SosManager
 
     @Inject
-    lateinit var firebaseRepository: com.safenest.child.core.firebase.FirebaseRepository
+    lateinit var supabaseRepository: com.safenest.child.core.supabase.SupabaseRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -154,8 +154,8 @@ class ChildStatusActivity : ComponentActivity() {
         lifecycleScope.launch {
             try {
                 val text = "✅ Safe Check-in"
-                firebaseRepository.saveChatMessage(text, "checkin")
-                firebaseRepository.sendChatNotificationToParent(text)
+                supabaseRepository.saveChatMessage(text, "checkin")
+                supabaseRepository.sendChatNotificationToParent(text)
                 Toast.makeText(this@ChildStatusActivity, "Check-in Sent!", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
                 Toast.makeText(this@ChildStatusActivity, "Failed to check in", Toast.LENGTH_SHORT).show()

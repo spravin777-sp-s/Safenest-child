@@ -177,7 +177,7 @@ fun ChatScreenContent(
                                         )
                                     ).await()
                                     
-                                    val repo = com.safenest.child.core.firebase.FirebaseRepository(firebase, dataStore)
+                                    val repo = com.safenest.child.core.supabase.SupabaseRepository(firebase, dataStore)
                                     repo.sendChatNotificationToParent(text)
                                     inputText = ""
                                 } catch (e: Exception) {

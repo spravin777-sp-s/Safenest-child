@@ -10,7 +10,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.DeviceEventEntity
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +21,7 @@ import javax.inject.Singleton
 @Singleton
 class BatteryMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val db: SafeNestDatabase,
     private val dataStore: DataStoreManager
 ) {
@@ -69,7 +69,7 @@ class BatteryMonitor @Inject constructor(
 
         scope?.launch(Dispatchers.IO) {
             try {
-                firebaseRepo.updateBattery(pct, isCharging)
+                supabaseRepo.updateBattery(pct, isCharging)
 
                 if (pct <= 10 && pct != lastAlertedLevel) {
                     lastAlertedLevel = pct
@@ -84,8 +84,8 @@ class BatteryMonitor @Inject constructor(
                         )
                     )
 
-                    firebaseRepo.saveDeviceEvent("low_battery", mapOf("level" to pct))
-                    firebaseRepo.createAlert(
+                    supabaseRepo.saveDeviceEvent("low_battery", mapOf("level" to pct))
+                    supabaseRepo.createAlert(
                         type = "battery_critical",
                         severity = "warning",
                         title = "Battery critically low",

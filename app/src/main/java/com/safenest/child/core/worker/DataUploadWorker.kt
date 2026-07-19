@@ -8,7 +8,7 @@ import androidx.work.WorkerParameters
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.coroutineScope
@@ -21,7 +21,7 @@ class DataUploadWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted params: WorkerParameters,
     private val db: SafeNestDatabase,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val dataStore: DataStoreManager,
     private val cloudinaryManager: CloudinaryManager
 ) : CoroutineWorker(context, params) {
@@ -44,7 +44,7 @@ class DataUploadWorker @AssistedInject constructor(
                 launch { retryPendingMediaUploads() }
             }
 
-            firebaseRepo.updateLastSync()
+            supabaseRepo.updateLastSync()
 
             val cutoff = System.currentTimeMillis() - (7 * 24 * 60 * 60 * 1000L)
             db.messageDao().deleteOldUploaded(cutoff)
@@ -69,7 +69,7 @@ class DataUploadWorker @AssistedInject constructor(
     private suspend fun uploadMessages() {
         val pending = db.messageDao().getPendingUploads(BATCH_SIZE)
         if (pending.isEmpty()) return
-        firebaseRepo.batchUploadMessages(pending)
+        supabaseRepo.batchUploadMessages(pending)
         db.messageDao().markUploaded(pending.map { it.id })
         Log.d(TAG, "Uploaded ${pending.size} messages")
     }
@@ -77,7 +77,7 @@ class DataUploadWorker @AssistedInject constructor(
     private suspend fun uploadSessions() {
         val pending = db.sessionDao().getPendingUploads(BATCH_SIZE)
         if (pending.isEmpty()) return
-        firebaseRepo.batchUploadSessions(pending)
+        supabaseRepo.batchUploadSessions(pending)
         db.sessionDao().markUploaded(pending.map { it.id })
         Log.d(TAG, "Uploaded ${pending.size} sessions")
     }
@@ -85,7 +85,7 @@ class DataUploadWorker @AssistedInject constructor(
     private suspend fun uploadLocations() {
         val pending = db.locationDao().getPendingUploads(BATCH_SIZE)
         if (pending.isEmpty()) return
-        firebaseRepo.batchUploadLocations(pending)
+        supabaseRepo.batchUploadLocations(pending)
         db.locationDao().markUploaded(pending.map { it.id })
         Log.d(TAG, "Uploaded ${pending.size} locations")
     }
@@ -93,7 +93,7 @@ class DataUploadWorker @AssistedInject constructor(
     private suspend fun uploadCalls() {
         val pending = db.callDao().getPendingUploads(BATCH_SIZE)
         if (pending.isEmpty()) return
-        firebaseRepo.batchUploadCalls(pending)
+        supabaseRepo.batchUploadCalls(pending)
         db.callDao().markUploaded(pending.map { it.id })
         Log.d(TAG, "Uploaded ${pending.size} calls")
     }
@@ -101,7 +101,7 @@ class DataUploadWorker @AssistedInject constructor(
     private suspend fun uploadWebHistory() {
         val pending = db.webHistoryDao().getPendingUploads(BATCH_SIZE)
         if (pending.isEmpty()) return
-        firebaseRepo.batchUploadWebHistory(pending)
+        supabaseRepo.batchUploadWebHistory(pending)
         db.webHistoryDao().markUploaded(pending.map { it.id })
         Log.d(TAG, "Uploaded ${pending.size} web history entries")
     }
@@ -109,7 +109,7 @@ class DataUploadWorker @AssistedInject constructor(
     private suspend fun uploadSearches() {
         val pending = db.searchDao().getPendingUploads(BATCH_SIZE)
         if (pending.isEmpty()) return
-        firebaseRepo.batchUploadSearches(pending)
+        supabaseRepo.batchUploadSearches(pending)
         db.searchDao().markUploaded(pending.map { it.id })
         Log.d(TAG, "Uploaded ${pending.size} searches")
     }
@@ -117,7 +117,7 @@ class DataUploadWorker @AssistedInject constructor(
     private suspend fun uploadDeviceEvents() {
         val pending = db.eventDao().getPendingUploads(BATCH_SIZE)
         if (pending.isEmpty()) return
-        firebaseRepo.batchUploadEvents(pending)
+        supabaseRepo.batchUploadEvents(pending)
         db.eventDao().markUploaded(pending.map { it.id })
         Log.d(TAG, "Uploaded ${pending.size} device events")
     }
@@ -125,7 +125,7 @@ class DataUploadWorker @AssistedInject constructor(
     private suspend fun uploadClipboard() {
         val pending = db.clipboardDao().getPendingUploads(BATCH_SIZE)
         if (pending.isEmpty()) return
-        firebaseRepo.batchUploadClipboard(pending)
+        supabaseRepo.batchUploadClipboard(pending)
         db.clipboardDao().markUploaded(pending.map { it.id })
         Log.d(TAG, "Uploaded ${pending.size} clipboard entries")
     }
@@ -164,14 +164,14 @@ class DataUploadWorker @AssistedInject constructor(
                 }
 
                 if (type == "sos") {
-                    firebaseRepo.saveSosEvent(
+                    supabaseRepo.saveSosEvent(
                         lat = 0.0,
                         lng = 0.0,
                         address = "Offline capture",
                         audioUrl = result.secureUrl
                     )
                 } else {
-                    firebaseRepo.saveMediaCapture(
+                    supabaseRepo.saveMediaCapture(
                         type = type,
                         storageUrl = result.secureUrl,
                         fileSize = result.fileSize

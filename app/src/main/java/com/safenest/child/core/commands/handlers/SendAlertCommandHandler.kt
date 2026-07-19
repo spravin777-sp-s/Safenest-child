@@ -2,13 +2,13 @@ package com.safenest.child.core.commands.handlers
 
 import android.content.Context
 import com.safenest.child.core.commands.CommandHandler
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 class SendAlertCommandHandler @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository
+    private val supabaseRepo: SupabaseRepository
 ) : CommandHandler {
     override suspend fun execute(commandId: String, params: Map<String, Any>) {
         val message = params["message"] as? String ?: return
@@ -24,7 +24,7 @@ class SendAlertCommandHandler @Inject constructor(
             .setAutoCancel(true)
             .build()
         notifManager.notify(System.currentTimeMillis().toInt(), notif)
-        firebaseRepo.updateCommandStatus(
+        supabaseRepo.updateCommandStatus(
             commandId, "done",
             mapOf("delivered" to true)
         )

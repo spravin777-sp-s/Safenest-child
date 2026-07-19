@@ -6,7 +6,7 @@ import android.content.Intent
 import android.os.BatteryManager
 import android.util.Log
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -17,7 +17,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class BatteryReceiver : BroadcastReceiver() {
 
-    @Inject lateinit var firebaseRepo: FirebaseRepository
+    @Inject lateinit var supabaseRepo: SupabaseRepository
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BATTERY_CHANGED) return
@@ -35,7 +35,7 @@ class BatteryReceiver : BroadcastReceiver() {
 
         scope.launch {
             try {
-                firebaseRepo.updateStatus(
+                supabaseRepo.updateStatus(
                     mapOf(
                         "batteryLevel" to pct,
                         "batteryCharging" to charging
@@ -43,7 +43,7 @@ class BatteryReceiver : BroadcastReceiver() {
                 )
 
                 if (pct <= 10) {
-                    firebaseRepo.createAlert(
+                    supabaseRepo.createAlert(
                         type = "low_battery",
                         severity = "warning",
                         title = "Battery Low",
@@ -51,7 +51,7 @@ class BatteryReceiver : BroadcastReceiver() {
                         sourceApp = "system",
                         sourceData = mapOf("level" to pct)
                     )
-                    firebaseRepo.saveDeviceEvent("low_battery", mapOf("level" to pct))
+                    supabaseRepo.saveDeviceEvent("low_battery", mapOf("level" to pct))
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error updating battery from receiver", e)

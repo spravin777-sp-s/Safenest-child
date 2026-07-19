@@ -7,7 +7,7 @@ import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.SearchEntity
 import com.safenest.child.core.enforcement.KeywordDetector
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +21,7 @@ import javax.inject.Singleton
 @Singleton
 class SearchMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val firebaseRepo: FirebaseRepository,
+    private val supabaseRepo: SupabaseRepository,
     private val db: SafeNestDatabase,
     private val dataStore: DataStoreManager,
     private val keywordDetector: KeywordDetector
@@ -60,7 +60,7 @@ class SearchMonitor @Inject constructor(
                 )
 
                 try {
-                    firebaseRepo.saveSearch(
+                    supabaseRepo.saveSearch(
                         mapOf(
                             "query" to searchQuery,
                             "platform" to platform,
@@ -75,7 +75,7 @@ class SearchMonitor @Inject constructor(
 
                 if (isFlagged) {
                     try {
-                        firebaseRepo.createAlert(
+                        supabaseRepo.createAlert(
                             type = "unsafe_search",
                             severity = "warning",
                             title = "Unsafe Search Detected",

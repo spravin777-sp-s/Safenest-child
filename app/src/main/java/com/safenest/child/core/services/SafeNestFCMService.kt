@@ -6,7 +6,7 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.safenest.child.core.commands.CommandExecutor
 import com.safenest.child.core.data.DataStoreManager
-import com.safenest.child.core.firebase.FirebaseRepository
+import com.safenest.child.core.supabase.SupabaseRepository
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +19,7 @@ import javax.inject.Inject
 class SafeNestFCMService : FirebaseMessagingService() {
 
     @Inject lateinit var commandExecutor: CommandExecutor
-    @Inject lateinit var firebaseRepo: FirebaseRepository
+    @Inject lateinit var supabaseRepo: SupabaseRepository
     @Inject lateinit var dataStore: DataStoreManager
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -30,7 +30,7 @@ class SafeNestFCMService : FirebaseMessagingService() {
 
         serviceScope.launch {
             try {
-                firebaseRepo.updateChildProfile(mapOf("fcmToken" to token))
+                supabaseRepo.updateChildProfile(mapOf("fcmToken" to token))
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to update FCM token", e)
                 FirebaseCrashlytics.getInstance().recordException(e)
@@ -63,12 +63,12 @@ class SafeNestFCMService : FirebaseMessagingService() {
 
         serviceScope.launch {
             try {
-                firebaseRepo.updateCommandStatus(commandId, "received")
+                supabaseRepo.updateCommandStatus(commandId, "received")
                 commandExecutor.execute(commandId, commandType, params)
             } catch (e: Exception) {
                 Log.e(TAG, "Command execution failed", e)
                 FirebaseCrashlytics.getInstance().recordException(e)
-                firebaseRepo.updateCommandStatus(
+                supabaseRepo.updateCommandStatus(
                     commandId, "failed",
                     mapOf("error" to (e.message ?: "Unknown error"))
                 )
