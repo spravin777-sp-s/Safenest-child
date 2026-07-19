@@ -1,0 +1,135 @@
+{
+  "project_info": {
+    "project_number": "109054228120",
+    "firebase_url": "https://familyguardian-44881-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "familyguardian-44881",
+    "storage_bucket": "familyguardian-44881.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:109054228120:android:935360779c23fa0e5e02ed",
+        "android_client_info": {
+          "package_name": "com.example.childapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "109054228120-j40tc44flrvf70d4e2779gge6pj47n8q.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKsGNdhCYFFRX2JDZOIMKJ1xfd9I2Xqe4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "109054228120-j40tc44flrvf70d4e2779gge6pj47n8q.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:109054228120:android:707a0b44987133665e02ed",
+        "android_client_info": {
+          "package_name": "com.example.parentalcontrol"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "109054228120-jjqcnkltohmnct0qklbhpd2ic8jp7t9v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.parentalcontrol",
+            "certificate_hash": "97006443c7f38712c555754ff95144f576edda7d"
+          }
+        },
+        {
+          "client_id": "109054228120-j40tc44flrvf70d4e2779gge6pj47n8q.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKsGNdhCYFFRX2JDZOIMKJ1xfd9I2Xqe4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "109054228120-j40tc44flrvf70d4e2779gge6pj47n8q.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:109054228120:android:278dd0f31ab6eee55e02ed",
+        "android_client_info": {
+          "package_name": "com.safenest.child"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "109054228120-j40tc44flrvf70d4e2779gge6pj47n8q.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKsGNdhCYFFRX2JDZOIMKJ1xfd9I2Xqe4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "109054228120-j40tc44flrvf70d4e2779gge6pj47n8q.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:109054228120:android:b645742b1b4f4f405e02ed",
+        "android_client_info": {
+          "package_name": "com.safety.safenestandroid"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "109054228120-j40tc44flrvf70d4e2779gge6pj47n8q.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKsGNdhCYFFRX2JDZOIMKJ1xfd9I2Xqe4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "109054228120-j40tc44flrvf70d4e2779gge6pj47n8q.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

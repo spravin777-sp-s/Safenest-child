@@ -1,0 +1,54 @@
+[
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/layout_item_permission.xml.flat",
+        "source": "com.safenest.child.app-main-88:/layout/item_permission.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.safenest.child.app-main-88:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/layout_overlay_blocker.xml.flat",
+        "source": "com.safenest.child.app-main-88:/layout/overlay_blocker.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/layout_activity_consent.xml.flat",
+        "source": "com.safenest.child.app-main-88:/layout/activity_consent.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/layout_activity_main.xml.flat",
+        "source": "com.safenest.child.app-main-88:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/xml_device_admin_policy.xml.flat",
+        "source": "com.safenest.child.app-main-88:/xml/device_admin_policy.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/layout_activity_pairing.xml.flat",
+        "source": "com.safenest.child.app-main-88:/layout/activity_pairing.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/layout_activity_login.xml.flat",
+        "source": "com.safenest.child.app-main-88:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.safenest.child.app-main-88:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/xml_accessibility_service_config.xml.flat",
+        "source": "com.safenest.child.app-main-88:/xml/accessibility_service_config.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/layout_item_chat_message.xml.flat",
+        "source": "com.safenest.child.app-main-88:/layout/item_chat_message.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.safenest.child.app-main-88:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.safenest.child.app-merged_res-86:/layout_activity_permissions_wizard.xml.flat",
+        "source": "com.safenest.child.app-main-88:/layout/activity_permissions_wizard.xml"
+    }
+]

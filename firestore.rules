@@ -1,0 +1,212 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: is this an authenticated user?
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // Helper: is parent of this child?
+    function isParentOf(childId) {
+      return isAuth() &&
+        get(/databases/$(database)/documents/children/$(childId))
+          .data.parentId == request.auth.uid;
+    }
+
+    // Helper: is this the child device?
+    function isChildOf(childId) {
+      return isAuth() &&
+        get(/databases/$(database)/documents/children/$(childId))
+          .data.childAuthId == request.auth.uid;
+    }
+
+    // Parents collection — each parent owns their document
+    match /parents/{parentId} {
+      allow read, write: if isAuth() && request.auth.uid == parentId;
+    }
+
+    // Pairing codes — any auth user can read (child needs to look up code),
+    // only parent creates via client SDK
+    match /pairingCodes/{codeId} {
+      allow read: if isAuth();
+      allow create: if isAuth();
+      allow update: if isAuth();
+      allow delete: if false;
+    }
+
+    // Children collection — parent creates, both can read/update
+    match /children/{childId} {
+      allow read: if isAuth() && (isParentOf(childId) || isChildOf(childId));
+      allow create: if isAuth();
+      allow update: if isAuth() && (isParentOf(childId) || isChildOf(childId));
+      allow delete: if false;
+
+      // Messages — child writes, parent reads
+      match /messages/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // App sessions — child writes, parent reads
+      match /appSessions/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // Daily usage — child writes, parent reads
+      match /usageDaily/{date} {
+        allow read: if isParentOf(childId);
+        allow write: if isChildOf(childId);
+
+        match /stats/{docId} {
+          allow read: if isParentOf(childId);
+          allow write: if isChildOf(childId);
+        }
+      }
+
+      // Locations — child writes, parent reads
+      match /locations/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // Calls — child writes, parent reads
+      match /calls/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // Web history — child writes, parent reads
+      match /webHistory/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // Searches — child writes, parent reads
+      match /searches/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // Alerts — child creates, parent reads + updates
+      match /alerts/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update: if isParentOf(childId);
+        allow delete: if false;
+      }
+
+      // Commands — parent creates, child reads + updates
+      match /commands/{docId} {
+        allow read: if isParentOf(childId) || isChildOf(childId);
+        allow create: if isParentOf(childId);
+        allow update: if isChildOf(childId);
+        allow delete: if false;
+      }
+
+      // Media — child creates, parent reads
+      match /media/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // Chat — both read and write
+      match /chat/{docId} {
+        allow read: if isParentOf(childId) || isChildOf(childId);
+        allow create: if isParentOf(childId) || isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // SOS — child creates, parent reads + resolves
+      match /sos/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update: if isParentOf(childId) || isChildOf(childId);
+        allow delete: if false;
+      }
+
+      // Rules — parent writes, child reads
+      match /rules/{ruleDoc} {
+        allow read: if isChildOf(childId);
+        allow write: if isParentOf(childId);
+      }
+
+      // Geofences — parent writes, both read
+      match /geofences/{docId} {
+        allow read: if isChildOf(childId) || isParentOf(childId);
+        allow write: if isParentOf(childId);
+      }
+
+      // Geofence events — child writes, parent reads
+      match /geofenceEvents/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // Contacts — child writes, parent reads
+      match /contacts/{docId} {
+        allow read: if isParentOf(childId);
+        allow create, update: if isChildOf(childId);
+        allow delete: if false;
+      }
+
+      // Installed apps — child writes, parent reads
+      match /installedApps/{docId} {
+        allow read: if isParentOf(childId);
+        allow create, update: if isChildOf(childId);
+        allow delete: if false;
+      }
+
+      // Device events — child writes, parent reads
+      match /deviceEvents/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // Clipboard — child writes, parent reads
+      match /clipboard/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // Keyword hits — child writes, parent reads
+      match /keywordHits/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+
+      // Reports — child writes, parent reads
+      match /reports/{docId} {
+        allow read: if isParentOf(childId);
+        allow create: if isChildOf(childId);
+        allow update, delete: if false;
+      }
+    }
+
+    // Live streams — any authenticated user can read/write
+    // (parent reads frames, child writes frames)
+    match /liveStreams/{sessionId} {
+      allow read: if isAuth();
+      allow create: if isAuth();
+      allow update: if isAuth();
+      allow delete: if false;
+    }
+
+    // Catch-all: deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
