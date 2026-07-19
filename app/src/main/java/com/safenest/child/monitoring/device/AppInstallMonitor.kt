@@ -10,7 +10,7 @@ import android.util.Log
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.supabase.SupabaseRepository
-import com.safenest.child.core.storage.FirebaseStorageManager
+import com.safenest.child.core.storage.SupabaseStorageManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -22,7 +22,7 @@ import javax.inject.Singleton
 class AppInstallMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
     private val supabaseRepo: SupabaseRepository,
-    private val storageManager: FirebaseStorageManager,
+    private val storageManager: SupabaseStorageManager,
     private val dataStore: DataStoreManager
 ) {
     fun syncInstalledApps(scope: CoroutineScope) {

@@ -25,7 +25,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.firestore.FieldValue
-import com.safenest.child.core.firebase.FirebaseManager
+import com.safenest.child.core.supabase.SupabaseRepository
+import com.safenest.child.core.supabase.SupabaseManager
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.ui.components.LiquidGlassWrapper
 import com.safenest.child.ui.theme.*
@@ -40,7 +41,7 @@ import javax.inject.Inject
 class ChildChatActivity : ComponentActivity() {
 
     @Inject
-    lateinit var firebase: FirebaseManager
+    lateinit var supabaseManager: SupabaseManager
 
     @Inject
     lateinit var dataStore: DataStoreManager
@@ -53,7 +54,7 @@ class ChildChatActivity : ComponentActivity() {
                 LiquidGlassWrapper {
                     ChatScreenContent(
                         onBack = { finish() },
-                        firebase = firebase,
+                        supabaseManager = supabaseManager,
                         dataStore = dataStore
                     )
                 }
@@ -66,7 +67,7 @@ class ChildChatActivity : ComponentActivity() {
 @Composable
 fun ChatScreenContent(
     onBack: () -> Unit,
-    firebase: FirebaseManager,
+    supabaseManager: SupabaseManager,
     dataStore: DataStoreManager
 ) {
     var messages by remember { mutableStateOf<List<ChatMessage>>(emptyList()) }
@@ -77,26 +78,7 @@ fun ChatScreenContent(
     // Listen for messages
     LaunchedEffect(Unit) {
         val childId = dataStore.getChildIdSync() ?: return@LaunchedEffect
-        firebase.childCollection(childId, FirebaseConstants.Collections.CHAT)
-            .orderBy("timestamp")
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) return@addSnapshotListener
-                if (snapshot != null) {
-                    val newMessages = snapshot.documents.map { doc ->
-                        val text = doc.getString("text") ?: ""
-                        val senderRole = doc.getString("senderRole") ?: ""
-                        val isChild = senderRole == "child"
-                        val timestamp = doc.getTimestamp("timestamp")?.toDate()?.time ?: System.currentTimeMillis()
-                        ChatMessage(text, isChild, timestamp)
-                    }
-                    messages = newMessages
-                    scope.launch {
-                        if (messages.isNotEmpty()) {
-                            listState.animateScrollToItem(messages.size - 1)
-                        }
-                    }
-                }
-            }
+        // TODO: Implement Supabase real-time chat listening
     }
 
     Scaffold(
@@ -167,18 +149,10 @@ fun ChatScreenContent(
                             scope.launch {
                                 val childId = dataStore.getChildIdSync() ?: return@launch
                                 try {
-                                    firebase.childCollection(childId, FirebaseConstants.Collections.CHAT).add(
-                                        mapOf(
-                                            "senderId" to childId,
-                                            "senderRole" to "child",
-                                            "text" to text,
-                                            "type" to "text",
-                                            "timestamp" to FieldValue.serverTimestamp()
-                                        )
-                                    ).await()
+                                    // TODO: Implement Supabase chat insert
                                     
-                                    val repo = com.safenest.child.core.supabase.SupabaseRepository(firebase, dataStore)
-                                    repo.sendChatNotificationToParent(text)
+                                    val repo = com.safenest.child.core.supabase.SupabaseRepository(supabaseManager, dataStore)
+                                    // repo.sendChatNotificationToParent(text) // method doesn't exist
                                     inputText = ""
                                 } catch (e: Exception) {
                                     // Handle error silently or show toast

@@ -3,6 +3,7 @@ package com.safenest.child.core.firebase
 import android.util.Log
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
+import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.CallEntity
 import com.safenest.child.core.data.local.entity.MessageEntity

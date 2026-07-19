@@ -18,7 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.firestore.FieldValue
 import com.safenest.child.core.data.DataStoreManager
-import com.safenest.child.core.firebase.FirebaseManager
+// FirebaseManager import removed
 import com.safenest.child.constants.FirebaseConstants
 import com.safenest.child.ui.components.GlassCommandCard
 import com.safenest.child.ui.components.LiquidGlassWrapper
@@ -33,8 +33,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class ConsentActivity : ComponentActivity() {
 
-    @Inject
-    lateinit var firebase: FirebaseManager
+    // FirebaseManager removed
 
     @Inject
     lateinit var dataStore: DataStoreManager
@@ -126,21 +125,8 @@ class ConsentActivity : ComponentActivity() {
             try {
                 val childId = dataStore.getChildIdSync() ?: throw Exception("Child ID not found")
 
-                firebase.firestore.collection(FirebaseConstants.Collections.CHILDREN).document(childId)
-                    .update(
-                        mapOf(
-                            "consentGiven" to true,
-                            "consentTimestamp" to FieldValue.serverTimestamp()
-                        )
-                    ).await()
-
-                firebase.realtimeDb.getReference(FirebaseConstants.RealtimeDb.STATUS).child(childId)
-                    .updateChildren(
-                        mapOf(
-                            FirebaseConstants.RealtimeDb.StatusFields.ONLINE to true,
-                            FirebaseConstants.RealtimeDb.StatusFields.LAST_SEEN to System.currentTimeMillis()
-                        )
-                    ).await()
+                // Firebase code removed for Supabase migration
+                // TODO: Migrate consent to Supabase
 
                 dataStore.setConsentGiven(true)
 

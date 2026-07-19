@@ -19,15 +19,14 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
-import com.google.firebase.firestore.DocumentChange
-import com.google.firebase.firestore.ListenerRegistration
+// Removed firestore imports
 import com.google.firebase.messaging.FirebaseMessaging
 import com.safenest.child.R
 import com.safenest.child.core.SafeNestChildApp
 import com.safenest.child.core.commands.CommandExecutor
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.enforcement.RulesManager
-import com.safenest.child.core.firebase.FirebaseManager
+// Removed FirebaseManager import
 import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.core.worker.DataUploadWorker
 import com.safenest.child.core.worker.DailyReportWorker
@@ -59,7 +58,7 @@ import androidx.core.content.ContextCompat
 @AndroidEntryPoint
 class MainMonitoringService : LifecycleService() {
 
-    @Inject lateinit var firebase: FirebaseManager
+    // Removed FirebaseManager
     @Inject lateinit var supabaseRepo: SupabaseRepository
     @Inject lateinit var dataStore: DataStoreManager
     @Inject lateinit var locationMonitor: LocationMonitor
@@ -77,7 +76,7 @@ class MainMonitoringService : LifecycleService() {
     @Inject lateinit var browserHistoryMonitor: BrowserHistoryMonitor
     @Inject lateinit var networkMonitor: NetworkMonitor
 
-    private var commandListener: ListenerRegistration? = null
+    // Removed commandListener
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
     override fun onCreate() {
@@ -158,25 +157,7 @@ class MainMonitoringService : LifecycleService() {
     }
 
     private fun setupCommandListener(childId: String) {
-        commandListener = firebase.firestore
-            .collection(FirebaseConstants.Collections.CHILDREN).document(childId)
-            .collection(FirebaseConstants.Collections.COMMANDS)
-            .whereEqualTo(FirebaseConstants.CommandFields.STATUS, FirebaseConstants.CommandFields.STATUS_PENDING)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) return@addSnapshotListener
-                snapshot?.documentChanges?.forEach { change ->
-                    if (change.type == DocumentChange.Type.ADDED) {
-                        val commandId = change.document.id
-                        val type = change.document.getString("type") ?: return@forEach
-                        @Suppress("UNCHECKED_CAST")
-                        val params = change.document.get("params") as? Map<String, Any> ?: emptyMap()
-                        lifecycleScope.launch {
-                            supabaseRepo.updateCommandStatus(commandId, "received")
-                            commandExecutor.execute(commandId, type, params)
-                        }
-                    }
-                }
-            }
+        // TODO: Implement Supabase command listener
     }
 
     private fun startMonitors() {
@@ -264,7 +245,7 @@ class MainMonitoringService : LifecycleService() {
 
     override fun onDestroy() {
         super.onDestroy()
-        commandListener?.remove()
+        // commandListener?.remove()
         locationMonitor.stopTracking()
         appUsageMonitor.stopTracking()
         smsMonitor.stop()
