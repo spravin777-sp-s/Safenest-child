@@ -136,10 +136,10 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 
-    // Supabase
     implementation("io.github.jan-tennert.supabase:postgrest-kt:2.4.3")
     implementation("io.github.jan-tennert.supabase:gotrue-kt:2.4.3")
     implementation("io.github.jan-tennert.supabase:functions-kt:2.4.3")
+    implementation("io.github.jan-tennert.supabase:realtime-kt:2.4.3")
     implementation("io.ktor:ktor-client-okhttp:2.3.11")
 }
 

@@ -51,8 +51,10 @@ class LocationMonitor @Inject constructor(
         scope = coroutineScope
         Log.d(TAG, "Starting Location Tracking...")
 
-        val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 30000L)
-            .setMinUpdateDistanceMeters(10f)
+        val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 60000L)
+            .setMinUpdateIntervalMillis(5000L)
+            .setMinUpdateDistanceMeters(20f)
+            .setWaitForAccurateLocation(true)
             .setMaxUpdates(Int.MAX_VALUE)
             .build()
 
@@ -117,6 +119,20 @@ class LocationMonitor @Inject constructor(
             val networkType = getNetworkType()
             val wifiName = getWifiName()
 
+            // Zero latency Supabase update - launch concurrently
+            scope?.launch(Dispatchers.IO) {
+                try {
+                    supabaseRepo.updateLiveLocation(
+                        location.latitude, location.longitude,
+                        location.accuracy, location.speed,
+                        networkType, wifiName
+                    )
+                    Log.d(TAG, "Zero latency Supabase update successful")
+                } catch (e: Exception) {
+                    Log.w(TAG, "Supabase write failed, buffered in Room", e)
+                }
+            }
+
             val childId = dataStore.getChildIdSync() ?: return
             db.locationDao().insert(
                 LocationEntity(
@@ -133,17 +149,7 @@ class LocationMonitor @Inject constructor(
                 )
             )
 
-            try {
-                supabaseRepo.updateLiveLocation(
-                    location.latitude, location.longitude,
-                    location.accuracy, location.speed,
-                    networkType, wifiName
-                )
-            } catch (e: Exception) {
-                Log.w(TAG, "Firebase write failed, buffered in Room", e)
-            }
-
-            withContext(Dispatchers.IO) {
+            scope?.launch(Dispatchers.IO) {
                 val address = reverseGeocode(location.latitude, location.longitude)
                 if (address.isNotEmpty()) {
                     val lastId = db.locationDao().getLastId()
@@ -151,7 +157,9 @@ class LocationMonitor @Inject constructor(
                 }
             }
 
-            checkGeofences(location)
+            scope?.launch(Dispatchers.IO) {
+                checkGeofences(location)
+            }
 
             Log.d(TAG, "Location updated: Lat=${location.latitude}, Lng=${location.longitude}")
         } catch (e: Exception) {
