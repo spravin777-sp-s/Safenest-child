@@ -45,7 +45,7 @@ class CheckInFeature @Inject constructor(
             )
 
             // 4. Record device event
-            supabaseRepo.saveDeviceEvent("check_in", detail)
+            supabaseRepo.//saveDeviceEvent("check_in", detail)
 
             // 5. Create parents alert notification
             supabaseRepo.createAlert(
