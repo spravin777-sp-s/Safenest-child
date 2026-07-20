@@ -197,7 +197,7 @@ class CallLogMonitor @Inject constructor(
             CallLog.Calls.CONTENT_URI,
             arrayOf(CallLog.Calls._ID),
             null,
-            null,
+//             null,
 //             "${CallLog.Calls._ID} DESC"
 //         )
 //         cursor?.use {

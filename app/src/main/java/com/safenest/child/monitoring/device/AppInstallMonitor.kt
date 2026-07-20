@@ -123,7 +123,7 @@ class AppInstallMonitor @Inject constructor(
         } catch (e: Exception) {
             Log.e(TAG, "Error syncing single app: $packageName", e)
         }
-    }
+//     }
 
 //     private fun getAppIconBitmap(packageName: String): Bitmap? {
 //         return try {

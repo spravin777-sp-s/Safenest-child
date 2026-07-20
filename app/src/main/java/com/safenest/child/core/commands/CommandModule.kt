@@ -64,7 +64,7 @@ abstract class CommandModule {
 
     @Binds
     @IntoMap
-    @StringKey("playSound")
+//     @StringKey("playSound")
 //     abstract fun bindPlaySoundCommand(handler: PlaySoundCommandHandler): CommandHandler
 
 //     @Binds

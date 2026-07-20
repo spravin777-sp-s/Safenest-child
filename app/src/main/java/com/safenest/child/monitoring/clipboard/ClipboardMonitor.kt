@@ -91,7 +91,7 @@ class ClipboardMonitor @Inject constructor(
 
                     Log.d(TAG, "Clipboard saved: ${text.take(50)}... (flagged: $isFlagged)")
                 } catch (e: Exception) {
-                    Log.e(TAG, "Error saving clipboard", e)                }
+//                     Log.e(TAG, "Error saving clipboard", e)                }
 //             }
 //         } catch (e: Exception) {
 //             Log.e(TAG, "Error processing clipboard", e)
