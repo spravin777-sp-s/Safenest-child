@@ -162,7 +162,7 @@ class AppUsageMonitor @Inject constructor(
             packageName.contains("play") || packageName.contains("store") ||
             packageName.contains("app") -> "system"
             packageName.contains("settings") || packageName.contains("launcher") ||
-            packageName.contains("home") -> "system"
+//             packageName.contains("home") -> "system"
 //             else -> "other"
 //         }
 //     }

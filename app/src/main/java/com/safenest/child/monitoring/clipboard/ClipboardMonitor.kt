@@ -108,7 +108,7 @@ class ClipboardMonitor @Inject constructor(
 
         return creditCardPattern.containsMatchIn(text) ||
                 passwordPatterns.any { it.containsMatchIn(text) }
-    }
+//     }
 
 //     fun stop() {
 //         clipboardListener?.let { clipboardManager?.removePrimaryClipChangedListener(it) }
