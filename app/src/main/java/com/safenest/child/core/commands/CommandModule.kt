@@ -74,7 +74,7 @@ abstract class CommandModule {
 
     @Binds
     @IntoMap
-    @StringKey("scheduledCamera")
+//     @StringKey("scheduledCamera")
 //     abstract fun bindScheduledCameraCommand(handler: ScheduledCameraCommandHandler): CommandHandler
 
 //     @Binds

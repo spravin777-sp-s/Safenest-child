@@ -157,7 +157,7 @@ class AppUsageMonitor @Inject constructor(
             packageName.contains("contacts") -> "communication"
             packageName.contains("camera") || packageName.contains("gallery") ||
             packageName.contains("photos") || packageName.contains("video") -> "media"
-            packageName.contains("maps") || packageName.contains("navigation") ||
+//             packageName.contains("maps") || packageName.contains("navigation") ||
 //             packageName.contains("location") -> "navigation"
 //             packageName.contains("play") || packageName.contains("store") ||
 //             packageName.contains("app") -> "system"
