@@ -1,7 +1,6 @@
 package com.safenest.child.data.repository.schedule
 
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.safenest.child.data.model.schedule.*
 import kotlinx.coroutines.channels.awaitClose

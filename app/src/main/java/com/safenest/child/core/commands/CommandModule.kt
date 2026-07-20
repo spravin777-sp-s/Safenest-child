@@ -35,7 +35,7 @@ abstract class CommandModule {
     @Binds
     @IntoMap
     @StringKey("lockDevice")
-    abstract fun bindLockDeviceCommand(handler: LockDeviceCommandHandler): CommandHandler
+    abstract fun bindLockDeviceCommand(handler: LockDeviceCommand): CommandHandler: CommandHandler: CommandHandler
 
     @Binds
     @IntoMap

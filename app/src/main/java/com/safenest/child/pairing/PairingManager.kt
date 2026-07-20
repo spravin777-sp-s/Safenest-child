@@ -3,7 +3,6 @@ package com.safenest.child.pairing
 import com.safenest.child.constants.FirebaseConstants
 import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.tasks.await
@@ -12,7 +11,7 @@ import javax.inject.Singleton
 
 @Singleton
 class PairingManager @Inject constructor(
-    private val firestore: FirebaseFirestore,
+    
     private val auth: FirebaseAuth
 ) {
     data class PairResult(val childId: String, val parentId: String)

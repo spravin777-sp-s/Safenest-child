@@ -2,7 +2,6 @@ package com.safenest.child.alerts
 
 import android.annotation.SuppressLint
 import android.util.Log
-import com.google.firebase.firestore.FirebaseFirestore
 import com.safenest.child.constants.FirebaseConstants
 import com.safenest.child.monitoring.location.LocationMonitor
 import kotlinx.coroutines.tasks.await
@@ -11,7 +10,7 @@ import javax.inject.Singleton
 
 @Singleton
 class SosManager @Inject constructor(
-    private val firestore: FirebaseFirestore,
+    
     private val locationMonitor: LocationMonitor
 ) {
     /**
