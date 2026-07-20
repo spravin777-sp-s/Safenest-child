@@ -118,6 +118,6 @@ class ClipboardMonitor @Inject constructor(
     }
 
 //     companion object {
-        private const val TAG = "ClipboardMonitor"
+//         private const val TAG = "ClipboardMonitor"
 //     }
 // }

@@ -170,7 +170,7 @@ class AppUsageMonitor @Inject constructor(
     fun stopTracking() {
         pollingJob?.cancel()
         pollingJob = null
-    }
+//     }
 
 //     companion object {
 //         private const val TAG = "AppUsageMonitor"
