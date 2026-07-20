@@ -208,7 +208,7 @@ class CallLogMonitor @Inject constructor(
         return maxId
     }
 
-    fun stop() {
+//     fun stop() {
 //         contentObserver?.let {
 //             context.contentResolver.unregisterContentObserver(it)
 //         }

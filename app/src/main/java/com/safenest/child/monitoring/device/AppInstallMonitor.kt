@@ -134,7 +134,7 @@ class AppInstallMonitor @Inject constructor(
                 Bitmap.Config.ARGB_8888
             )
             val canvas = Canvas(bitmap)
-            drawable.setBounds(0, 0, canvas.width, canvas.height)
+//             drawable.setBounds(0, 0, canvas.width, canvas.height)
 //             drawable.draw(canvas)
 //             bitmap
 //         } catch (e: Exception) {

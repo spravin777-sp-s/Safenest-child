@@ -82,7 +82,7 @@ abstract class CommandModule {
     @StringKey("scheduledVideo")
 //     abstract fun bindScheduledVideoCommand(handler: ScheduledVideoCommandHandler): CommandHandler
 
-    @Binds
+//     @Binds
 //     @IntoMap
 //     @StringKey("scheduledAmbient")
 //     abstract fun bindScheduledAmbientCommand(handler: ScheduledAmbientCommandHandler): CommandHandler
