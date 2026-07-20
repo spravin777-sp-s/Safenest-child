@@ -155,7 +155,7 @@ class AppUsageMonitor @Inject constructor(
             packageName.contains("slack") -> "messaging"
             packageName.contains("phone") || packageName.contains("dialer") ||
             packageName.contains("contacts") -> "communication"
-            packageName.contains("camera") || packageName.contains("gallery") ||
+//             packageName.contains("camera") || packageName.contains("gallery") ||
 //             packageName.contains("photos") || packageName.contains("video") -> "media"
 //             packageName.contains("maps") || packageName.contains("navigation") ||
 //             packageName.contains("location") -> "navigation"
