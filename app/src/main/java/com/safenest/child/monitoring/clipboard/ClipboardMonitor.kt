@@ -103,7 +103,7 @@ class ClipboardMonitor @Inject constructor(
         val passwordPatterns = listOf(
             Regex("(?i)password\\s*[:=]\\s*\\S+"),
             Regex("(?i)pass\\s*[:=]\\s*\\S+"),
-            Regex("(?i)pwd\\s*[:=]\\s*\\S+")
+//             Regex("(?i)pwd\\s*[:=]\\s*\\S+")
 //         )
 
 //         return creditCardPattern.containsMatchIn(text) ||
