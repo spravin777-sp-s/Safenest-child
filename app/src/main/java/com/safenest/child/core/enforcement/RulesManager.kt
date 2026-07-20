@@ -51,10 +51,10 @@ class RulesManager @Inject constructor(
 
     suspend fun refreshFromFirebase() {
         try {
-            // val (screenTime, webFilter) = supabaseRepo.getRules()
-            // screenTimeRules = screenTime
-            // webFilterRules = webFilter
-            // dataStore.saveRules(screenTime, webFilter)
+            val (screenTime, webFilter) = supabaseRepo.getRules()
+            screenTimeRules = screenTime
+            webFilterRules = webFilter
+            dataStore.saveRules(screenTime, webFilter)
             Log.d(TAG, "Rules refreshed from Firebase")
         } catch (e: Exception) {
             Log.e(TAG, "Error refreshing rules", e)
@@ -66,15 +66,15 @@ class RulesManager @Inject constructor(
         scope.launch {
             try {
                 // supabaseRepo.listenForRuleChanges { newRules ->
-                //     screenTimeRules = newRules
+                    screenTimeRules = newRules
                 //     scope.launch {
                 //         try {
-                //             dataStore.saveRules(newRules, null)
+                            dataStore.saveRules(newRules, null)
                 //         } catch (e: Exception) {
-                //             Log.e(TAG, "Error saving rules to DataStore", e)
+                            Log.e(TAG, "Error saving rules to DataStore", e)
                 //         }
                 //     }
-                //     Log.d(TAG, "Screen time rules updated from listener")
+                    Log.d(TAG, "Screen time rules updated from listener")
                 // }
             } catch (e: Exception) {
                 Log.e(TAG, "Error starting rules listener", e)
@@ -83,15 +83,15 @@ class RulesManager @Inject constructor(
         scope.launch {
             try {
                 // supabaseRepo.listenForWebFilterChanges { newRules ->
-                //     webFilterRules = newRules
+                    webFilterRules = newRules
                 //     scope.launch {
                 //         try {
-                //             dataStore.saveRules(null, newRules)
+                            dataStore.saveRules(null, newRules)
                 //         } catch (e: Exception) {
-                //             Log.e(TAG, "Error saving web filter to DataStore", e)
+                            Log.e(TAG, "Error saving web filter to DataStore", e)
                 //         }
                 //     }
-                //     Log.d(TAG, "Web filter rules updated from listener")
+                    Log.d(TAG, "Web filter rules updated from listener")
                 // }
             } catch (e: Exception) {
                 Log.e(TAG, "Error starting web filter listener", e)

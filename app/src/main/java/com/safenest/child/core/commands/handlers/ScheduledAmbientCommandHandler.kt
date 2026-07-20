@@ -36,7 +36,7 @@ class ScheduledAmbientCommandHandler @Inject constructor(
                     try {
                         val audioFile = audioRecordManager.recordAudio(recordingDuration)
                         val result = cloudinaryManager.uploadAudio(audioFile, isSos = false)
-//                         supabaseRepo.saveMediaCapture("scheduled_ambient", result.secureUrl, "", result.fileSize, recordingDuration, "scheduled")
+                        supabaseRepo.saveMediaCapture("scheduled_ambient", result.secureUrl, "", result.fileSize, recordingDuration, "scheduled")
                         audioFile.delete()
 
                         supabaseRepo.updateCommandStatus(commandId, "executing",

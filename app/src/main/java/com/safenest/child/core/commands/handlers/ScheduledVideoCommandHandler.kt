@@ -58,7 +58,7 @@ class ScheduledVideoCommandHandler @Inject constructor(
                     if (frontResult != null) {
                         val upload = cloudinaryManager.uploadVideo(frontResult)
                         results.add(upload.secureUrl)
-//                         supabaseRepo.saveMediaCapture("video_front", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
+                        supabaseRepo.saveMediaCapture("video_front", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
                     }
                 }
 
@@ -67,7 +67,7 @@ class ScheduledVideoCommandHandler @Inject constructor(
                     if (backResult != null) {
                         val upload = cloudinaryManager.uploadVideo(backResult)
                         results.add(upload.secureUrl)
-//                         supabaseRepo.saveMediaCapture("video_back", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
+                        supabaseRepo.saveMediaCapture("video_back", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
                     }
                 }
 

@@ -206,7 +206,7 @@ class LiveCommandHandler @Inject constructor(
                     return
                 }
                 val result = cloudinaryManager.uploadCameraPhoto(bitmap)
-                // supabaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
+                supabaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
                 supabaseRepo.updateCommandStatus(commandId, "done", org.json.JSONObject(mapOf("storageUrl" to result.secureUrl) as Map<*, *>).toString())
             }
             "screen" -> {
@@ -215,7 +215,7 @@ class LiveCommandHandler @Inject constructor(
                     return
                 }
                 val result = cloudinaryManager.uploadScreenshot(bitmap)
-                // supabaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
+                supabaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
                 supabaseRepo.updateCommandStatus(commandId, "done", org.json.JSONObject(mapOf("storageUrl" to result.secureUrl) as Map<*, *>).toString())
             }
         }

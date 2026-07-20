@@ -25,17 +25,17 @@ class CheckInFeature @Inject constructor(
             Log.d(TAG, "Initiating child check-in: $message")
             val childId = dataStore.getChildIdSync() ?: throw Exception("Child ID not set")
 
-            // 1. Get last known location
+            1. Get last known location
             val location = locationMonitor.currentLocation.value
             val lat = location?.latitude ?: 0.0
             val lng = location?.longitude ?: 0.0
 
-            // 2. Perform geocoding
+            2. Perform geocoding
             val address = if (location != null) {
                 reverseGeocode(lat, lng)
             } else ""
 
-            // 3. Prepare details payload
+            3. Prepare details payload
             val detail = mapOf(
                 "message" to message,
                 "latitude" to lat,
@@ -43,10 +43,10 @@ class CheckInFeature @Inject constructor(
                 "address" to address
             )
 
-            // 4. Record device event
-            // supabaseRepo.saveDeviceEvent("check_in", detail)
+            4. Record device event
+            supabaseRepo.saveDeviceEvent("check_in", detail)
 
-            // 5. Create parents alert notification
+            5. Create parents alert notification
             supabaseRepo.createAlert(
                 type = "check_in",
                 severity = "info",

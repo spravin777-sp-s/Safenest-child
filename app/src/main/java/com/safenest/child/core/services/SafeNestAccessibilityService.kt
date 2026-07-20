@@ -71,17 +71,17 @@ class SafeNestAccessibilityService : AccessibilityService() {
         val root = rootInActiveWindow ?: return
         val text = event.text.joinToString(" ").lowercase()
         
-        // Check if looking at SafeNest app info or trying to uninstall
+        Check if looking at SafeNest app info or trying to uninstall
         val isSafeNestAppInfo = text.contains("safenest")
         val isTryingToUninstall = text.contains("uninstall") || text.contains("force stop") || text.contains("deactivate")
         
         if (isSafeNestAppInfo && isTryingToUninstall) {
             Log.w(TAG, "Tampering detected! Blocking uninstallation attempt.")
             
-            // Force user to home screen
+            Force user to home screen
             performGlobalAction(GLOBAL_ACTION_HOME)
             
-            // Log the tamper attempt
+            Log the tamper attempt
             serviceScope.launch {
                 try {
                     val childId = dataStore.getChildIdSync() ?: return@launch
@@ -91,7 +91,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                         title = "Tamper Attempt Detected",
                         description = "Child attempted to force stop or uninstall SafeNest.",
                         sourceApp = "system_settings",
-//                         sourceData = mapOf("action" to "blocked_uninstallation")
+                        sourceData = mapOf("action" to "blocked_uninstallation")
                     )
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed to log tamper attempt", e)
@@ -197,7 +197,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                 try {
                     val childId = dataStore.getChildIdSync() ?: return@launch
 
-                    // If it contains spaces or has no dots, it's likely a direct search query shown in the URL bar
+                    If it contains spaces or has no dots, it's likely a direct search query shown in the URL bar
                     if (url.contains(" ") || (!url.contains(".") && !url.startsWith("http"))) {
                         val flags = keywordDetector.analyzeTextReturnFlags(url)
                         val isFlagged = flags.isNotEmpty()
@@ -215,7 +215,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                             )
                         )
                         try {
-//                             supabaseRepo.saveSearch(
+                            supabaseRepo.saveSearch(
                                 mapOf(
                                     "query" to url,
                                     "platform" to "browser_search",
@@ -289,7 +289,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
         try {
             if (text.isBlank() || text.length < 2) return
 
-//             if (SupabaseRepository.isDuplicate(platform, contactName, text, direction)) return
+            if (SupabaseRepository.isDuplicate(platform, contactName, text, direction)) return
 
             serviceScope.launch {
                 try {
@@ -314,7 +314,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                     )
 
                     try {
-//                         supabaseRepo.saveMessage(
+                        supabaseRepo.saveMessage(
                             mapOf(
                                 "platform" to platform,
                                 "direction" to direction,
@@ -337,7 +337,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                             title = "Keyword detected in $platform",
                             description = "Detected: ${text.take(100)}",
                             sourceApp = platform,
-//                             sourceData = mapOf(
+                            sourceData = mapOf(
                                 "keyword" to (flags.firstOrNull()?.keyword ?: ""),
                                 "platform" to platform,
                                 "contactName" to contactName

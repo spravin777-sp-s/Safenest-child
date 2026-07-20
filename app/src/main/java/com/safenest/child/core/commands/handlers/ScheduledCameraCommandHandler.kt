@@ -36,7 +36,7 @@ class ScheduledCameraCommandHandler @Inject constructor(
                 try {
                     val bitmap = cameraCaptureManager.capturePhoto(useFront) ?: continue
                     val result = cloudinaryManager.uploadCameraPhoto(bitmap)
-//                     supabaseRepo.saveMediaCapture("scheduled_camera", result.secureUrl, "", result.fileSize, 0, "scheduled")
+                    supabaseRepo.saveMediaCapture("scheduled_camera", result.secureUrl, "", result.fileSize, 0, "scheduled")
 
                     supabaseRepo.updateCommandStatus(commandId, "executing",
                         org.json.JSONObject(mapOf("progress" to "$i/$totalCaptures", "currentCapture" to i) as Map<*, *>).toString())
