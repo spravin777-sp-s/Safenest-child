@@ -153,7 +153,7 @@ class AppUsageMonitor @Inject constructor(
             packageName.contains("messenger") || packageName.contains("discord") ||
             packageName.contains("signal") || packageName.contains("viber") ||
             packageName.contains("slack") -> "messaging"
-            packageName.contains("phone") || packageName.contains("dialer") ||
+//             packageName.contains("phone") || packageName.contains("dialer") ||
 //             packageName.contains("contacts") -> "communication"
 //             packageName.contains("camera") || packageName.contains("gallery") ||
 //             packageName.contains("photos") || packageName.contains("video") -> "media"
