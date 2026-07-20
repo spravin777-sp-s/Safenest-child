@@ -138,7 +138,7 @@ class AppInstallMonitor @Inject constructor(
             drawable.draw(canvas)
             bitmap
         } catch (e: Exception) {
-            null
+//             null
 //         }
 //     }
 

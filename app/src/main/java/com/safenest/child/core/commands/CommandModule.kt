@@ -70,7 +70,7 @@ abstract class CommandModule {
     @Binds
     @IntoMap
     @StringKey("requestLocation")
-    abstract fun bindRequestLocationCommand(handler: RequestLocationCommandHandler): CommandHandler
+//     abstract fun bindRequestLocationCommand(handler: RequestLocationCommandHandler): CommandHandler
 
     @Binds
     @IntoMap
@@ -88,7 +88,7 @@ abstract class CommandModule {
 //     abstract fun bindScheduledAmbientCommand(handler: ScheduledAmbientCommandHandler): CommandHandler
 
     @Binds
-    @IntoMap
+//     @IntoMap
 //     @StringKey("liveActivity")
 //     abstract fun bindLiveActivityCommand(handler: LiveCommandHandler): CommandHandler
 

@@ -165,7 +165,7 @@ class AppUsageMonitor @Inject constructor(
             packageName.contains("home") -> "system"
             else -> "other"
         }
-    }
+//     }
 
 //     fun stopTracking() {
 //         pollingJob?.cancel()

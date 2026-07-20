@@ -112,7 +112,7 @@ class ClipboardMonitor @Inject constructor(
 
     fun stop() {
         clipboardListener?.let { clipboardManager?.removePrimaryClipChangedListener(it) }
-        clipboardListener = null
+//         clipboardListener = null
 //         scope?.cancel()
 //         scope = null
 //     }

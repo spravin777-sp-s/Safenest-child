@@ -212,7 +212,7 @@ class CallLogMonitor @Inject constructor(
         contentObserver?.let {
             context.contentResolver.unregisterContentObserver(it)
         }
-        contentObserver = null
+//         contentObserver = null
 //         scope?.cancel()
 //         scope = null
 //     }
