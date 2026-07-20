@@ -40,18 +40,18 @@ class ScheduledAmbientCommandHandler @Inject constructor(
                         audioFile.delete()
 
                         supabaseRepo.updateCommandStatus(commandId, "executing",
-//                             mapOf("progress" to "$i/$totalRecordings", "currentRecording" to i))
+                            org.json.JSONObject(mapOf("progress" to "$i/$totalRecordings", "currentRecording" to i) as Map<*, *>).toString())
 
                         if (i < totalRecordings) delay(intervalSeconds * 1000L)
                     } catch (e: Exception) {
                         supabaseRepo.updateCommandStatus(commandId, "failed",
-//                             mapOf("error" to "Recording $i failed: ${e.message}", "completedRecordings" to (i - 1)))
+                            org.json.JSONObject(mapOf("error" to "Recording $i failed: ${e.message}", "completedRecordings" to (i - 1)) as Map<*, *>).toString())
                         return@launchCommand
                     }
                 }
 
                 supabaseRepo.updateCommandStatus(commandId, "done",
-//                     mapOf("totalRecordings" to totalRecordings, "intervalSeconds" to intervalSeconds, "recordingDuration" to recordingDuration))
+                    org.json.JSONObject(mapOf("totalRecordings" to totalRecordings, "intervalSeconds" to intervalSeconds, "recordingDuration" to recordingDuration) as Map<*, *>).toString())
             } finally {
                 val revertIntent = Intent(context, MainMonitoringService::class.java).apply {
                     action = MainMonitoringService.ACTION_REVERT_DEFAULT

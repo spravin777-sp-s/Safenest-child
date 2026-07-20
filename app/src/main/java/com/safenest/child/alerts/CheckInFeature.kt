@@ -44,22 +44,23 @@ class CheckInFeature @Inject constructor(
             )
 
             // 4. Record device event
-            supabaseRepo.//saveDeviceEvent("check_in", detail)
+            // supabaseRepo.saveDeviceEvent("check_in", detail)
 
             // 5. Create parents alert notification
             supabaseRepo.createAlert(
-//                 type = "check_in",
+                type = "check_in",
                 severity = "info",
                 title = "Safe Check-In",
                 description = "Child checked in: $message",
                 sourceApp = "system",
-                sourceData = detail
+                sourceData = org.json.JSONObject(detail as Map<*, *>).toString()
             )
 
             Log.d(TAG, "Check-in sent successfully.")
             Result.success(Unit)
         } catch (e: Exception) {
-            Log.e(TAG, "Check-in failed", e)            Result.failure(e)
+            Log.e(TAG, "Check-in failed", e)
+            Result.failure(e)
         }
     }
 

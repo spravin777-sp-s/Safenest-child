@@ -93,7 +93,8 @@ class SmsMonitor @Inject constructor(
                 val flags = keywordDetector.analyzeTextReturnFlags(body)
                 val flagsJson = Gson().toJson(flags)
                 if (SupabaseRepository.isDuplicate("sms", address, body, direction)) return@launch
-// 
+
+
                 db.messageDao().insert(
                     MessageEntity(
                         childId = childId,
@@ -111,16 +112,14 @@ class SmsMonitor @Inject constructor(
 
                 try {
                     supabaseRepo.saveMessage(
-//                         mapOf(
-                            "platform" to "sms",
-                            "direction" to direction,
-                            "contactName" to contactName,
-                            "contactId" to address,
-                            "isKnownContact" to isKnown,
-                            "messageText" to body,
-                            "aiFlags" to flagsJson,
-                            "timestamp" to date
-                        )
+                        platform = "sms",
+                        direction = direction,
+                        contactName = contactName,
+                        contactId = address,
+                        isKnownContact = isKnown,
+                        messageText = body,
+                        aiFlags = flagsJson,
+                        timestamp = date
                     )
                 } catch (e: Exception) {
                     Log.w(TAG, "Supabase write failed, buffered in Room", e)
@@ -135,21 +134,17 @@ class SmsMonitor @Inject constructor(
                             title = "Critical keyword in SMS",
                             description = "From $contactName: ${body.take(100)}",
                             sourceApp = "sms",
-                            sourceData = mapOf(
-//                                 "keyword" to (flags.firstOrNull()?.keyword ?: ""),
-                                "contactName" to contactName,
-                                "contactId" to address
-                            )
+                            sourceData = "keyword: ${flags.firstOrNull()?.keyword ?: ""}, contactName: $contactName, contactId: $address"
                         )
                     } catch (e: Exception) {
                         Log.e(TAG, "Failed to create Supabase alert", e)
                     }
                 }
 
-                // Sync contact info to Firestore contacts list
+                // Sync contact info to Supabase contacts list
                 try {
                     // supabaseRepo.upsertContact(contactName, address, isKnown, "sms")
-//                 } catch (e: Exception) {
+                } catch (e: Exception) {
                     Log.w(TAG, "Failed to upsert contact in Supabase", e)
                 }
 

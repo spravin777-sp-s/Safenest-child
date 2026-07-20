@@ -200,7 +200,7 @@ class LocationMonitor @Inject constructor(
                             zoneName = zoneName,
                             type = eventType,
                             lat = location.latitude,
-//                             lng = location.longitude
+                            lng = location.longitude
                         )
                         supabaseRepo.createAlert(
                             type = alertType,
@@ -208,12 +208,7 @@ class LocationMonitor @Inject constructor(
                             title = "Geofence Alert",
                             description = "Child $transitionText zone: $zoneName",
                             sourceApp = "system",
-                            sourceData = mapOf(
-                                "zoneName" to zoneName,
-                                "zoneType" to zoneType,
-                                "lat" to location.latitude,
-                                "lng" to location.longitude
-//                             )
+                            sourceData = "zoneName: $zoneName, zoneType: $zoneType, lat: ${location.latitude}, lng: ${location.longitude}"
                         )
                     } catch (e: Exception) {
                         Log.e(TAG, "Failed to upload geofence event", e)

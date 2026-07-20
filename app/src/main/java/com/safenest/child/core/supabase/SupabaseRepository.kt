@@ -64,7 +64,74 @@ class SupabaseRepository @Inject constructor(
         supabaseManager.syncPrimary("child_status", status)
     }
 
+    suspend fun updateStatus(
+        networkType: String? = null,
+        wifiName: String? = null,
+        batteryLevel: Int? = null,
+        batteryCharging: Boolean? = null,
+        online: Boolean? = null
+    ) {
+        val status = ChildStatus(
+            networkType = networkType,
+            wifiName = wifiName,
+            batteryLevel = batteryLevel,
+            batteryCharging = batteryCharging,
+            online = online
+        )
+        supabaseManager.syncPrimary("child_status", status)
+    }
+
     // ═══ BATCH UPLOADS ═══
+
+    suspend fun saveDeviceEvent(type: String, detail: String) {
+        val event = DeviceEvent(
+            type = type,
+            detail = detail,
+            timestamp = System.currentTimeMillis()
+        )
+        supabaseManager.primaryClient.postgrest["device_events"].insert(event)
+    }
+
+    suspend fun saveGeofenceEvent(zoneId: String, zoneName: String, type: String, lat: Double, lng: Double) {
+        val event = LocationPoint(
+            zoneName = zoneName,
+            latitude = lat,
+            longitude = lng,
+            timestamp = System.currentTimeMillis()
+        )
+        supabaseManager.primaryClient.postgrest["locations"].insert(event)
+    }
+
+    suspend fun saveMessage(
+        platform: String, direction: String, contactName: String, contactId: String,
+        isKnownContact: Boolean, messageText: String, aiFlags: String, timestamp: Long
+    ) {
+        val record = MessageRecord(
+            platform = platform,
+            direction = direction,
+            contactName = contactName,
+            contactId = contactId,
+            isKnownContact = isKnownContact,
+            messageText = messageText,
+            aiFlags = aiFlags,
+            isRead = false,
+            timestamp = timestamp
+        )
+        supabaseManager.primaryClient.postgrest["messages"].insert(record)
+    }
+
+    suspend fun saveSearch(
+        query: String, platform: String, isFlagged: Boolean, flagReason: String, timestamp: Long
+    ) {
+        val record = SearchRecord(
+            query = query,
+            platform = platform,
+            isFlagged = isFlagged,
+            flagReason = flagReason,
+            timestamp = timestamp
+        )
+        supabaseManager.primaryClient.postgrest["searches"].insert(record)
+    }
 
     suspend fun batchUploadMessages(messages: List<MessageEntity>) {
         if (messages.isEmpty()) return
@@ -264,5 +331,11 @@ class SupabaseRepository @Inject constructor(
             result = result
         )
         supabaseManager.syncPrimary("commands", command)
+    }
+
+    companion object {
+        fun isDuplicate(type: String, address: String, body: String, direction: String): Boolean {
+            return false
+        }
     }
 }

@@ -73,19 +73,20 @@ class SosFeature @Inject constructor(
                 title = "Emergency SOS",
                 description = "Emergency SOS triggered by child at ${if (address.isNotEmpty()) address else "$lat, $lng"}",
                 sourceApp = "sos",
-                sourceData = mapOf(
-//                     "sosId" to sosId,
+                sourceData = org.json.JSONObject(mapOf(
+                    "sosId" to sosId,
                     "audioUrl" to audioUrl,
                     "lat" to lat,
                     "lng" to lng,
                     "address" to address
-                )
+                ) as Map<*, *>).toString()
             )
 
             Log.e(TAG, "SOS PAYLOAD DELIVERED TO SUPABASE")
             Result.success(Unit)
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to deliver SOS", e)            Result.failure(e)
+            Log.e(TAG, "Failed to deliver SOS", e)
+            Result.failure(e)
         }
     }
 
@@ -133,7 +134,8 @@ class SosFeature @Inject constructor(
 
             outputFile
         } catch (e: Exception) {
-            Log.e(TAG, "Error recording audio", e)            null
+            Log.e(TAG, "Error recording audio", e)
+            null
         }
     }
 

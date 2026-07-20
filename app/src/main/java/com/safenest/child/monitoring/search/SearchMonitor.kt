@@ -60,13 +60,11 @@ class SearchMonitor @Inject constructor(
 
                 try {
                     supabaseRepo.saveSearch(
-//                         mapOf(
-                            "query" to searchQuery,
-                            "platform" to platform,
-                            "isFlagged" to isFlagged,
-                            "flagReason" to flagReason,
-                            "timestamp" to System.currentTimeMillis()
-                        )
+                        query = searchQuery,
+                        platform = platform,
+                        isFlagged = isFlagged,
+                        flagReason = flagReason,
+                        timestamp = System.currentTimeMillis()
                     )
                 } catch (e: Exception) {
                     Log.w(TAG, "Supabase write failed, buffered in Room", e)

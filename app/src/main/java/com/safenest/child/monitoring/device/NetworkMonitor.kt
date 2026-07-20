@@ -89,10 +89,8 @@ class NetworkMonitor @Inject constructor(
         scope?.launch(Dispatchers.IO) {
             try {
                 supabaseRepo.updateStatus(
-//                     mapOf(
-                        "networkType" to type,
-                        "wifiName" to wifiName
-                    )
+                    networkType = type,
+                    wifiName = wifiName
                 )
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to update network status in Supabase", e)
@@ -114,8 +112,8 @@ class NetworkMonitor @Inject constructor(
                     )
                 )
 
-                supabaseRepo.saveDeviceEvent("vpn_detected", mapOf("active" to true))
-//                 supabaseRepo.createAlert(
+                supabaseRepo.saveDeviceEvent("vpn_detected", "active: true")
+                supabaseRepo.createAlert(
                     type = "vpn_detected",
                     severity = "warning",
                     title = "VPN Detected",

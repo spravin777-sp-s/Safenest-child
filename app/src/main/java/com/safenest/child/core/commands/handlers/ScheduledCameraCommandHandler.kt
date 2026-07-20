@@ -21,7 +21,7 @@ class ScheduledCameraCommandHandler @Inject constructor(
     override suspend fun execute(commandId: String, params: Map<String, Any>) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             supabaseRepo.updateCommandStatus(commandId, "failed",
-//                 mapOf("error" to "Camera permission not granted."))
+                org.json.JSONObject(mapOf("error" to "Camera permission not granted.") as Map<*, *>).toString())
             return
         }
 
@@ -39,18 +39,18 @@ class ScheduledCameraCommandHandler @Inject constructor(
 //                     supabaseRepo.saveMediaCapture("scheduled_camera", result.secureUrl, "", result.fileSize, 0, "scheduled")
 
                     supabaseRepo.updateCommandStatus(commandId, "executing",
-//                         mapOf("progress" to "$i/$totalCaptures", "currentCapture" to i))
+                        org.json.JSONObject(mapOf("progress" to "$i/$totalCaptures", "currentCapture" to i) as Map<*, *>).toString())
 
                     if (i < totalCaptures) delay(intervalSeconds * 1000L)
                 } catch (e: Exception) {
                     supabaseRepo.updateCommandStatus(commandId, "failed",
-//                         mapOf("error" to "Capture $i failed: ${e.message}", "completedCaptures" to (i - 1)))
+                        org.json.JSONObject(mapOf("error" to "Capture $i failed: ${e.message}", "completedCaptures" to (i - 1)) as Map<*, *>).toString())
                     return@launchCommand
                 }
             }
 
             supabaseRepo.updateCommandStatus(commandId, "done",
-//                 mapOf("totalCaptures" to totalCaptures, "intervalSeconds" to intervalSeconds))
+                org.json.JSONObject(mapOf("totalCaptures" to totalCaptures, "intervalSeconds" to intervalSeconds) as Map<*, *>).toString())
         }
     }
 }

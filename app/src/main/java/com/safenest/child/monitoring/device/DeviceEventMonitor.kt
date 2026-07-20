@@ -54,47 +54,42 @@ class DeviceEventMonitor @Inject constructor(
                     Intent.ACTION_SCREEN_ON -> {
                         scope.launch {
                             supabaseRepo.updateScreenOn(true)
-                            supabaseRepo.saveDeviceEvent("screen_on", mapOf("event" to "User turned screen on"))
-//                         }
+                            supabaseRepo.saveDeviceEvent("screen_on", "User turned screen on")
+                        }
                     }
                     Intent.ACTION_SCREEN_OFF -> {
                         scope.launch {
                             supabaseRepo.updateScreenOn(false)
-                            supabaseRepo.saveDeviceEvent("screen_off", mapOf("event" to "User turned screen off"))
-//                         }
+                            supabaseRepo.saveDeviceEvent("screen_off", "User turned screen off")
+                        }
                     }
                     Intent.ACTION_AIRPLANE_MODE_CHANGED -> {
                         val enabled = intent.getBooleanExtra("state", false)
                         scope.launch {
                             supabaseRepo.saveDeviceEvent(
-//                                 "airplane_mode",
-                                mapOf("enabled" to enabled)
+                                "airplane_mode",
+                                "enabled: $enabled"
                             )
                             if (enabled) {
-                                supabaseRepo.updateStatus(
-//                                     mapOf("online" to false, "networkType" to "airplane_mode")
-                                )
+                                supabaseRepo.setOnline(false)
+                                supabaseRepo.updateStatus(networkType = "airplane_mode")
                             }
                         }
                     }
                     "android.intent.action.ACTION_POWER_CONNECTED" -> {
                         scope.launch {
-                            supabaseRepo.saveDeviceEvent(
-//                                 "charging_started", mapOf("charging" to true)
-                            )
+                            supabaseRepo.saveDeviceEvent("charging_started", "charging: true")
                         }
                     }
                     "android.intent.action.ACTION_POWER_DISCONNECTED" -> {
                         scope.launch {
-                            supabaseRepo.saveDeviceEvent(
-//                                 "charging_stopped", mapOf("charging" to false)
-                            )
+                            supabaseRepo.saveDeviceEvent("charging_stopped", "charging: false")
                         }
                     }
                     "android.intent.action.BATTERY_LOW" -> {
                         scope.launch {
-                            supabaseRepo.saveDeviceEvent("low_battery", mapOf())
-//                             supabaseRepo.createAlert(
+                            supabaseRepo.saveDeviceEvent("low_battery", "")
+                            supabaseRepo.createAlert(
                                 type = "low_battery",
                                 severity = "warning",
                                 title = "Battery Low",
@@ -114,15 +109,15 @@ class DeviceEventMonitor @Inject constructor(
                                 } catch (e: SecurityException) {
                                     "Permission Denied"
                                 }
-                                supabaseRepo.saveDeviceEvent("sim_changed", mapOf("newNumber" to newNumber))
-//                                 supabaseRepo.createAlert(
+                                supabaseRepo.saveDeviceEvent("sim_changed", "newNumber: $newNumber")
+                                supabaseRepo.createAlert(
                                     type = "sim_changed",
                                     severity = "critical",
                                     title = "SIM Card Changed",
                                     description = "A new SIM card was loaded on the device",
                                     sourceApp = "system",
-                                    sourceData = mapOf("newNumber" to newNumber)
-//                                 )
+                                    sourceData = "newNumber: $newNumber"
+                                )
                             }
                         }
                     }
@@ -142,15 +137,15 @@ class DeviceEventMonitor @Inject constructor(
                     val isVpn = caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
                     if (isVpn) {
                         scope.launch {
-                            supabaseRepo.saveDeviceEvent("vpn_detected", mapOf("active" to true))
-//                             supabaseRepo.createAlert(
+                            supabaseRepo.saveDeviceEvent("vpn_detected", "active: true")
+                            supabaseRepo.createAlert(
                                 type = "vpn_detected",
                                 severity = "warning",
                                 title = "VPN Detected",
                                 description = "Child device is using a VPN",
                                 sourceApp = "system",
-                                sourceData = mapOf("vpnApp" to "VPN")
-//                             )
+                                sourceData = "vpnApp: VPN"
+                            )
                         }
                     }
 
@@ -161,8 +156,8 @@ class DeviceEventMonitor @Inject constructor(
                         else -> "none"
                     }
                     scope.launch {
-                        supabaseRepo.updateStatus(mapOf("networkType" to networkType))
-//                     }
+                        supabaseRepo.updateStatus(networkType = networkType)
+                    }
                 }
             })
         }
@@ -188,10 +183,8 @@ class DeviceEventMonitor @Inject constructor(
                     status == BatteryManager.BATTERY_STATUS_FULL
 
                 supabaseRepo.updateStatus(
-//                     mapOf(
-                        "batteryLevel" to batteryPct,
-                        "batteryCharging" to isCharging
-                    )
+                    batteryLevel = batteryPct,
+                    batteryCharging = isCharging
                 )
 
                 if (batteryPct < 10) {
@@ -212,8 +205,8 @@ class DeviceEventMonitor @Inject constructor(
                             title = "Battery Low",
                             description = "Battery level is at $batteryPct%",
                             sourceApp = "system",
-                            sourceData = mapOf("level" to batteryPct)
-//                         )
+                            sourceData = "level: $batteryPct"
+                        )
                     } catch (e: Exception) {
                         Log.w(TAG, "Supabase alert failed, buffered in Room", e)
                     }

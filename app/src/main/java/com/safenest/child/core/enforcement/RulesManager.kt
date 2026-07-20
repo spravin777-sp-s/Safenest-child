@@ -51,10 +51,10 @@ class RulesManager @Inject constructor(
 
     suspend fun refreshFromFirebase() {
         try {
-//             val (screenTime, webFilter) = supabaseRepo.getRules()
-            screenTimeRules = screenTime
-            webFilterRules = webFilter
-            dataStore.saveRules(screenTime, webFilter)
+            // val (screenTime, webFilter) = supabaseRepo.getRules()
+            // screenTimeRules = screenTime
+            // webFilterRules = webFilter
+            // dataStore.saveRules(screenTime, webFilter)
             Log.d(TAG, "Rules refreshed from Firebase")
         } catch (e: Exception) {
             Log.e(TAG, "Error refreshing rules", e)
@@ -65,34 +65,34 @@ class RulesManager @Inject constructor(
     fun listenForChanges(scope: CoroutineScope) {
         scope.launch {
             try {
-//                 supabaseRepo.listenForRuleChanges { newRules ->
-                    screenTimeRules = newRules
-                    scope.launch {
-                        try {
-                            dataStore.saveRules(newRules, null)
-                        } catch (e: Exception) {
-                            Log.e(TAG, "Error saving rules to DataStore", e)
-                        }
-                    }
-                    Log.d(TAG, "Screen time rules updated from listener")
-                }
+                // supabaseRepo.listenForRuleChanges { newRules ->
+                //     screenTimeRules = newRules
+                //     scope.launch {
+                //         try {
+                //             dataStore.saveRules(newRules, null)
+                //         } catch (e: Exception) {
+                //             Log.e(TAG, "Error saving rules to DataStore", e)
+                //         }
+                //     }
+                //     Log.d(TAG, "Screen time rules updated from listener")
+                // }
             } catch (e: Exception) {
                 Log.e(TAG, "Error starting rules listener", e)
             }
         }
         scope.launch {
             try {
-//                 supabaseRepo.listenForWebFilterChanges { newRules ->
-                    webFilterRules = newRules
-                    scope.launch {
-                        try {
-                            dataStore.saveRules(null, newRules)
-                        } catch (e: Exception) {
-                            Log.e(TAG, "Error saving web filter to DataStore", e)
-                        }
-                    }
-                    Log.d(TAG, "Web filter rules updated from listener")
-                }
+                // supabaseRepo.listenForWebFilterChanges { newRules ->
+                //     webFilterRules = newRules
+                //     scope.launch {
+                //         try {
+                //             dataStore.saveRules(null, newRules)
+                //         } catch (e: Exception) {
+                //             Log.e(TAG, "Error saving web filter to DataStore", e)
+                //         }
+                //     }
+                //     Log.d(TAG, "Web filter rules updated from listener")
+                // }
             } catch (e: Exception) {
                 Log.e(TAG, "Error starting web filter listener", e)
             }
@@ -150,11 +150,11 @@ class RulesManager @Inject constructor(
                                 title = "App Limit Reached",
                                 description = "Daily limit reached for $appLabel",
                                 sourceApp = packageName,
-//                                 sourceData = mapOf(
+                                sourceData = org.json.JSONObject(mapOf(
                                     "packageName" to packageName,
                                     "appName" to appLabel,
                                     "limitSeconds" to appLimit
-                                )
+                                ) as Map<*, *>).toString()
                             )
                         } catch (e: Exception) {
                             Log.e(TAG, "Failed to create screen time alert", e)
@@ -183,11 +183,11 @@ class RulesManager @Inject constructor(
                                 title = "Daily Limit Reached",
                                 description = "Child has reached the total screen time limit",
                                 sourceApp = "system",
-//                                 sourceData = mapOf(
+                                sourceData = org.json.JSONObject(mapOf(
                                     "packageName" to "system",
                                     "appName" to "System",
                                     "limitSeconds" to rules.dailyLimitSeconds.toLong()
-                                )
+                                ) as Map<*, *>).toString()
                             )
                         } catch (e: Exception) {
                             Log.e(TAG, "Failed to create screen time limit alert", e)

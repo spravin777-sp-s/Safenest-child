@@ -39,7 +39,7 @@ class ScheduledVideoCommandHandler @Inject constructor(
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             supabaseRepo.updateCommandStatus(commandId, "failed",
-//                 mapOf("error" to "Camera and Microphone permissions required."))
+                org.json.JSONObject(mapOf("error" to "Camera and Microphone permissions required.") as Map<*, *>).toString())
             return
         }
 
@@ -72,10 +72,10 @@ class ScheduledVideoCommandHandler @Inject constructor(
                 }
 
                 supabaseRepo.updateCommandStatus(commandId, "done",
-//                     mapOf("videoUrls" to results, "durationSeconds" to durationSeconds))
+                    org.json.JSONObject(mapOf("videoUrls" to results, "durationSeconds" to durationSeconds) as Map<*, *>).toString())
             } catch (e: Exception) {
                 supabaseRepo.updateCommandStatus(commandId, "failed",
-//                     mapOf("error" to "Video recording failed: ${e.message}"))
+                    org.json.JSONObject(mapOf("error" to "Video recording failed: ${e.message}") as Map<*, *>).toString())
             }
         }
     }
