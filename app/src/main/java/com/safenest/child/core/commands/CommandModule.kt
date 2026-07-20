@@ -40,7 +40,7 @@ abstract class CommandModule {
     @Binds
     @IntoMap
     @StringKey("setAppBlock")
-    abstract fun bindSetAppBlockCommand(handler: SetAppBlockCommandHandler): CommandHandler
+//     abstract fun bindSetAppBlockCommand(handler: SetAppBlockCommandHandler): CommandHandler
 
     @Binds
     @IntoMap
@@ -75,22 +75,22 @@ abstract class CommandModule {
     @Binds
     @IntoMap
     @StringKey("scheduledCamera")
-    abstract fun bindScheduledCameraCommand(handler: ScheduledCameraCommandHandler): CommandHandler
+//     abstract fun bindScheduledCameraCommand(handler: ScheduledCameraCommandHandler): CommandHandler
 
     @Binds
     @IntoMap
     @StringKey("scheduledVideo")
-    abstract fun bindScheduledVideoCommand(handler: ScheduledVideoCommandHandler): CommandHandler
+//     abstract fun bindScheduledVideoCommand(handler: ScheduledVideoCommandHandler): CommandHandler
 
     @Binds
     @IntoMap
     @StringKey("scheduledAmbient")
-    abstract fun bindScheduledAmbientCommand(handler: ScheduledAmbientCommandHandler): CommandHandler
+//     abstract fun bindScheduledAmbientCommand(handler: ScheduledAmbientCommandHandler): CommandHandler
 
     @Binds
     @IntoMap
     @StringKey("liveActivity")
-    abstract fun bindLiveActivityCommand(handler: LiveCommandHandler): CommandHandler
+//     abstract fun bindLiveActivityCommand(handler: LiveCommandHandler): CommandHandler
 
     @Binds
     @IntoMap

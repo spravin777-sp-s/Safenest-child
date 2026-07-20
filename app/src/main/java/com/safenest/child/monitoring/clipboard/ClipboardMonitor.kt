@@ -92,11 +92,11 @@ class ClipboardMonitor @Inject constructor(
                     Log.d(TAG, "Clipboard saved: ${text.take(50)}... (flagged: $isFlagged)")
                 } catch (e: Exception) {
                     Log.e(TAG, "Error saving clipboard", e)                }
-            }
-        } catch (e: Exception) {
+//             }
+//         } catch (e: Exception) {
             Log.e(TAG, "Error processing clipboard", e)
         }
-    }
+//     }
 
     private fun containsSensitiveData(text: String): Boolean {
         val creditCardPattern = Regex("\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b")
@@ -117,7 +117,7 @@ class ClipboardMonitor @Inject constructor(
         scope = null
     }
 
-    companion object {
+//     companion object {
         private const val TAG = "ClipboardMonitor"
     }
-}
+// }

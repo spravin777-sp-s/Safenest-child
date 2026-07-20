@@ -76,7 +76,7 @@ class AppInstallMonitor @Inject constructor(
 //                     "app_installed",
 //                     mapOf("packageName" to packageName, "appName" to appName)
 //                 )
-            } catch (e: Exception) {
+//             } catch (e: Exception) {
                 Log.e(TAG, "Failed to handle package added: $packageName", e)
             }
         }
@@ -91,8 +91,8 @@ class AppInstallMonitor @Inject constructor(
 //                     mapOf("packageName" to packageName)
 //                 )
 //             } catch (e: Exception) {
-                Log.e(TAG, "Failed to handle package removed: $packageName", e)
-            }
+//                 Log.e(TAG, "Failed to handle package removed: $packageName", e)
+//             }
         }
     }
 
