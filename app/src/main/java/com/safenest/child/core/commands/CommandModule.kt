@@ -69,7 +69,7 @@ abstract class CommandModule {
 
     @Binds
     @IntoMap
-    @StringKey("requestLocation")
+//     @StringKey("requestLocation")
 //     abstract fun bindRequestLocationCommand(handler: RequestLocationCommandHandler): CommandHandler
 
 //     @Binds
