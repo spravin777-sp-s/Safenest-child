@@ -21,7 +21,7 @@ class CommandExecutor @Inject constructor(
             } else {
                 supabaseRepo.updateCommandStatus(
                     commandId, "failed",
-                    mapOf("error" to "Unknown command: $type")
+//                     mapOf("error" to "Unknown command: $type")
                 )
             }
         } catch (e: Exception) {
@@ -29,7 +29,7 @@ class CommandExecutor @Inject constructor(
             FirebaseCrashlytics.getInstance().recordException(e)
             supabaseRepo.updateCommandStatus(
                 commandId, "failed",
-                mapOf("error" to (e.message ?: "Execution failed"))
+//                 mapOf("error" to (e.message ?: "Execution failed"))
             )
         }
     }

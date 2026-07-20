@@ -154,8 +154,8 @@ class ChildStatusActivity : ComponentActivity() {
         lifecycleScope.launch {
             try {
                 val text = "✅ Safe Check-in"
-                supabaseRepository.saveChatMessage(text, "checkin")
-                supabaseRepository.sendChatNotificationToParent(text)
+//                 supabaseRepository.saveChatMessage(text, "checkin")
+//                 supabaseRepository.sendChatNotificationToParent(text)
                 Toast.makeText(this@ChildStatusActivity, "Check-in Sent!", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
                 Toast.makeText(this@ChildStatusActivity, "Failed to check in", Toast.LENGTH_SHORT).show()

@@ -21,7 +21,7 @@ class CameraSnapshotCommandHandler @Inject constructor(
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             supabaseRepo.updateCommandStatus(
                 commandId, "failed",
-                mapOf("error" to "Camera permission not granted. Please grant camera permission in Settings > Apps > SafeNest > Permissions > Camera.")
+//                 mapOf("error" to "Camera permission not granted. Please grant camera permission in Settings > Apps > SafeNest > Permissions > Camera.")
             )
             return
         }
@@ -32,18 +32,18 @@ class CameraSnapshotCommandHandler @Inject constructor(
             if (bitmap == null) {
                 supabaseRepo.updateCommandStatus(
                     commandId, "failed",
-                    mapOf("error" to "Camera capture failed. The camera may be in use by another app. Please try again.")
+//                     mapOf("error" to "Camera capture failed. The camera may be in use by another app. Please try again.")
                 )
                 return
             }
             val result = cloudinaryManager.uploadCameraPhoto(bitmap)
             supabaseRepo.saveMediaCapture(
                 "camera", result.secureUrl,
-                "", result.fileSize, 0, "manual"
+//                 "", result.fileSize, 0, "manual"
             )
             supabaseRepo.updateCommandStatus(
                 commandId, "done",
-                mapOf("storageUrl" to result.secureUrl, "publicId" to result.publicId)
+//                 mapOf("storageUrl" to result.secureUrl, "publicId" to result.publicId)
             )
         } catch (e: Exception) {
             throw e

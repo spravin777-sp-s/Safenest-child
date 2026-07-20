@@ -39,7 +39,7 @@ class ContactsSync @Inject constructor(
                         val number = c.getString(1) ?: continue
                         val normalized = normalizePhoneNumber(number)
 
-                        supabaseRepo.upsertContact(
+//                         supabaseRepo.upsertContact(
                             name = name,
                             phone = normalized,
                             isInPhoneBook = true,

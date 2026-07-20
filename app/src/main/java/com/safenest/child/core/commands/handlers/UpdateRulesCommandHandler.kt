@@ -13,7 +13,7 @@ class UpdateRulesCommandHandler @Inject constructor(
         rulesManager.refreshFromFirebase()
         supabaseRepo.updateCommandStatus(
             commandId, "done",
-            mapOf("rulesUpdated" to true)
+//             mapOf("rulesUpdated" to true)
         )
     }
 }

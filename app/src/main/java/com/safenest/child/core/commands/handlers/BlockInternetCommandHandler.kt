@@ -23,7 +23,7 @@ class BlockInternetCommandHandler @Inject constructor(
         context.startForegroundService(intent)
         supabaseRepo.updateCommandStatus(
             commandId, "done",
-            mapOf("internetBlocked" to block)
+//             mapOf("internetBlocked" to block)
         )
     }
 }

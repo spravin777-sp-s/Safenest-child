@@ -91,7 +91,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                         title = "Tamper Attempt Detected",
                         description = "Child attempted to force stop or uninstall SafeNest.",
                         sourceApp = "system_settings",
-                        sourceData = mapOf("action" to "blocked_uninstallation")
+//                         sourceData = mapOf("action" to "blocked_uninstallation")
                     )
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed to log tamper attempt", e)
@@ -215,7 +215,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                             )
                         )
                         try {
-                            supabaseRepo.saveSearch(
+//                             supabaseRepo.saveSearch(
                                 mapOf(
                                     "query" to url,
                                     "platform" to "browser_search",
@@ -289,7 +289,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
         try {
             if (text.isBlank() || text.length < 2) return
 
-            if (SupabaseRepository.isDuplicate(platform, contactName, text, direction)) return
+//             if (SupabaseRepository.isDuplicate(platform, contactName, text, direction)) return
 
             serviceScope.launch {
                 try {
@@ -314,7 +314,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                     )
 
                     try {
-                        supabaseRepo.saveMessage(
+//                         supabaseRepo.saveMessage(
                             mapOf(
                                 "platform" to platform,
                                 "direction" to direction,
@@ -337,7 +337,7 @@ class SafeNestAccessibilityService : AccessibilityService() {
                             title = "Keyword detected in $platform",
                             description = "Detected: ${text.take(100)}",
                             sourceApp = platform,
-                            sourceData = mapOf(
+//                             sourceData = mapOf(
                                 "keyword" to (flags.firstOrNull()?.keyword ?: ""),
                                 "platform" to platform,
                                 "contactName" to contactName

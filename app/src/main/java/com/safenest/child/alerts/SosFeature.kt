@@ -8,7 +8,6 @@ import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.util.Log
 import androidx.core.content.ContextCompat
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.data.remote.CloudinaryManager
@@ -75,7 +74,7 @@ class SosFeature @Inject constructor(
                 description = "Emergency SOS triggered by child at ${if (address.isNotEmpty()) address else "$lat, $lng"}",
                 sourceApp = "sos",
                 sourceData = mapOf(
-                    "sosId" to sosId,
+//                     "sosId" to sosId,
                     "audioUrl" to audioUrl,
                     "lat" to lat,
                     "lng" to lng,
@@ -83,12 +82,10 @@ class SosFeature @Inject constructor(
                 )
             )
 
-            Log.e(TAG, "SOS PAYLOAD DELIVERED TO FIREBASE")
+            Log.e(TAG, "SOS PAYLOAD DELIVERED TO SUPABASE")
             Result.success(Unit)
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to deliver SOS", e)
-            FirebaseCrashlytics.getInstance().recordException(e)
-            Result.failure(e)
+            Log.e(TAG, "Failed to deliver SOS", e)            Result.failure(e)
         }
     }
 
@@ -136,9 +133,7 @@ class SosFeature @Inject constructor(
 
             outputFile
         } catch (e: Exception) {
-            Log.e(TAG, "Error recording audio", e)
-            FirebaseCrashlytics.getInstance().recordException(e)
-            null
+            Log.e(TAG, "Error recording audio", e)            null
         }
     }
 

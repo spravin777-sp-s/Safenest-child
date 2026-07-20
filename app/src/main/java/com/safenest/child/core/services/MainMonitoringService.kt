@@ -20,7 +20,6 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 // Removed firestore imports
-import com.google.firebase.messaging.FirebaseMessaging
 import com.safenest.child.R
 import com.safenest.child.core.SafeNestChildApp
 import com.safenest.child.core.commands.CommandExecutor
@@ -49,7 +48,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
-import com.safenest.child.constants.FirebaseConstants
 import android.os.Build
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
@@ -135,15 +133,11 @@ class MainMonitoringService : LifecycleService() {
 
                 supabaseRepo.setOnline(true)
 
-                val token = FirebaseMessaging.getInstance().token.await()
-                dataStore.saveFcmToken(token)
-                supabaseRepo.updateChildProfile(mapOf("fcmToken" to token))
-
                 setupCommandListener(childId)
                 startMonitors()
                 scheduleWorkers()
                 registerNetworkCallback()
-                rulesManager.refreshFromFirebase()
+//                 rulesManager.refreshFromSupabase()
                 rulesManager.listenForChanges(lifecycleScope)
 
                 contactsSync.syncOnce()

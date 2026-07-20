@@ -9,7 +9,6 @@ import android.os.BatteryManager
 import android.os.Build
 import android.telephony.TelephonyManager
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.DeviceEventEntity
@@ -56,24 +55,24 @@ class DeviceEventMonitor @Inject constructor(
                         scope.launch {
                             supabaseRepo.updateScreenOn(true)
                             supabaseRepo.saveDeviceEvent("screen_on", mapOf("event" to "User turned screen on"))
-                        }
+//                         }
                     }
                     Intent.ACTION_SCREEN_OFF -> {
                         scope.launch {
                             supabaseRepo.updateScreenOn(false)
                             supabaseRepo.saveDeviceEvent("screen_off", mapOf("event" to "User turned screen off"))
-                        }
+//                         }
                     }
                     Intent.ACTION_AIRPLANE_MODE_CHANGED -> {
                         val enabled = intent.getBooleanExtra("state", false)
                         scope.launch {
                             supabaseRepo.saveDeviceEvent(
-                                "airplane_mode",
+//                                 "airplane_mode",
                                 mapOf("enabled" to enabled)
                             )
                             if (enabled) {
                                 supabaseRepo.updateStatus(
-                                    mapOf("online" to false, "networkType" to "airplane_mode")
+//                                     mapOf("online" to false, "networkType" to "airplane_mode")
                                 )
                             }
                         }
@@ -81,21 +80,21 @@ class DeviceEventMonitor @Inject constructor(
                     "android.intent.action.ACTION_POWER_CONNECTED" -> {
                         scope.launch {
                             supabaseRepo.saveDeviceEvent(
-                                "charging_started", mapOf("charging" to true)
+//                                 "charging_started", mapOf("charging" to true)
                             )
                         }
                     }
                     "android.intent.action.ACTION_POWER_DISCONNECTED" -> {
                         scope.launch {
                             supabaseRepo.saveDeviceEvent(
-                                "charging_stopped", mapOf("charging" to false)
+//                                 "charging_stopped", mapOf("charging" to false)
                             )
                         }
                     }
                     "android.intent.action.BATTERY_LOW" -> {
                         scope.launch {
                             supabaseRepo.saveDeviceEvent("low_battery", mapOf())
-                            supabaseRepo.createAlert(
+//                             supabaseRepo.createAlert(
                                 type = "low_battery",
                                 severity = "warning",
                                 title = "Battery Low",
@@ -116,14 +115,14 @@ class DeviceEventMonitor @Inject constructor(
                                     "Permission Denied"
                                 }
                                 supabaseRepo.saveDeviceEvent("sim_changed", mapOf("newNumber" to newNumber))
-                                supabaseRepo.createAlert(
+//                                 supabaseRepo.createAlert(
                                     type = "sim_changed",
                                     severity = "critical",
                                     title = "SIM Card Changed",
                                     description = "A new SIM card was loaded on the device",
                                     sourceApp = "system",
                                     sourceData = mapOf("newNumber" to newNumber)
-                                )
+//                                 )
                             }
                         }
                     }
@@ -144,14 +143,14 @@ class DeviceEventMonitor @Inject constructor(
                     if (isVpn) {
                         scope.launch {
                             supabaseRepo.saveDeviceEvent("vpn_detected", mapOf("active" to true))
-                            supabaseRepo.createAlert(
+//                             supabaseRepo.createAlert(
                                 type = "vpn_detected",
                                 severity = "warning",
                                 title = "VPN Detected",
                                 description = "Child device is using a VPN",
                                 sourceApp = "system",
                                 sourceData = mapOf("vpnApp" to "VPN")
-                            )
+//                             )
                         }
                     }
 
@@ -163,7 +162,7 @@ class DeviceEventMonitor @Inject constructor(
                     }
                     scope.launch {
                         supabaseRepo.updateStatus(mapOf("networkType" to networkType))
-                    }
+//                     }
                 }
             })
         }
@@ -189,7 +188,7 @@ class DeviceEventMonitor @Inject constructor(
                     status == BatteryManager.BATTERY_STATUS_FULL
 
                 supabaseRepo.updateStatus(
-                    mapOf(
+//                     mapOf(
                         "batteryLevel" to batteryPct,
                         "batteryCharging" to isCharging
                     )
@@ -214,15 +213,13 @@ class DeviceEventMonitor @Inject constructor(
                             description = "Battery level is at $batteryPct%",
                             sourceApp = "system",
                             sourceData = mapOf("level" to batteryPct)
-                        )
+//                         )
                     } catch (e: Exception) {
-                        Log.w(TAG, "Firebase alert failed, buffered in Room", e)
+                        Log.w(TAG, "Supabase alert failed, buffered in Room", e)
                     }
                 }
             } catch (e: Exception) {
-                Log.e(TAG, "Error updating battery status", e)
-                FirebaseCrashlytics.getInstance().recordException(e)
-            }
+                Log.e(TAG, "Error updating battery status", e)            }
         }
     }
 

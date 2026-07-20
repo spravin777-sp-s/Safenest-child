@@ -36,22 +36,22 @@ class ScheduledAmbientCommandHandler @Inject constructor(
                     try {
                         val audioFile = audioRecordManager.recordAudio(recordingDuration)
                         val result = cloudinaryManager.uploadAudio(audioFile, isSos = false)
-                        supabaseRepo.saveMediaCapture("scheduled_ambient", result.secureUrl, "", result.fileSize, recordingDuration, "scheduled")
+//                         supabaseRepo.saveMediaCapture("scheduled_ambient", result.secureUrl, "", result.fileSize, recordingDuration, "scheduled")
                         audioFile.delete()
 
                         supabaseRepo.updateCommandStatus(commandId, "executing",
-                            mapOf("progress" to "$i/$totalRecordings", "currentRecording" to i))
+//                             mapOf("progress" to "$i/$totalRecordings", "currentRecording" to i))
 
                         if (i < totalRecordings) delay(intervalSeconds * 1000L)
                     } catch (e: Exception) {
                         supabaseRepo.updateCommandStatus(commandId, "failed",
-                            mapOf("error" to "Recording $i failed: ${e.message}", "completedRecordings" to (i - 1)))
+//                             mapOf("error" to "Recording $i failed: ${e.message}", "completedRecordings" to (i - 1)))
                         return@launchCommand
                     }
                 }
 
                 supabaseRepo.updateCommandStatus(commandId, "done",
-                    mapOf("totalRecordings" to totalRecordings, "intervalSeconds" to intervalSeconds, "recordingDuration" to recordingDuration))
+//                     mapOf("totalRecordings" to totalRecordings, "intervalSeconds" to intervalSeconds, "recordingDuration" to recordingDuration))
             } finally {
                 val revertIntent = Intent(context, MainMonitoringService::class.java).apply {
                     action = MainMonitoringService.ACTION_REVERT_DEFAULT

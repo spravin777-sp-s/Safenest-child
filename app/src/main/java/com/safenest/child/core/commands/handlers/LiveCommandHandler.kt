@@ -46,7 +46,7 @@ class LiveCommandHandler @Inject constructor(
             "stop" -> stopLiveStream(commandId)
             "snapshot" -> takeLiveSnapshot(commandId, streamType)
             else -> supabaseRepo.updateCommandStatus(commandId, "failed",
-                mapOf("error" to "Unknown live action: $action"))
+//                 mapOf("error" to "Unknown live action: $action"))
         }
     }
 
@@ -56,7 +56,7 @@ class LiveCommandHandler @Inject constructor(
 
         liveSessionId = commandId
         supabaseRepo.updateCommandStatus(commandId, "executing",
-            mapOf("streamType" to streamType, "status" to "streaming"))
+//             mapOf("streamType" to streamType, "status" to "streaming"))
 
         com.safenest.child.core.commands.GlobalCommandScope.launchCommand {
             when (streamType) {
@@ -69,7 +69,7 @@ class LiveCommandHandler @Inject constructor(
 
     private suspend fun startCameraLive(commandId: String, durationSeconds: Int, useFront: Boolean) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Camera permission not granted"))
+//             supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Camera permission not granted"))
             return
         }
 
@@ -95,7 +95,7 @@ class LiveCommandHandler @Inject constructor(
                     ))
 
                 supabaseRepo.updateCommandStatus(commandId, "executing",
-                    mapOf("status" to "streaming", "frame" to i, "streamType" to "camera"))
+//                     mapOf("status" to "streaming", "frame" to i, "streamType" to "camera"))
 
                 delay(intervalMs)
             } catch (e: Exception) {
@@ -129,7 +129,7 @@ class LiveCommandHandler @Inject constructor(
                     ))
 
                 supabaseRepo.updateCommandStatus(commandId, "executing",
-                    mapOf("status" to "streaming", "frame" to i, "streamType" to "screen"))
+//                     mapOf("status" to "streaming", "frame" to i, "streamType" to "screen"))
 
                 delay(intervalMs)
             } catch (e: Exception) {
@@ -168,7 +168,7 @@ class LiveCommandHandler @Inject constructor(
                         ))
 
                     supabaseRepo.updateCommandStatus(commandId, "executing",
-                        mapOf("status" to "streaming", "chunk" to i, "streamType" to "ambient"))
+//                         mapOf("status" to "streaming", "chunk" to i, "streamType" to "ambient"))
 
                     audioFile.delete()
                 } catch (e: Exception) {
@@ -194,7 +194,7 @@ class LiveCommandHandler @Inject constructor(
                     .update("status", "stopped").await()
             } catch (e: Exception) {}
             supabaseRepo.updateCommandStatus(commandId, "done",
-                mapOf("streamStopped" to true))
+//                 mapOf("streamStopped" to true))
         }
     }
 
@@ -202,21 +202,21 @@ class LiveCommandHandler @Inject constructor(
         when (streamType) {
             "camera" -> {
                 val bitmap = cameraCaptureManager.capturePhoto(true) ?: run {
-                    supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Camera capture failed"))
+//                     supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Camera capture failed"))
                     return
                 }
                 val result = cloudinaryManager.uploadCameraPhoto(bitmap)
-                supabaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
-                supabaseRepo.updateCommandStatus(commandId, "done", mapOf("storageUrl" to result.secureUrl))
+//                 supabaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
+//                 supabaseRepo.updateCommandStatus(commandId, "done", mapOf("storageUrl" to result.secureUrl))
             }
             "screen" -> {
                 val bitmap = screenCaptureManager.capture() ?: run {
-                    supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Screen capture failed"))
+//                     supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to "Screen capture failed"))
                     return
                 }
                 val result = cloudinaryManager.uploadScreenshot(bitmap)
-                supabaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
-                supabaseRepo.updateCommandStatus(commandId, "done", mapOf("storageUrl" to result.secureUrl))
+//                 supabaseRepo.saveMediaCapture("live_snapshot", result.secureUrl, "", result.fileSize, 0, "live")
+//                 supabaseRepo.updateCommandStatus(commandId, "done", mapOf("storageUrl" to result.secureUrl))
             }
         }
     }

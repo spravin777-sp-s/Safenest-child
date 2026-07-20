@@ -49,7 +49,7 @@ class KeywordDetector @Inject constructor(
                     if (lowerText.contains(keyword)) {
                         val severity = getSeverity(category)
 
-                        supabaseRepo.saveKeywordHit(
+//                         supabaseRepo.saveKeywordHit(
                             keyword = keyword,
                             category = category,
                             context = text.take(200),

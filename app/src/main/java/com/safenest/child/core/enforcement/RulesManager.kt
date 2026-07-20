@@ -51,7 +51,7 @@ class RulesManager @Inject constructor(
 
     suspend fun refreshFromFirebase() {
         try {
-            val (screenTime, webFilter) = supabaseRepo.getRules()
+//             val (screenTime, webFilter) = supabaseRepo.getRules()
             screenTimeRules = screenTime
             webFilterRules = webFilter
             dataStore.saveRules(screenTime, webFilter)
@@ -65,7 +65,7 @@ class RulesManager @Inject constructor(
     fun listenForChanges(scope: CoroutineScope) {
         scope.launch {
             try {
-                supabaseRepo.listenForRuleChanges { newRules ->
+//                 supabaseRepo.listenForRuleChanges { newRules ->
                     screenTimeRules = newRules
                     scope.launch {
                         try {
@@ -82,7 +82,7 @@ class RulesManager @Inject constructor(
         }
         scope.launch {
             try {
-                supabaseRepo.listenForWebFilterChanges { newRules ->
+//                 supabaseRepo.listenForWebFilterChanges { newRules ->
                     webFilterRules = newRules
                     scope.launch {
                         try {
@@ -150,7 +150,7 @@ class RulesManager @Inject constructor(
                                 title = "App Limit Reached",
                                 description = "Daily limit reached for $appLabel",
                                 sourceApp = packageName,
-                                sourceData = mapOf(
+//                                 sourceData = mapOf(
                                     "packageName" to packageName,
                                     "appName" to appLabel,
                                     "limitSeconds" to appLimit
@@ -183,7 +183,7 @@ class RulesManager @Inject constructor(
                                 title = "Daily Limit Reached",
                                 description = "Child has reached the total screen time limit",
                                 sourceApp = "system",
-                                sourceData = mapOf(
+//                                 sourceData = mapOf(
                                     "packageName" to "system",
                                     "appName" to "System",
                                     "limitSeconds" to rules.dailyLimitSeconds.toLong()

@@ -22,7 +22,7 @@ class ForceSyncCommandHandler @Inject constructor(
         androidx.work.WorkManager.getInstance(context).enqueue(request)
         supabaseRepo.updateCommandStatus(
             commandId, "done",
-            mapOf("syncTriggered" to true)
+//             mapOf("syncTriggered" to true)
         )
     }
 }

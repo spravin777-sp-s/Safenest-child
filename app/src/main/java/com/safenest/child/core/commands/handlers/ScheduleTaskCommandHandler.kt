@@ -25,7 +25,7 @@ class ScheduleTaskCommandHandler @Inject constructor(
         val intervalSeconds = (params["intervalSeconds"] as? Number)?.toInt() ?: 300
         val durationSeconds = (params["durationSeconds"] as? Number)?.toInt() ?: 30
 
-        supabaseRepo.updateCommandStatus(commandId, "executing", mapOf("status" to "waiting for start time"))
+//         supabaseRepo.updateCommandStatus(commandId, "executing", mapOf("status" to "waiting for start time"))
 
         com.safenest.child.core.commands.GlobalCommandScope.launchCommand {
             try {
@@ -46,7 +46,7 @@ class ScheduleTaskCommandHandler @Inject constructor(
                     }
 
                     if (isWithinWindow) {
-                        supabaseRepo.updateCommandStatus(commandId, "executing", mapOf("status" to "running task"))
+//                         supabaseRepo.updateCommandStatus(commandId, "executing", mapOf("status" to "running task"))
                         
                         // Execute the corresponding sub-command
                         when (scheduleType) {
@@ -84,7 +84,7 @@ class ScheduleTaskCommandHandler @Inject constructor(
                     delay(intervalSeconds * 1000L)
                 }
             } catch (e: Exception) {
-                supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to (e.message ?: "Unknown error")))
+//                 supabaseRepo.updateCommandStatus(commandId, "failed", mapOf("error" to (e.message ?: "Unknown error")))
             }
         }
     }

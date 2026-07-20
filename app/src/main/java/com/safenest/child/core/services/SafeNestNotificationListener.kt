@@ -62,7 +62,7 @@ class SafeNestNotificationListener : NotificationListenerService() {
                                  title.contains("video call", ignoreCase = true)
 
         val platform = packageToPlatform(pkg)
-        if (SupabaseRepository.isDuplicate(platform, title, content, "received")) return
+//         if (SupabaseRepository.isDuplicate(platform, title, content, "received")) return
 
         serviceScope.launch {
             try {
@@ -92,7 +92,7 @@ class SafeNestNotificationListener : NotificationListenerService() {
                         )
                     )
                     try {
-                        supabaseRepo.saveCall(
+//                         supabaseRepo.saveCall(
                             mapOf(
                                 "contactName" to title,
                                 "contactNumber" to title,
@@ -130,7 +130,7 @@ class SafeNestNotificationListener : NotificationListenerService() {
                 )
 
                 try {
-                    supabaseRepo.saveMessage(
+//                     supabaseRepo.saveMessage(
                         mapOf(
                             "platform" to platform,
                             "direction" to "received",
@@ -161,7 +161,7 @@ class SafeNestNotificationListener : NotificationListenerService() {
                         title = "Keyword detected in $appLabel",
                         description = "From $title: ${content.take(100)}",
                         sourceApp = pkg,
-                        sourceData = mapOf(
+//                         sourceData = mapOf(
                             "keyword" to (flags.firstOrNull()?.keyword ?: ""),
                             "platform" to platform,
                             "appName" to appLabel

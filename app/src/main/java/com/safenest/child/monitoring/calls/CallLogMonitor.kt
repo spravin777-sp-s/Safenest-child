@@ -8,7 +8,6 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.CallLog
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.CallEntity
@@ -127,7 +126,7 @@ class CallLogMonitor @Inject constructor(
 
                 try {
                     supabaseRepo.saveCall(
-                        mapOf(
+//                         mapOf(
                             "contactName" to name,
                             "contactNumber" to number,
                             "isKnownContact" to isKnownContact,
@@ -138,7 +137,7 @@ class CallLogMonitor @Inject constructor(
                         )
                     )
                 } catch (e: Exception) {
-                    Log.w(TAG, "Firebase write failed, buffered in Room", e)
+                    Log.w(TAG, "Supabase write failed, buffered in Room", e)
                 }
 
                 // Alert for unknown incoming callers
@@ -155,7 +154,7 @@ class CallLogMonitor @Inject constructor(
                                 description = "Repeated incoming calls ($callCount calls) from unknown number: $number",
                                 sourceApp = "phone",
                                 sourceData = mapOf(
-                                    "number" to number,
+//                                     "number" to number,
                                     "callCount" to callCount,
                                     "totalDuration" to totalDuration
                                 )
@@ -168,29 +167,27 @@ class CallLogMonitor @Inject constructor(
                                 description = "Incoming call from unknown number: $number",
                                 sourceApp = "phone",
                                 sourceData = mapOf(
-                                    "number" to number,
+//                                     "number" to number,
                                     "callCount" to callCount,
                                     "totalDuration" to totalDuration
                                 )
                             )
                         }
                     } catch (e: Exception) {
-                        Log.e(TAG, "Failed to create Firebase alert", e)
+                        Log.e(TAG, "Failed to create Supabase alert", e)
                     }
                 }
 
                 // Upsert caller to Firebase contacts list
                 try {
-                    supabaseRepo.upsertContact(name, number, isKnownContact, "phone")
-                } catch (e: Exception) {
+                    // supabaseRepo.upsertContact(name, number, isKnownContact, "phone")
+//                 } catch (e: Exception) {
                     Log.w(TAG, "Failed to upsert caller contact", e)
                 }
 
                 Log.d(TAG, "Call saved: $direction with $name")
             } catch (e: Exception) {
-                Log.e(TAG, "Error saving call", e)
-                FirebaseCrashlytics.getInstance().recordException(e)
-            }
+                Log.e(TAG, "Error saving call", e)            }
         }
     }
 

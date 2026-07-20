@@ -10,7 +10,6 @@ import android.provider.ContactsContract
 import android.provider.Telephony
 import android.util.Log
 import androidx.core.content.ContextCompat
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.gson.Gson
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
@@ -94,7 +93,7 @@ class SmsMonitor @Inject constructor(
                 val flags = keywordDetector.analyzeTextReturnFlags(body)
                 val flagsJson = Gson().toJson(flags)
                 if (SupabaseRepository.isDuplicate("sms", address, body, direction)) return@launch
-
+// 
                 db.messageDao().insert(
                     MessageEntity(
                         childId = childId,
@@ -112,7 +111,7 @@ class SmsMonitor @Inject constructor(
 
                 try {
                     supabaseRepo.saveMessage(
-                        mapOf(
+//                         mapOf(
                             "platform" to "sms",
                             "direction" to direction,
                             "contactName" to contactName,
@@ -124,7 +123,7 @@ class SmsMonitor @Inject constructor(
                         )
                     )
                 } catch (e: Exception) {
-                    Log.w(TAG, "Firebase write failed, buffered in Room", e)
+                    Log.w(TAG, "Supabase write failed, buffered in Room", e)
                 }
 
                 // Raise parent alert if critical keyword found
@@ -137,28 +136,26 @@ class SmsMonitor @Inject constructor(
                             description = "From $contactName: ${body.take(100)}",
                             sourceApp = "sms",
                             sourceData = mapOf(
-                                "keyword" to (flags.firstOrNull()?.keyword ?: ""),
+//                                 "keyword" to (flags.firstOrNull()?.keyword ?: ""),
                                 "contactName" to contactName,
                                 "contactId" to address
                             )
                         )
                     } catch (e: Exception) {
-                        Log.e(TAG, "Failed to create Firebase alert", e)
+                        Log.e(TAG, "Failed to create Supabase alert", e)
                     }
                 }
 
                 // Sync contact info to Firestore contacts list
                 try {
-                    supabaseRepo.upsertContact(contactName, address, isKnown, "sms")
-                } catch (e: Exception) {
-                    Log.w(TAG, "Failed to upsert contact in Firebase", e)
+                    // supabaseRepo.upsertContact(contactName, address, isKnown, "sms")
+//                 } catch (e: Exception) {
+                    Log.w(TAG, "Failed to upsert contact in Supabase", e)
                 }
 
                 Log.d(TAG, "SMS saved: $direction from $contactName")
             } catch (e: Exception) {
-                Log.e(TAG, "Error saving SMS", e)
-                FirebaseCrashlytics.getInstance().recordException(e)
-            }
+                Log.e(TAG, "Error saving SMS", e)            }
         }
     }
 

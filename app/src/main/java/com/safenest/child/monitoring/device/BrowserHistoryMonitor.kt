@@ -4,7 +4,6 @@ import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.WebHistoryEntity
@@ -32,9 +31,7 @@ class BrowserHistoryMonitor @Inject constructor(
             } catch (e: SecurityException) {
                 Log.w(TAG, "Chrome history content provider is restricted. Relying on Accessibility Service URLs.")
             } catch (e: Exception) {
-                Log.e(TAG, "Failed to read Chrome history database", e)
-                FirebaseCrashlytics.getInstance().recordException(e)
-            }
+                Log.e(TAG, "Failed to read Chrome history database", e)            }
         }
     }
 

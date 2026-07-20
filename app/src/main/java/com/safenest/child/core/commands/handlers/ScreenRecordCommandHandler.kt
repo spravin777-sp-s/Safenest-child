@@ -10,7 +10,7 @@ class ScreenRecordCommandHandler @Inject constructor(
     override suspend fun execute(commandId: String, params: Map<String, Any>) {
         supabaseRepo.updateCommandStatus(
             commandId, "done",
-            mapOf("note" to "Screen recording requires user consent via notification")
+//             mapOf("note" to "Screen recording requires user consent via notification")
         )
     }
 }

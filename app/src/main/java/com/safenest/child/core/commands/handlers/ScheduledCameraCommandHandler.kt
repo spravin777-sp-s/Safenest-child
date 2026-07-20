@@ -21,7 +21,7 @@ class ScheduledCameraCommandHandler @Inject constructor(
     override suspend fun execute(commandId: String, params: Map<String, Any>) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             supabaseRepo.updateCommandStatus(commandId, "failed",
-                mapOf("error" to "Camera permission not granted."))
+//                 mapOf("error" to "Camera permission not granted."))
             return
         }
 
@@ -36,21 +36,21 @@ class ScheduledCameraCommandHandler @Inject constructor(
                 try {
                     val bitmap = cameraCaptureManager.capturePhoto(useFront) ?: continue
                     val result = cloudinaryManager.uploadCameraPhoto(bitmap)
-                    supabaseRepo.saveMediaCapture("scheduled_camera", result.secureUrl, "", result.fileSize, 0, "scheduled")
+//                     supabaseRepo.saveMediaCapture("scheduled_camera", result.secureUrl, "", result.fileSize, 0, "scheduled")
 
                     supabaseRepo.updateCommandStatus(commandId, "executing",
-                        mapOf("progress" to "$i/$totalCaptures", "currentCapture" to i))
+//                         mapOf("progress" to "$i/$totalCaptures", "currentCapture" to i))
 
                     if (i < totalCaptures) delay(intervalSeconds * 1000L)
                 } catch (e: Exception) {
                     supabaseRepo.updateCommandStatus(commandId, "failed",
-                        mapOf("error" to "Capture $i failed: ${e.message}", "completedCaptures" to (i - 1)))
+//                         mapOf("error" to "Capture $i failed: ${e.message}", "completedCaptures" to (i - 1)))
                     return@launchCommand
                 }
             }
 
             supabaseRepo.updateCommandStatus(commandId, "done",
-                mapOf("totalCaptures" to totalCaptures, "intervalSeconds" to intervalSeconds))
+//                 mapOf("totalCaptures" to totalCaptures, "intervalSeconds" to intervalSeconds))
         }
     }
 }

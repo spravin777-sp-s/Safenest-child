@@ -3,7 +3,6 @@ package com.safenest.child.alerts
 import android.content.Context
 import android.location.Geocoder
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.monitoring.location.LocationMonitor
@@ -49,7 +48,7 @@ class CheckInFeature @Inject constructor(
 
             // 5. Create parents alert notification
             supabaseRepo.createAlert(
-                type = "check_in",
+//                 type = "check_in",
                 severity = "info",
                 title = "Safe Check-In",
                 description = "Child checked in: $message",
@@ -60,9 +59,7 @@ class CheckInFeature @Inject constructor(
             Log.d(TAG, "Check-in sent successfully.")
             Result.success(Unit)
         } catch (e: Exception) {
-            Log.e(TAG, "Check-in failed", e)
-            FirebaseCrashlytics.getInstance().recordException(e)
-            Result.failure(e)
+            Log.e(TAG, "Check-in failed", e)            Result.failure(e)
         }
     }
 

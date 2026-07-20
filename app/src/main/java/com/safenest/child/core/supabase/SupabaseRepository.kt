@@ -111,8 +111,8 @@ class SupabaseRepository @Inject constructor(
             LocationPoint(
                 latitude = loc.latitude,
                 longitude = loc.longitude,
-                accuracy = loc.accuracy,
-                speed = loc.speed,
+//                 accuracy = loc.accuracy,
+//                 speed = loc.speed,
                 altitude = loc.altitude,
                 address = loc.address,
                 placeName = loc.placeName,

@@ -17,7 +17,7 @@ class SetAppBlockCommandHandler @Inject constructor(
         dataStore.setMasterBlock(blocked)
         supabaseRepo.updateCommandStatus(
             commandId, "done",
-            mapOf("masterBlock" to blocked, "appsBlocked" to apps.size)
+//             mapOf("masterBlock" to blocked, "appsBlocked" to apps.size)
         )
     }
 }

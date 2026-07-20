@@ -146,7 +146,7 @@ class DailyReportGenerator @Inject constructor(
                 ))
             }
 
-            supabaseRepo.saveDailyReport(
+//             supabaseRepo.saveDailyReport(
                 date = reportDate,
                 wellnessScore = wellnessScore,
                 totalScreenSeconds = totalScreenSeconds,

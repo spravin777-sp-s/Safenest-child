@@ -4,7 +4,6 @@ import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.SessionEntity
@@ -41,9 +40,7 @@ class AppUsageMonitor @Inject constructor(
                 try {
                     pollUsageEvents()
                 } catch (e: Exception) {
-                    Log.e(TAG, "Error polling usage", e)
-                    FirebaseCrashlytics.getInstance().recordException(e)
-                }
+                    Log.e(TAG, "Error polling usage", e)                }
                 delay(30000)
             }
         }
@@ -104,16 +101,10 @@ class AppUsageMonitor @Inject constructor(
                 try {
                     val appName = getAppName(stat.packageName)
                     val category = getAppCategory(stat.packageName)
-                    supabaseRepo.setDailyUsage(
-                        dateStr,
-                        stat.packageName,
-                        appName,
-                        stat.totalTimeInForeground / 1000,
-                        category
-                    )
+                    // supabaseRepo.setDailyUsage removed
                 } catch (e: Exception) {
                     // Ignore write failures
-                }
+//                 }
             }
         }
     }

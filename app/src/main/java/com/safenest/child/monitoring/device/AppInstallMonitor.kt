@@ -7,7 +7,6 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.supabase.SupabaseRepository
 import com.safenest.child.core.storage.SupabaseStorageManager
@@ -49,9 +48,7 @@ class AppInstallMonitor @Inject constructor(
                 }
                 Log.d(TAG, "Application scan and synchronization complete.")
             } catch (e: Exception) {
-                Log.e(TAG, "Error syncing installed apps list", e)
-                FirebaseCrashlytics.getInstance().recordException(e)
-            }
+                Log.e(TAG, "Error syncing installed apps list", e)            }
         }
     }
 
@@ -76,9 +73,9 @@ class AppInstallMonitor @Inject constructor(
                     sourceData = mapOf("packageName" to packageName, "appName" to appName)
                 )
                 supabaseRepo.saveDeviceEvent(
-                    "app_installed",
+//                     "app_installed",
                     mapOf("packageName" to packageName, "appName" to appName)
-                )
+//                 )
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to handle package added: $packageName", e)
             }
@@ -91,8 +88,8 @@ class AppInstallMonitor @Inject constructor(
                 supabaseRepo.markAppUninstalled(packageName)
                 supabaseRepo.saveDeviceEvent(
                     "app_uninstalled",
-                    mapOf("packageName" to packageName)
-                )
+//                     mapOf("packageName" to packageName)
+//                 )
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to handle package removed: $packageName", e)
             }
@@ -119,7 +116,7 @@ class AppInstallMonitor @Inject constructor(
             supabaseRepo.saveInstalledApp(
                 packageName = packageName,
                 appName = appName,
-                iconUrl = iconUrl,
+//                 iconUrl = iconUrl,
                 version = version,
                 permissions = permissions
             )

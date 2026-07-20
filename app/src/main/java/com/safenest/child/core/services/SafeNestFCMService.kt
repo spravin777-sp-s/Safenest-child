@@ -30,7 +30,7 @@ class SafeNestFCMService : FirebaseMessagingService() {
 
         serviceScope.launch {
             try {
-                supabaseRepo.updateChildProfile(mapOf("fcmToken" to token))
+//                 supabaseRepo.updateChildProfile(mapOf("fcmToken" to token))
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to update FCM token", e)
                 FirebaseCrashlytics.getInstance().recordException(e)
@@ -70,7 +70,7 @@ class SafeNestFCMService : FirebaseMessagingService() {
                 FirebaseCrashlytics.getInstance().recordException(e)
                 supabaseRepo.updateCommandStatus(
                     commandId, "failed",
-                    mapOf("error" to (e.message ?: "Unknown error"))
+//                     mapOf("error" to (e.message ?: "Unknown error"))
                 )
             }
         }

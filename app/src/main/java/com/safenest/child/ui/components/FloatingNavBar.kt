@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.safenest.child.navigation.Screen
+// import com.safenest.child.navigation.Screen
 
 @Composable
 fun FloatingNavBar(
@@ -37,26 +37,26 @@ fun FloatingNavBar(
                 GlassBottomNavItem(
                     icon = Icons.Default.Dashboard,
                     label = "Home",
-                    selected = currentRoute == Screen.Dashboard.route,
-                    onClick = { onNavigate(Screen.Dashboard.route) }
+//                     selected = currentRoute == Screen.Dashboard.route,
+//                     onClick = { onNavigate(Screen.Dashboard.route) }
                 )
                 GlassBottomNavItem(
                     icon = Icons.Default.LocationOn,
                     label = "Location",
-                    selected = currentRoute == Screen.Location.route,
-                    onClick = { onNavigate(Screen.Location.route) }
+//                     selected = currentRoute == Screen.Location.route,
+//                     onClick = { onNavigate(Screen.Location.route) }
                 )
                 GlassBottomNavItem(
                     icon = Icons.Default.SettingsRemote,
                     label = "Controls",
-                    selected = currentRoute == Screen.Controls.route,
-                    onClick = { onNavigate(Screen.Controls.route) }
+//                     selected = currentRoute == Screen.Controls.route,
+//                     onClick = { onNavigate(Screen.Controls.route) }
                 )
                 GlassBottomNavItem(
                     icon = Icons.Default.Timeline,
                     label = "Activity",
-                    selected = currentRoute == Screen.AppUsage.route,
-                    onClick = { onNavigate(Screen.AppUsage.route) }
+//                     selected = currentRoute == Screen.AppUsage.route,
+//                     onClick = { onNavigate(Screen.AppUsage.route) }
                 )
             }
         }

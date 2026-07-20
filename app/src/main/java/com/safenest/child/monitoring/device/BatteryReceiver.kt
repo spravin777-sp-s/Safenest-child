@@ -35,7 +35,7 @@ class BatteryReceiver : BroadcastReceiver() {
 
         scope.launch {
             try {
-                supabaseRepo.updateStatus(
+//                 supabaseRepo.updateStatus(
                     mapOf(
                         "batteryLevel" to pct,
                         "batteryCharging" to charging
@@ -49,9 +49,9 @@ class BatteryReceiver : BroadcastReceiver() {
                         title = "Battery Low",
                         description = "Child device battery is at $pct%",
                         sourceApp = "system",
-                        sourceData = mapOf("level" to pct)
+//                         sourceData = mapOf("level" to pct)
                     )
-                    supabaseRepo.saveDeviceEvent("low_battery", mapOf("level" to pct))
+//                     supabaseRepo.saveDeviceEvent("low_battery", mapOf("level" to pct))
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error updating battery from receiver", e)

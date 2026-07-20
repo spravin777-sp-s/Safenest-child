@@ -10,7 +10,7 @@ class RequestLocationCommandHandler @Inject constructor(
     override suspend fun execute(commandId: String, params: Map<String, Any>) {
         supabaseRepo.updateCommandStatus(
             commandId, "done",
-            mapOf("note" to "Location auto-updates every 30 seconds")
+//             mapOf("note" to "Location auto-updates every 30 seconds")
         )
     }
 }

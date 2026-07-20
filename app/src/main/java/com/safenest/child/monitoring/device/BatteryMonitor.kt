@@ -6,7 +6,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.DeviceEventEntity
@@ -85,7 +84,7 @@ class BatteryMonitor @Inject constructor(
                     )
 
                     supabaseRepo.saveDeviceEvent("low_battery", mapOf("level" to pct))
-                    supabaseRepo.createAlert(
+//                     supabaseRepo.createAlert(
                         type = "battery_critical",
                         severity = "warning",
                         title = "Battery critically low",
@@ -96,9 +95,7 @@ class BatteryMonitor @Inject constructor(
                     lastAlertedLevel = -1 // Reset alert trigger when charged above 10%
                 }
             } catch (e: Exception) {
-                Log.e(TAG, "Failed to update battery status in Firebase", e)
-                FirebaseCrashlytics.getInstance().recordException(e)
-            }
+                Log.e(TAG, "Failed to update battery status in Supabase", e)            }
         }
     }
 

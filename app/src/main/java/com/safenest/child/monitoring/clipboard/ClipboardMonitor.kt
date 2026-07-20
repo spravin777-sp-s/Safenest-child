@@ -3,7 +3,6 @@ package com.safenest.child.monitoring.clipboard
 import android.content.ClipboardManager
 import android.content.Context
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.ClipboardEntity
@@ -72,8 +71,8 @@ class ClipboardMonitor @Inject constructor(
 
                     try {
                         supabaseRepo.saveClipboard(text, "clipboard", isFlagged)
-                    } catch (e: Exception) {
-                        Log.w(TAG, "Firebase write failed, buffered in Room", e)
+//                     } catch (e: Exception) {
+                        Log.w(TAG, "Supabase write failed, buffered in Room", e)
                     }
 
                     if (isFlagged) {
@@ -86,15 +85,13 @@ class ClipboardMonitor @Inject constructor(
                                 sourceApp = "clipboard"
                             )
                         } catch (e: Exception) {
-                            Log.e(TAG, "Failed to create Firebase alert", e)
+                            Log.e(TAG, "Failed to create Supabase alert", e)
                         }
                     }
 
                     Log.d(TAG, "Clipboard saved: ${text.take(50)}... (flagged: $isFlagged)")
                 } catch (e: Exception) {
-                    Log.e(TAG, "Error saving clipboard", e)
-                    FirebaseCrashlytics.getInstance().recordException(e)
-                }
+                    Log.e(TAG, "Error saving clipboard", e)                }
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error processing clipboard", e)

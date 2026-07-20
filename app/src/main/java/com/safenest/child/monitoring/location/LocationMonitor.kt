@@ -14,7 +14,6 @@ import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.LocationEntity
@@ -85,9 +84,7 @@ class LocationMonitor @Inject constructor(
                 Looper.getMainLooper()
             )
         } catch (e: SecurityException) {
-            Log.e(TAG, "Location permission not granted", e)
-            FirebaseCrashlytics.getInstance().recordException(e)
-        }
+            Log.e(TAG, "Location permission not granted", e)        }
     }
 
     @SuppressLint("MissingPermission")
@@ -163,9 +160,7 @@ class LocationMonitor @Inject constructor(
 
             Log.d(TAG, "Location updated: Lat=${location.latitude}, Lng=${location.longitude}")
         } catch (e: Exception) {
-            Log.e(TAG, "Error handling location update", e)
-            FirebaseCrashlytics.getInstance().recordException(e)
-        }
+            Log.e(TAG, "Error handling location update", e)        }
     }
 
     private suspend fun checkGeofences(location: LocationData) {
@@ -205,7 +200,7 @@ class LocationMonitor @Inject constructor(
                             zoneName = zoneName,
                             type = eventType,
                             lat = location.latitude,
-                            lng = location.longitude
+//                             lng = location.longitude
                         )
                         supabaseRepo.createAlert(
                             type = alertType,
@@ -218,7 +213,7 @@ class LocationMonitor @Inject constructor(
                                 "zoneType" to zoneType,
                                 "lat" to location.latitude,
                                 "lng" to location.longitude
-                            )
+//                             )
                         )
                     } catch (e: Exception) {
                         Log.e(TAG, "Failed to upload geofence event", e)

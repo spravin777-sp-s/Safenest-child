@@ -21,7 +21,7 @@ class PlaySoundCommandHandler @Inject constructor(
         ringtone?.stop()
         supabaseRepo.updateCommandStatus(
             commandId, "done",
-            mapOf("played" to true)
+//             mapOf("played" to true)
         )
     }
 }

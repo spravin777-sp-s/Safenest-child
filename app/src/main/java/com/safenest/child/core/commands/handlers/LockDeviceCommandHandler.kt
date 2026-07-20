@@ -19,7 +19,7 @@ class LockDeviceCommandHandler @Inject constructor(
 
         if (dpm.isAdminActive(admin)) {
             dpm.lockNow()
-            supabaseRepo.updateCommandStatus(commandId, "done", mapOf("locked" to true))
+//             supabaseRepo.updateCommandStatus(commandId, "done", mapOf("locked" to true))
         } else {
             throw Exception("Device admin not active")
         }

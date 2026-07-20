@@ -8,7 +8,6 @@ import android.net.NetworkRequest
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.data.local.SafeNestDatabase
 import com.safenest.child.core.data.local.entity.DeviceEventEntity
@@ -90,13 +89,13 @@ class NetworkMonitor @Inject constructor(
         scope?.launch(Dispatchers.IO) {
             try {
                 supabaseRepo.updateStatus(
-                    mapOf(
+//                     mapOf(
                         "networkType" to type,
                         "wifiName" to wifiName
                     )
                 )
             } catch (e: Exception) {
-                Log.e(TAG, "Failed to update network status in Firebase", e)
+                Log.e(TAG, "Failed to update network status in Supabase", e)
             }
         }
     }
@@ -116,7 +115,7 @@ class NetworkMonitor @Inject constructor(
                 )
 
                 supabaseRepo.saveDeviceEvent("vpn_detected", mapOf("active" to true))
-                supabaseRepo.createAlert(
+//                 supabaseRepo.createAlert(
                     type = "vpn_detected",
                     severity = "warning",
                     title = "VPN Detected",
@@ -124,9 +123,7 @@ class NetworkMonitor @Inject constructor(
                     sourceApp = "system"
                 )
             } catch (e: Exception) {
-                Log.e(TAG, "Failed to record VPN alert", e)
-                FirebaseCrashlytics.getInstance().recordException(e)
-            }
+                Log.e(TAG, "Failed to record VPN alert", e)            }
         }
     }
 

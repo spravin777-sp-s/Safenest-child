@@ -39,7 +39,7 @@ class ScheduledVideoCommandHandler @Inject constructor(
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             supabaseRepo.updateCommandStatus(commandId, "failed",
-                mapOf("error" to "Camera and Microphone permissions required."))
+//                 mapOf("error" to "Camera and Microphone permissions required."))
             return
         }
 
@@ -58,7 +58,7 @@ class ScheduledVideoCommandHandler @Inject constructor(
                     if (frontResult != null) {
                         val upload = cloudinaryManager.uploadVideo(frontResult)
                         results.add(upload.secureUrl)
-                        supabaseRepo.saveMediaCapture("video_front", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
+//                         supabaseRepo.saveMediaCapture("video_front", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
                     }
                 }
 
@@ -67,15 +67,15 @@ class ScheduledVideoCommandHandler @Inject constructor(
                     if (backResult != null) {
                         val upload = cloudinaryManager.uploadVideo(backResult)
                         results.add(upload.secureUrl)
-                        supabaseRepo.saveMediaCapture("video_back", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
+//                         supabaseRepo.saveMediaCapture("video_back", upload.secureUrl, "", upload.fileSize, durationSeconds, "scheduled")
                     }
                 }
 
                 supabaseRepo.updateCommandStatus(commandId, "done",
-                    mapOf("videoUrls" to results, "durationSeconds" to durationSeconds))
+//                     mapOf("videoUrls" to results, "durationSeconds" to durationSeconds))
             } catch (e: Exception) {
                 supabaseRepo.updateCommandStatus(commandId, "failed",
-                    mapOf("error" to "Video recording failed: ${e.message}"))
+//                     mapOf("error" to "Video recording failed: ${e.message}"))
             }
         }
     }

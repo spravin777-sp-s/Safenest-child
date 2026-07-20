@@ -30,11 +30,11 @@ class AmbientRecordCommandHandler @Inject constructor(
             val result = cloudinaryManager.uploadAudio(audioFile, isSos = false)
             supabaseRepo.saveMediaCapture(
                 "ambient", result.secureUrl,
-                "", result.fileSize, durationSec, "manual"
+//                 "", result.fileSize, durationSec, "manual"
             )
             supabaseRepo.updateCommandStatus(
                 commandId, "done",
-                mapOf("storageUrl" to result.secureUrl, "durationSeconds" to durationSec)
+//                 mapOf("storageUrl" to result.secureUrl, "durationSeconds" to durationSec)
             )
             audioFile.delete()
         } finally {

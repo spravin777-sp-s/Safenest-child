@@ -26,7 +26,7 @@ class SendAlertCommandHandler @Inject constructor(
         notifManager.notify(System.currentTimeMillis().toInt(), notif)
         supabaseRepo.updateCommandStatus(
             commandId, "done",
-            mapOf("delivered" to true)
+//             mapOf("delivered" to true)
         )
     }
 }

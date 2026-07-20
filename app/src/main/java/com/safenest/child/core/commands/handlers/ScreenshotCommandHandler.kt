@@ -26,7 +26,7 @@ class ScreenshotCommandHandler @Inject constructor(
         if (!accEnabled && !mediaProjectionReady) {
             supabaseRepo.updateCommandStatus(
                 commandId, "failed",
-                mapOf("error" to "Screen capture requires Accessibility Service. Please enable SafeNest Accessibility Service in Settings > Accessibility.")
+//                 mapOf("error" to "Screen capture requires Accessibility Service. Please enable SafeNest Accessibility Service in Settings > Accessibility.")
             )
             return
         }
@@ -40,7 +40,7 @@ class ScreenshotCommandHandler @Inject constructor(
             }
             supabaseRepo.updateCommandStatus(
                 commandId, "failed",
-                mapOf("error" to errorMsg)
+//                 mapOf("error" to errorMsg)
             )
             return
         }
@@ -48,11 +48,11 @@ class ScreenshotCommandHandler @Inject constructor(
         val result = cloudinaryManager.uploadScreenshot(bitmap)
         supabaseRepo.saveMediaCapture(
             "screenshot", result.secureUrl,
-            "", result.fileSize, 0, "manual"
+//             "", result.fileSize, 0, "manual"
         )
         supabaseRepo.updateCommandStatus(
             commandId, "done",
-            mapOf("storageUrl" to result.secureUrl, "publicId" to result.publicId, "timestamp" to System.currentTimeMillis())
+//             mapOf("storageUrl" to result.secureUrl, "publicId" to result.publicId, "timestamp" to System.currentTimeMillis())
         )
     }
 
