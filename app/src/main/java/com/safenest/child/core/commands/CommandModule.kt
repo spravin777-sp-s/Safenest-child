@@ -55,7 +55,7 @@ abstract class CommandModule {
     @Binds
     @IntoMap
     @StringKey("updateRules")
-    abstract fun bindUpdateRulesCommand(handler: UpdateRulesCommandHandler): CommandHandler
+//     abstract fun bindUpdateRulesCommand(handler: UpdateRulesCommandHandler): CommandHandler
 
     @Binds
     @IntoMap
@@ -93,7 +93,7 @@ abstract class CommandModule {
 //     abstract fun bindLiveActivityCommand(handler: LiveCommandHandler): CommandHandler
 
     @Binds
-    @IntoMap
+//     @IntoMap
 //     @StringKey("schedule_task")
 //     abstract fun bindScheduleTaskCommand(handler: ScheduleTaskCommandHandler): CommandHandler
 }

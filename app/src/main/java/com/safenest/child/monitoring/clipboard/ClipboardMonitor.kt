@@ -115,7 +115,7 @@ class ClipboardMonitor @Inject constructor(
         clipboardListener = null
         scope?.cancel()
         scope = null
-    }
+//     }
 
 //     companion object {
 //         private const val TAG = "ClipboardMonitor"

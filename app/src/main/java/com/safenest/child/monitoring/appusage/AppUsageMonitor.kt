@@ -169,7 +169,7 @@ class AppUsageMonitor @Inject constructor(
 
     fun stopTracking() {
         pollingJob?.cancel()
-        pollingJob = null
+//         pollingJob = null
 //     }
 
 //     companion object {

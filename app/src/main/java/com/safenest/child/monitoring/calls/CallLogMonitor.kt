@@ -215,7 +215,7 @@ class CallLogMonitor @Inject constructor(
         contentObserver = null
         scope?.cancel()
         scope = null
-    }
+//     }
 
 //     companion object {
 //         private const val TAG = "CallLogMonitor"

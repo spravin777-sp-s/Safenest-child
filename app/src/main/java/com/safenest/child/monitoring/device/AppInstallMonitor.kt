@@ -80,7 +80,7 @@ class AppInstallMonitor @Inject constructor(
 //                 Log.e(TAG, "Failed to handle package added: $packageName", e)
 //             }
 //         }
-    }
+//     }
 
     fun handlePackageRemoved(packageName: String, scope: CoroutineScope) {
         scope.launch(Dispatchers.IO) {
@@ -143,6 +143,6 @@ class AppInstallMonitor @Inject constructor(
     }
 
 //     companion object {
-        private const val TAG = "AppInstallMonitor"
+//         private const val TAG = "AppInstallMonitor"
 //     }
 // }
