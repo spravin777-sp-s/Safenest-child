@@ -167,7 +167,7 @@ class AppUsageMonitor @Inject constructor(
         }
     }
 
-    fun stopTracking() {
+//     fun stopTracking() {
 //         pollingJob?.cancel()
 //         pollingJob = null
 //     }

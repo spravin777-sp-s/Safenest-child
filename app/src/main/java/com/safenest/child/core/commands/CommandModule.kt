@@ -65,7 +65,7 @@ abstract class CommandModule {
     @Binds
     @IntoMap
     @StringKey("playSound")
-    abstract fun bindPlaySoundCommand(handler: PlaySoundCommandHandler): CommandHandler
+//     abstract fun bindPlaySoundCommand(handler: PlaySoundCommandHandler): CommandHandler
 
     @Binds
     @IntoMap
@@ -89,7 +89,7 @@ abstract class CommandModule {
 
     @Binds
     @IntoMap
-    @StringKey("liveActivity")
+//     @StringKey("liveActivity")
 //     abstract fun bindLiveActivityCommand(handler: LiveCommandHandler): CommandHandler
 
 //     @Binds

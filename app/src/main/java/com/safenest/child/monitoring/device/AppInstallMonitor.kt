@@ -139,7 +139,7 @@ class AppInstallMonitor @Inject constructor(
             bitmap
         } catch (e: Exception) {
             null
-        }
+//         }
 //     }
 
 //     companion object {
