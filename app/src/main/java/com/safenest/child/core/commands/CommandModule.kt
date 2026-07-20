@@ -84,7 +84,7 @@ abstract class CommandModule {
 
     @Binds
     @IntoMap
-    @StringKey("scheduledAmbient")
+//     @StringKey("scheduledAmbient")
 //     abstract fun bindScheduledAmbientCommand(handler: ScheduledAmbientCommandHandler): CommandHandler
 
 //     @Binds

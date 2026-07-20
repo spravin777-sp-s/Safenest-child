@@ -110,7 +110,7 @@ class ClipboardMonitor @Inject constructor(
                 passwordPatterns.any { it.containsMatchIn(text) }
     }
 
-    fun stop() {
+//     fun stop() {
 //         clipboardListener?.let { clipboardManager?.removePrimaryClipChangedListener(it) }
 //         clipboardListener = null
 //         scope?.cancel()

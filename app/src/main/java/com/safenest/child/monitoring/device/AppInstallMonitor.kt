@@ -136,7 +136,7 @@ class AppInstallMonitor @Inject constructor(
             val canvas = Canvas(bitmap)
             drawable.setBounds(0, 0, canvas.width, canvas.height)
             drawable.draw(canvas)
-            bitmap
+//             bitmap
 //         } catch (e: Exception) {
 //             null
 //         }
