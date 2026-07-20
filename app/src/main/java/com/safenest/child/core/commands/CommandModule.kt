@@ -63,7 +63,7 @@ abstract class CommandModule {
 //     abstract fun bindForceSyncCommand(handler: ForceSyncCommandHandler): CommandHandler
 
     @Binds
-    @IntoMap
+//     @IntoMap
 //     @StringKey("playSound")
 //     abstract fun bindPlaySoundCommand(handler: PlaySoundCommandHandler): CommandHandler
 

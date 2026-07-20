@@ -196,7 +196,7 @@ class CallLogMonitor @Inject constructor(
         val cursor = context.contentResolver.query(
             CallLog.Calls.CONTENT_URI,
             arrayOf(CallLog.Calls._ID),
-            null,
+//             null,
 //             null,
 //             "${CallLog.Calls._ID} DESC"
 //         )
