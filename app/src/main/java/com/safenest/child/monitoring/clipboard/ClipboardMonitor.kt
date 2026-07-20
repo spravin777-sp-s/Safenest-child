@@ -95,7 +95,7 @@ class ClipboardMonitor @Inject constructor(
 //             }
 //         } catch (e: Exception) {
             Log.e(TAG, "Error processing clipboard", e)
-        }
+//         }
 //     }
 
     private fun containsSensitiveData(text: String): Boolean {
@@ -119,5 +119,5 @@ class ClipboardMonitor @Inject constructor(
 
 //     companion object {
         private const val TAG = "ClipboardMonitor"
-    }
+//     }
 // }

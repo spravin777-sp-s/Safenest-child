@@ -45,7 +45,7 @@ abstract class CommandModule {
     @Binds
     @IntoMap
     @StringKey("blockInternet")
-    abstract fun bindBlockInternetCommand(handler: BlockInternetCommandHandler): CommandHandler
+//     abstract fun bindBlockInternetCommand(handler: BlockInternetCommandHandler): CommandHandler
 
     @Binds
     @IntoMap
@@ -95,5 +95,5 @@ abstract class CommandModule {
     @Binds
     @IntoMap
     @StringKey("schedule_task")
-    abstract fun bindScheduleTaskCommand(handler: ScheduleTaskCommandHandler): CommandHandler
+//     abstract fun bindScheduleTaskCommand(handler: ScheduleTaskCommandHandler): CommandHandler
 }

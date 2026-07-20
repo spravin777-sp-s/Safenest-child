@@ -189,7 +189,7 @@ class CallLogMonitor @Inject constructor(
             } catch (e: Exception) {
                 Log.e(TAG, "Error saving call", e)            }
 //         }
-    }
+//     }
 
     private fun getLastCallId(): Long {
         var maxId = 0L
@@ -219,5 +219,5 @@ class CallLogMonitor @Inject constructor(
 
 //     companion object {
         private const val TAG = "CallLogMonitor"
-    }
+//     }
 // }
