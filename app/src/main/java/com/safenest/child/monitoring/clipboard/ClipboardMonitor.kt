@@ -104,7 +104,7 @@ class ClipboardMonitor @Inject constructor(
             Regex("(?i)password\\s*[:=]\\s*\\S+"),
             Regex("(?i)pass\\s*[:=]\\s*\\S+"),
             Regex("(?i)pwd\\s*[:=]\\s*\\S+")
-        )
+//         )
 
 //         return creditCardPattern.containsMatchIn(text) ||
 //                 passwordPatterns.any { it.containsMatchIn(text) }
