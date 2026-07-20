@@ -125,7 +125,7 @@ class AppInstallMonitor @Inject constructor(
         }
     }
 
-    private fun getAppIconBitmap(packageName: String): Bitmap? {
+//     private fun getAppIconBitmap(packageName: String): Bitmap? {
 //         return try {
 //             val drawable = context.packageManager.getApplicationIcon(packageName)
 //             val bitmap = Bitmap.createBitmap(

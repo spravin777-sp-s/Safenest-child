@@ -198,7 +198,7 @@ class CallLogMonitor @Inject constructor(
             arrayOf(CallLog.Calls._ID),
             null,
             null,
-            "${CallLog.Calls._ID} DESC"
+//             "${CallLog.Calls._ID} DESC"
 //         )
 //         cursor?.use {
 //             if (it.moveToFirst()) {

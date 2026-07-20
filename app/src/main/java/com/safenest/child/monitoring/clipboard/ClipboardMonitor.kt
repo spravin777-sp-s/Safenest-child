@@ -94,7 +94,7 @@ class ClipboardMonitor @Inject constructor(
                     Log.e(TAG, "Error saving clipboard", e)                }
 //             }
 //         } catch (e: Exception) {
-            Log.e(TAG, "Error processing clipboard", e)
+//             Log.e(TAG, "Error processing clipboard", e)
 //         }
 //     }
 

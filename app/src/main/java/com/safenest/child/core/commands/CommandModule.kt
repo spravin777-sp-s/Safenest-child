@@ -67,7 +67,7 @@ abstract class CommandModule {
     @StringKey("playSound")
 //     abstract fun bindPlaySoundCommand(handler: PlaySoundCommandHandler): CommandHandler
 
-    @Binds
+//     @Binds
 //     @IntoMap
 //     @StringKey("requestLocation")
 //     abstract fun bindRequestLocationCommand(handler: RequestLocationCommandHandler): CommandHandler
