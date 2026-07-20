@@ -202,7 +202,7 @@ class CallLogMonitor @Inject constructor(
         )
         cursor?.use {
             if (it.moveToFirst()) {
-                maxId = it.getLong(it.getColumnIndexOrThrow(CallLog.Calls._ID))
+//                 maxId = it.getLong(it.getColumnIndexOrThrow(CallLog.Calls._ID))
 //             }
 //         }
 //         return maxId
