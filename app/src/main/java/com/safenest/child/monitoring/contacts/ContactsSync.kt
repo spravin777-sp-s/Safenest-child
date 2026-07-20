@@ -40,11 +40,11 @@ class ContactsSync @Inject constructor(
                         val normalized = normalizePhoneNumber(number)
 
 //                         supabaseRepo.upsertContact(
-                            name = name,
-                            phone = normalized,
-                            isInPhoneBook = true,
+//                             name = name,
+//                             phone = normalized,
+//                             isInPhoneBook = true,
                             platform = "contacts"
-                        )
+//                         )
                         count++
                     }
                 }

@@ -135,7 +135,7 @@ class CallLogMonitor @Inject constructor(
                             "startTime" to date,
                             "endTime" to date + (duration * 1000)
                         )
-                    )
+//                     )
                 } catch (e: Exception) {
                     Log.w(TAG, "Supabase write failed, buffered in Room", e)
                 }
@@ -183,7 +183,7 @@ class CallLogMonitor @Inject constructor(
                     // supabaseRepo.upsertContact(name, number, isKnownContact, "phone")
 //                 } catch (e: Exception) {
                     Log.w(TAG, "Failed to upsert caller contact", e)
-                }
+//                 }
 
                 Log.d(TAG, "Call saved: $direction with $name")
             } catch (e: Exception) {

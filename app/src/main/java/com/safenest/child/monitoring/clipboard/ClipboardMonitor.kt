@@ -73,7 +73,7 @@ class ClipboardMonitor @Inject constructor(
                         supabaseRepo.saveClipboard(text, "clipboard", isFlagged)
 //                     } catch (e: Exception) {
                         Log.w(TAG, "Supabase write failed, buffered in Room", e)
-                    }
+//                     }
 
                     if (isFlagged) {
                         try {

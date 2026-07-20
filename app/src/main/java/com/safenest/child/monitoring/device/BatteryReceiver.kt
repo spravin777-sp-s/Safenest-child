@@ -40,7 +40,7 @@ class BatteryReceiver : BroadcastReceiver() {
                         "batteryLevel" to pct,
                         "batteryCharging" to charging
                     )
-                )
+//                 )
 
                 if (pct <= 10) {
                     supabaseRepo.createAlert(

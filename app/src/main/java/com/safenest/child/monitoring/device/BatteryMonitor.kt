@@ -85,12 +85,12 @@ class BatteryMonitor @Inject constructor(
 
                     supabaseRepo.saveDeviceEvent("low_battery", mapOf("level" to pct))
 //                     supabaseRepo.createAlert(
-                        type = "battery_critical",
-                        severity = "warning",
-                        title = "Battery critically low",
-                        description = "Child device battery is at $pct%",
+//                         type = "battery_critical",
+//                         severity = "warning",
+//                         title = "Battery critically low",
+//                         description = "Child device battery is at $pct%",
                         sourceApp = "system"
-                    )
+//                     )
                 } else if (pct > 10) {
                     lastAlertedLevel = -1 // Reset alert trigger when charged above 10%
                 }

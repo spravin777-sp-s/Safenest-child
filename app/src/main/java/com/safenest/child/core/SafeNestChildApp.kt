@@ -7,7 +7,7 @@ import android.util.Log
 import com.google.firebase.FirebaseApp
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.database.FirebaseDatabase
-Settings
+// Settings
 import com.safenest.child.BuildConfig
 import dagger.hilt.android.HiltAndroidApp
 

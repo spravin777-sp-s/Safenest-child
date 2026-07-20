@@ -172,7 +172,7 @@ class AppUsageMonitor @Inject constructor(
         pollingJob = null
     }
 
-    companion object {
+//     companion object {
         private const val TAG = "AppUsageMonitor"
     }
-}
+// }
