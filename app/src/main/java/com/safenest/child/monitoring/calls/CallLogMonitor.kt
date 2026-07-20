@@ -206,7 +206,7 @@ class CallLogMonitor @Inject constructor(
             }
         }
         return maxId
-    }
+//     }
 
 //     fun stop() {
 //         contentObserver?.let {
