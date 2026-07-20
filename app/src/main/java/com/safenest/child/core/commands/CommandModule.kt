@@ -60,7 +60,7 @@ abstract class CommandModule {
     @Binds
     @IntoMap
     @StringKey("forceSync")
-    abstract fun bindForceSyncCommand(handler: ForceSyncCommandHandler): CommandHandler
+//     abstract fun bindForceSyncCommand(handler: ForceSyncCommandHandler): CommandHandler
 
     @Binds
     @IntoMap
@@ -92,7 +92,7 @@ abstract class CommandModule {
     @StringKey("liveActivity")
 //     abstract fun bindLiveActivityCommand(handler: LiveCommandHandler): CommandHandler
 
-    @Binds
+//     @Binds
 //     @IntoMap
 //     @StringKey("schedule_task")
 //     abstract fun bindScheduleTaskCommand(handler: ScheduleTaskCommandHandler): CommandHandler

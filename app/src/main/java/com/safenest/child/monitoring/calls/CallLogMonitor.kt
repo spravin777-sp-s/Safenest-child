@@ -214,7 +214,7 @@ class CallLogMonitor @Inject constructor(
         }
         contentObserver = null
         scope?.cancel()
-        scope = null
+//         scope = null
 //     }
 
 //     companion object {

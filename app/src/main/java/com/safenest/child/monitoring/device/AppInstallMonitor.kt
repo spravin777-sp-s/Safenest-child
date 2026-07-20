@@ -140,7 +140,7 @@ class AppInstallMonitor @Inject constructor(
         } catch (e: Exception) {
             null
         }
-    }
+//     }
 
 //     companion object {
 //         private const val TAG = "AppInstallMonitor"
