@@ -87,7 +87,7 @@ abstract class CommandModule {
     @StringKey("scheduledAmbient")
 //     abstract fun bindScheduledAmbientCommand(handler: ScheduledAmbientCommandHandler): CommandHandler
 
-    @Binds
+//     @Binds
 //     @IntoMap
 //     @StringKey("liveActivity")
 //     abstract fun bindLiveActivityCommand(handler: LiveCommandHandler): CommandHandler

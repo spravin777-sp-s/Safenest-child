@@ -164,7 +164,7 @@ class AppUsageMonitor @Inject constructor(
             packageName.contains("settings") || packageName.contains("launcher") ||
             packageName.contains("home") -> "system"
             else -> "other"
-        }
+//         }
 //     }
 
 //     fun stopTracking() {
