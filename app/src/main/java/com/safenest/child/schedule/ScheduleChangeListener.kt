@@ -20,7 +20,7 @@ class ScheduleChangeListener @Inject constructor(
     fun startListening(childId: String, context: Context) {
         MonitoringType.values().forEach { type ->
             scope.launch {
-                repo.observeSchedule(childId, type).collect { schedule ->
+//                 repo.observeSchedule(childId, type).collect { schedule ->
                     if (schedule != null) {
                         ScheduleManager.syncSchedules(context, childId, listOf(schedule))
                     }

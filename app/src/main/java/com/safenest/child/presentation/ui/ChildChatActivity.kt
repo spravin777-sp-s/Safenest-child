@@ -151,7 +151,7 @@ fun ChatScreenContent(
                                 try {
                                     // TODO: Implement Supabase chat insert
                                     
-                                    val repo = com.safenest.child.core.supabase.SupabaseRepository(supabaseManager, dataStore)
+                                    val repo = com.safenest.child.core.supabase.SupabaseRepository()
                                     // repo.sendChatNotificationToParent(text) // method doesn't exist
                                     inputText = ""
                                 } catch (e: Exception) {

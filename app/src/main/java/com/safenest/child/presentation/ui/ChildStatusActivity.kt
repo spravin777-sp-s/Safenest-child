@@ -166,7 +166,7 @@ class ChildStatusActivity : ComponentActivity() {
     private fun triggerSOS() {
         lifecycleScope.launch {
             val childId = dataStore.getChildIdSync() ?: return@launch
-            val result = sosManager.triggerSOS(childId)
+//             val result = sosManager.triggerSOS(childId)
             result.fold(
                 onSuccess = {
                     Toast.makeText(this@ChildStatusActivity, "SOS Alert Sent!", Toast.LENGTH_LONG).show()
