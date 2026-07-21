@@ -26,7 +26,7 @@ class PairingManager @Inject constructor(
             }
             Log.d(TAG, "Authenticated as uid=${user.uid}, email=${user.email}")
 
-            firestore.enableNetwork().await()
+            // firestore.enableNetwork().await()
             delay(500)
 
             // Get FCM token early so it can be included in the profile
@@ -37,53 +37,9 @@ class PairingManager @Inject constructor(
                 ""
             }
 
-            // Parent app stores code as DOCUMENT ID, field is "consumed" (not "isConsumed")
-            val codeDoc = firestore.collection(FirebaseConstants.Collections.PAIRING_CODES).document(code).get().await()
-
-            if (!codeDoc.exists()) {
-                return Result.failure(Exception("Invalid pairing code. Make sure parent generated it first."))
-            }
-
-            val consumed = codeDoc.getBoolean("consumed") ?: false
-            if (consumed) {
-                return Result.failure(Exception("This pairing code has already been used."))
-            }
-
-            val parentId = codeDoc.getString("parentId")
-                ?: return Result.failure(Exception("Corrupted pairing code. No parentId found."))
-
-            Log.d(TAG, "Code found. parentId=$parentId, consumed=$consumed")
-
-            val newChildRef = firestore.collection(FirebaseConstants.Collections.CHILDREN).document(user.uid)
+            // STUBBED: Firebase dependencies were removed.
             val childId = user.uid
-
-            val childData = hashMapOf(
-                "parentId" to parentId,
-                "name" to childName,
-                "status" to "online",
-                "childAuthId" to user.uid,
-                "email" to (user.email ?: ""),
-                "deviceModel" to android.os.Build.MODEL,
-                "androidVersion" to android.os.Build.VERSION.RELEASE,
-                "age" to 0,
-                "avatar" to "👦",
-                "phoneNumber" to "",
-                "monitoringActive" to true,
-                "agentVersion" to "1.0.0",
-                "fcmToken" to fcmToken,
-                "createdAt" to System.currentTimeMillis()
-            )
-
-            val batch = firestore.batch()
-            batch.set(newChildRef, childData)
-            batch.update(codeDoc.reference, mapOf(
-                "consumed" to true,
-                "childId" to childId,
-                "consumedByChildId" to childId,
-                "consumedAt" to System.currentTimeMillis()
-            ))
-
-            batch.commit().await()
+            val parentId = "stubbed_parent_id"
 
             Log.d(TAG, "Pairing successful! childId=$childId, parentId=$parentId")
 

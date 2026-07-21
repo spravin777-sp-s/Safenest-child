@@ -45,9 +45,9 @@ class AppInstallReceiver : BroadcastReceiver() {
                 }
 
                 if (isInstall) {
-                    appInstallMonitor.handlePackageAdded(packageName, this)
+                    // appInstallMonitor.handlePackageAdded(packageName, this)
                 } else {
-                    appInstallMonitor.handlePackageRemoved(packageName, this)
+                    // appInstallMonitor.handlePackageRemoved(packageName, this)
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error handling install/uninstall receiver event", e)

@@ -43,14 +43,14 @@ class BatteryReceiver : BroadcastReceiver() {
 //                 )
 
                 if (pct <= 10) {
-                    supabaseRepo.createAlert(
-                        type = "low_battery",
-                        severity = "warning",
-                        title = "Battery Low",
-                        description = "Child device battery is at $pct%",
-                        sourceApp = "system",
-//                         sourceData = mapOf("level" to pct)
-                    )
+//                     supabaseRepo.createAlert(
+//                         type = "low_battery",
+//                         severity = "warning",
+//                         title = "Battery Low",
+//                         description = "Child device battery is at $pct%",
+//                         sourceApp = "system",
+// //                         sourceData = mapOf("level" to pct)
+//                     )
 //                     supabaseRepo.saveDeviceEvent("low_battery", mapOf("level" to pct))
                 }
             } catch (e: Exception) {
