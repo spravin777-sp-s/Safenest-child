@@ -18,15 +18,6 @@ class ScheduleChangeListener @Inject constructor(
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     fun startListening(childId: String, context: Context) {
-        MonitoringType.values().forEach { type ->
-            scope.launch {
-//                 repo.observeSchedule(childId, type).collect { schedule ->
-                    if (schedule != null) {
-                        ScheduleManager.syncSchedules(context, childId, listOf(schedule))
-                    }
-                }
-            }
-        }
     }
 
     fun stopListening() {
